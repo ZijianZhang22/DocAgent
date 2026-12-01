@@ -1,0 +1,18 @@
+2026-12-01 05:01:24,960 - INFO - Creating container for django__django-13447...
+2026-12-01 05:01:34,983 - INFO - Container for django__django-13447 created: b452943c985b022ca973e42c97bb4997a90644c586187977e9e457ae7628367f
+2026-12-01 05:01:35,139 - INFO - Container for django__django-13447 started: b452943c985b022ca973e42c97bb4997a90644c586187977e9e457ae7628367f
+2026-12-01 05:01:35,139 - INFO - Skipping model patch for django__django-13447 (--no-patch mode)
+2026-12-01 05:01:35,855 - INFO - Git diff before:
+
+2026-12-01 05:01:35,856 - INFO - Eval script for django__django-13447 written to logs/run_evaluation/base-django__django-13447-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-13447/eval.sh; copying to container...
+2026-12-01 05:01:41,367 - INFO - Test runtime: 5.47 seconds
+2026-12-01 05:01:41,368 - INFO - Test output for django__django-13447 written to logs/run_evaluation/base-django__django-13447-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-13447/test_output.txt
+2026-12-01 05:01:41,421 - INFO - Git diff after:
+
+2026-12-01 05:01:41,421 - INFO - Grading answer for django__django-13447...
+2026-12-01 05:01:41,426 - INFO - report: {'django__django-13447': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_available_apps (admin_views.test_adminsite.SiteEachContextTest)']}, 'PASS_TO_PASS': {'success': ['test_add_action (admin_views.test_adminsite.SiteActionsTests)', 'test_disable_action (admin_views.test_adminsite.SiteActionsTests)', "AdminSite.get_action() returns an action even if it's disabled.", 'test_each_context (admin_views.test_adminsite.SiteEachContextTest)', 'test_each_context_site_url_with_script_name (admin_views.test_adminsite.SiteEachContextTest)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13447: resolved: False
+2026-12-01 05:01:41,426 - INFO - Attempting to stop container sweb.eval.django__django-13447.base-django__django-13447-controls-d1346e65-20261201t045725...
+2026-12-01 05:01:56,585 - INFO - Container sweb.eval.django__django-13447.base-django__django-13447-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:01:56,586 - INFO - Attempting to remove container sweb.eval.django__django-13447.base-django__django-13447-controls-d1346e65-20261201t045725...
+2026-12-01 05:01:56,661 - INFO - Container sweb.eval.django__django-13447.base-django__django-13447-controls-d1346e65-20261201t045725 removed successfully.

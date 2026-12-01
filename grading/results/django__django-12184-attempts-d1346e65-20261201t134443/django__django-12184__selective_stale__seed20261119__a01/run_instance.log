@@ -1,0 +1,47 @@
+2026-12-01 13:45:56,066 - INFO - Creating container for django__django-12184...
+2026-12-01 13:46:06,024 - INFO - Container for django__django-12184 created: f0112fe725e3e5fea9d029b4e636f975640375bbde16ba2dc7efb3093c992ac9
+2026-12-01 13:46:06,208 - INFO - Container for django__django-12184 started: f0112fe725e3e5fea9d029b4e636f975640375bbde16ba2dc7efb3093c992ac9
+2026-12-01 13:46:06,208 - INFO - Intermediate patch for django__django-12184 written to logs/run_evaluation/django__django-12184__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12184/patch.diff, now applying to container...
+2026-12-01 13:46:06,292 - INFO - >>>>> Applied Patch:
+Checking patch django/core/handlers/base.py...
+warning: django/core/handlers/base.py has type 100755, expected 100644
+Applied patch django/core/handlers/base.py cleanly.
+
+2026-12-01 13:46:06,947 - INFO - Git diff before:
+diff --git a/django/core/handlers/base.py b/django/core/handlers/base.py
+index 2304e7761d..a1346a92f9 100755
+--- a/django/core/handlers/base.py
++++ b/django/core/handlers/base.py
+@@ -110,6 +110,8 @@ class BaseHandler:
+         if response is None:
+             wrapped_callback = self.make_view_atomic(callback)
+             try:
++                # Ensure that any arguments that are meant to be keyword arguments
++                # (i.e., parameters with default values) are passed as such
+                 response = wrapped_callback(request, *callback_args, **callback_kwargs)
+             except Exception as e:
+                 response = self.process_exception_by_middleware(e, request)
+2026-12-01 13:46:06,947 - INFO - Eval script for django__django-12184 written to logs/run_evaluation/django__django-12184__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12184/eval.sh; copying to container...
+2026-12-01 13:46:11,954 - INFO - Test runtime: 4.97 seconds
+2026-12-01 13:46:11,955 - INFO - Test output for django__django-12184 written to logs/run_evaluation/django__django-12184__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12184/test_output.txt
+2026-12-01 13:46:12,007 - INFO - Git diff after:
+diff --git a/django/core/handlers/base.py b/django/core/handlers/base.py
+index 2304e7761d..a1346a92f9 100755
+--- a/django/core/handlers/base.py
++++ b/django/core/handlers/base.py
+@@ -110,6 +110,8 @@ class BaseHandler:
+         if response is None:
+             wrapped_callback = self.make_view_atomic(callback)
+             try:
++                # Ensure that any arguments that are meant to be keyword arguments
++                # (i.e., parameters with default values) are passed as such
+                 response = wrapped_callback(request, *callback_args, **callback_kwargs)
+             except Exception as e:
+                 response = self.process_exception_by_middleware(e, request)
+2026-12-01 13:46:12,008 - INFO - Grading answer for django__django-12184...
+2026-12-01 13:46:12,013 - INFO - report: {'django__django-12184': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_re_path_with_missing_optional_parameter (urlpatterns.tests.SimplifiedURLTests)']}, 'PASS_TO_PASS': {'success': ['test_allows_non_ascii_but_valid_identifiers (urlpatterns.tests.ParameterRestrictionTests)', 'test_non_identifier_parameter_name_causes_exception (urlpatterns.tests.ParameterRestrictionTests)', 'test_matching_urls (urlpatterns.tests.ConverterTests)', 'test_nonmatching_urls (urlpatterns.tests.ConverterTests)', 'test_resolve_type_error_propagates (urlpatterns.tests.ConversionExceptionTests)', 'test_resolve_value_error_means_no_match (urlpatterns.tests.ConversionExceptionTests)', 'test_reverse_value_error_propagates (urlpatterns.tests.ConversionExceptionTests)', 'test_converter_resolve (urlpatterns.tests.SimplifiedURLTests)', 'test_converter_reverse (urlpatterns.tests.SimplifiedURLTests)', 'test_converter_reverse_with_second_layer_instance_namespace (urlpatterns.tests.SimplifiedURLTests)', 'test_invalid_converter (urlpatterns.tests.SimplifiedURLTests)', 'test_path_inclusion_is_matchable (urlpatterns.tests.SimplifiedURLTests)', 'test_path_inclusion_is_reversible (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_with_double_inclusion (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_with_empty_string_inclusion (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_with_inclusion (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_with_multiple_parameters (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_with_typed_parameters (urlpatterns.tests.SimplifiedURLTests)', 'test_path_lookup_without_parameters (urlpatterns.tests.SimplifiedURLTests)', 'test_path_reverse_with_parameter (urlpatterns.tests.SimplifiedURLTests)', 'test_path_reverse_without_parameter (urlpatterns.tests.SimplifiedURLTests)', 'test_re_path (urlpatterns.tests.SimplifiedURLTests)', 'test_re_path_with_optional_parameter (urlpatterns.tests.SimplifiedURLTests)', 'test_space_in_route (urlpatterns.tests.SimplifiedURLTests)', 'test_two_variable_at_start_of_path_pattern (urlpatterns.tests.SimplifiedURLTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12184: resolved: False
+2026-12-01 13:46:12,013 - INFO - Attempting to stop container sweb.eval.django__django-12184.django__django-12184__selective_stale__seed20261119__a01...
+2026-12-01 13:46:27,193 - INFO - Container sweb.eval.django__django-12184.django__django-12184__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:46:27,193 - INFO - Attempting to remove container sweb.eval.django__django-12184.django__django-12184__selective_stale__seed20261119__a01...
+2026-12-01 13:46:27,265 - INFO - Container sweb.eval.django__django-12184.django__django-12184__selective_stale__seed20261119__a01 removed successfully.

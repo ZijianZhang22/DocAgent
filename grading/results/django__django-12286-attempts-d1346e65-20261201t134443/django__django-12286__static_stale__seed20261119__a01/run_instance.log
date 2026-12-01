@@ -1,0 +1,49 @@
+2026-12-01 13:55:54,107 - INFO - Creating container for django__django-12286...
+2026-12-01 13:55:54,143 - INFO - Container for django__django-12286 created: cf46263ac96993a3ab581a6d171d9837f499062ff7af38091ef0755c88d95051
+2026-12-01 13:55:54,247 - INFO - Container for django__django-12286 started: cf46263ac96993a3ab581a6d171d9837f499062ff7af38091ef0755c88d95051
+2026-12-01 13:55:54,247 - INFO - Intermediate patch for django__django-12286 written to logs/run_evaluation/django__django-12286__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-12286/patch.diff, now applying to container...
+2026-12-01 13:55:54,340 - INFO - >>>>> Applied Patch:
+Checking patch django/core/checks/translation.py...
+warning: django/core/checks/translation.py has type 100755, expected 100644
+Applied patch django/core/checks/translation.py cleanly.
+
+2026-12-01 13:55:55,111 - INFO - Git diff before:
+diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py
+index 138ed07ff8..a894f4b812 100755
+--- a/django/core/checks/translation.py
++++ b/django/core/checks/translation.py
+@@ -57,5 +57,8 @@ def check_language_settings_consistent(app_configs, **kwargs):
+     """Error if language settings are not consistent with each other."""
+     available_tags = {i for i, _ in settings.LANGUAGES} | {'en-us'}
+     if settings.LANGUAGE_CODE not in available_tags:
+-        return [E004]
++        # Check if the base language (e.g., 'de' for 'de-at') is available
++        base_language = settings.LANGUAGE_CODE.split('-')[0]
++        if base_language not in available_tags:
++            return [E004]
+     return []
+2026-12-01 13:55:55,111 - INFO - Eval script for django__django-12286 written to logs/run_evaluation/django__django-12286__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-12286/eval.sh; copying to container...
+2026-12-01 13:56:00,999 - INFO - Test runtime: 5.84 seconds
+2026-12-01 13:56:00,999 - INFO - Test output for django__django-12286 written to logs/run_evaluation/django__django-12286__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-12286/test_output.txt
+2026-12-01 13:56:01,059 - INFO - Git diff after:
+diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py
+index 138ed07ff8..a894f4b812 100755
+--- a/django/core/checks/translation.py
++++ b/django/core/checks/translation.py
+@@ -57,5 +57,8 @@ def check_language_settings_consistent(app_configs, **kwargs):
+     """Error if language settings are not consistent with each other."""
+     available_tags = {i for i, _ in settings.LANGUAGES} | {'en-us'}
+     if settings.LANGUAGE_CODE not in available_tags:
+-        return [E004]
++        # Check if the base language (e.g., 'de' for 'de-at') is available
++        base_language = settings.LANGUAGE_CODE.split('-')[0]
++        if base_language not in available_tags:
++            return [E004]
+     return []
+2026-12-01 13:56:01,059 - INFO - Grading answer for django__django-12286...
+2026-12-01 13:56:01,064 - INFO - report: {'django__django-12286': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_valid_variant_consistent_language_settings (check_framework.test_translation.TranslationCheckTests)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_inconsistent_language_settings (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages_bidi (check_framework.test_translation.TranslationCheckTests)', 'test_valid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages_bidi (check_framework.test_translation.TranslationCheckTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12286: resolved: True
+2026-12-01 13:56:01,064 - INFO - Attempting to stop container sweb.eval.django__django-12286.django__django-12286__static_stale__seed20261119__a01...
+2026-12-01 13:56:16,209 - INFO - Container sweb.eval.django__django-12286.django__django-12286__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:56:16,209 - INFO - Attempting to remove container sweb.eval.django__django-12286.django__django-12286__static_stale__seed20261119__a01...
+2026-12-01 13:56:16,264 - INFO - Container sweb.eval.django__django-12286.django__django-12286__static_stale__seed20261119__a01 removed successfully.

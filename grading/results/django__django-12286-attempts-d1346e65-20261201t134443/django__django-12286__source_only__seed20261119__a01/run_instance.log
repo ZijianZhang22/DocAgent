@@ -1,0 +1,60 @@
+2026-12-01 13:55:28,024 - INFO - Creating container for django__django-12286...
+2026-12-01 13:55:31,282 - INFO - Container for django__django-12286 created: f3f2e52c4f42348665a522198ae75e2f0cffa8f69ecb438973a9773ad4f6316b
+2026-12-01 13:55:31,398 - INFO - Container for django__django-12286 started: f3f2e52c4f42348665a522198ae75e2f0cffa8f69ecb438973a9773ad4f6316b
+2026-12-01 13:55:31,398 - INFO - Intermediate patch for django__django-12286 written to logs/run_evaluation/django__django-12286__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12286/patch.diff, now applying to container...
+2026-12-01 13:55:31,488 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:10: trailing whitespace.
+    
+Checking patch django/core/checks/translation.py...
+warning: django/core/checks/translation.py has type 100755, expected 100644
+Applied patch django/core/checks/translation.py cleanly.
+warning: 1 line adds whitespace errors.
+
+2026-12-01 13:55:32,266 - INFO - Git diff before:
+diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py
+index 138ed07ff8..6ecf37c411 100755
+--- a/django/core/checks/translation.py
++++ b/django/core/checks/translation.py
+@@ -55,7 +55,11 @@ def check_setting_languages_bidi(app_configs, **kwargs):
+ @register(Tags.translation)
+ def check_language_settings_consistent(app_configs, **kwargs):
+     """Error if language settings are not consistent with each other."""
++    from django.utils.translation.trans_real import get_supported_language_variant
++    
+     available_tags = {i for i, _ in settings.LANGUAGES} | {'en-us'}
+-    if settings.LANGUAGE_CODE not in available_tags:
++    try:
++        get_supported_language_variant(settings.LANGUAGE_CODE, strict=False)
++        return []
++    except LookupError:
+         return [E004]
+-    return []
+2026-12-01 13:55:32,266 - INFO - Eval script for django__django-12286 written to logs/run_evaluation/django__django-12286__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12286/eval.sh; copying to container...
+2026-12-01 13:55:38,126 - INFO - Test runtime: 5.81 seconds
+2026-12-01 13:55:38,127 - INFO - Test output for django__django-12286 written to logs/run_evaluation/django__django-12286__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12286/test_output.txt
+2026-12-01 13:55:38,187 - INFO - Git diff after:
+diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py
+index 138ed07ff8..6ecf37c411 100755
+--- a/django/core/checks/translation.py
++++ b/django/core/checks/translation.py
+@@ -55,7 +55,11 @@ def check_setting_languages_bidi(app_configs, **kwargs):
+ @register(Tags.translation)
+ def check_language_settings_consistent(app_configs, **kwargs):
+     """Error if language settings are not consistent with each other."""
++    from django.utils.translation.trans_real import get_supported_language_variant
++    
+     available_tags = {i for i, _ in settings.LANGUAGES} | {'en-us'}
+-    if settings.LANGUAGE_CODE not in available_tags:
++    try:
++        get_supported_language_variant(settings.LANGUAGE_CODE, strict=False)
++        return []
++    except LookupError:
+         return [E004]
+-    return []
+2026-12-01 13:55:38,187 - INFO - Grading answer for django__django-12286...
+2026-12-01 13:55:38,192 - INFO - report: {'django__django-12286': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_valid_variant_consistent_language_settings (check_framework.test_translation.TranslationCheckTests)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_inconsistent_language_settings (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages_bidi (check_framework.test_translation.TranslationCheckTests)', 'test_valid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages_bidi (check_framework.test_translation.TranslationCheckTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12286: resolved: True
+2026-12-01 13:55:38,192 - INFO - Attempting to stop container sweb.eval.django__django-12286.django__django-12286__source_only__seed20261119__a01...
+2026-12-01 13:55:53,338 - INFO - Container sweb.eval.django__django-12286.django__django-12286__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:55:53,338 - INFO - Attempting to remove container sweb.eval.django__django-12286.django__django-12286__source_only__seed20261119__a01...
+2026-12-01 13:55:53,394 - INFO - Container sweb.eval.django__django-12286.django__django-12286__source_only__seed20261119__a01 removed successfully.

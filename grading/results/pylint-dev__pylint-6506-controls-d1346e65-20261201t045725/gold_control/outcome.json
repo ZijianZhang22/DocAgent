@@ -1,0 +1,47 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-pylint-dev__pylint-6506-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "tests/config/test_config.py::test_unknown_option_name",
+          "tests/config/test_config.py::test_unknown_short_option_name"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/config/test_config.py::test_can_read_toml_env_variable",
+          "tests/config/test_config.py::test_unknown_message_id",
+          "tests/config/test_config.py::test_unknown_confidence",
+          "tests/config/test_config.py::test_unknown_yes_no",
+          "tests/config/test_config.py::test_unknown_py_version",
+          "tests/config/test_config.py::test_short_verbose"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:04:51,926 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:04:54,182 - INFO - Test runtime: 2.11 seconds"
+  ],
+  "elapsed_s": 18.2
+}

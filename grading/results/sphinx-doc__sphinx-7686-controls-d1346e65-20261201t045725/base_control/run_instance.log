@@ -1,0 +1,18 @@
+2026-12-01 05:07:17,344 - INFO - Creating container for sphinx-doc__sphinx-7686...
+2026-12-01 05:07:24,889 - INFO - Container for sphinx-doc__sphinx-7686 created: d1d2af5d57df8fd95e27ed10d96fd2e2b51f97a4bea9864ecadd498d7b71d00c
+2026-12-01 05:07:24,972 - INFO - Container for sphinx-doc__sphinx-7686 started: d1d2af5d57df8fd95e27ed10d96fd2e2b51f97a4bea9864ecadd498d7b71d00c
+2026-12-01 05:07:24,972 - INFO - Skipping model patch for sphinx-doc__sphinx-7686 (--no-patch mode)
+2026-12-01 05:07:25,151 - INFO - Git diff before:
+
+2026-12-01 05:07:25,151 - INFO - Eval script for sphinx-doc__sphinx-7686 written to logs/run_evaluation/base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-7686/eval.sh; copying to container...
+2026-12-01 05:07:28,819 - INFO - Test runtime: 3.63 seconds
+2026-12-01 05:07:28,819 - INFO - Test output for sphinx-doc__sphinx-7686 written to logs/run_evaluation/base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-7686/test_output.txt
+2026-12-01 05:07:28,853 - INFO - Git diff after:
+
+2026-12-01 05:07:28,853 - INFO - Grading answer for sphinx-doc__sphinx-7686...
+2026-12-01 05:07:28,859 - INFO - report: {'sphinx-doc__sphinx-7686': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module', 'tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module_skipped']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_autosummary.py::test_mangle_signature', 'tests/test_ext_autosummary.py::test_escaping', 'tests/test_ext_autosummary.py::test_autosummary_generate', 'tests/test_ext_autosummary.py::test_autosummary_generate_overwrite1', 'tests/test_ext_autosummary.py::test_autosummary_generate_overwrite2', 'tests/test_ext_autosummary.py::test_autosummary_recursive', 'tests/test_ext_autosummary.py::test_autosummary_latex_table_colspec', 'tests/test_ext_autosummary.py::test_import_by_name', 'tests/test_ext_autosummary.py::test_autosummary_imported_members', 'tests/test_ext_autosummary.py::test_generate_autosummary_docs_property', 'tests/test_ext_autosummary.py::test_autosummary_skip_member', 'tests/test_ext_autosummary.py::test_autosummary_template', 'tests/test_ext_autosummary.py::test_empty_autosummary_generate', 'tests/test_ext_autosummary.py::test_invalid_autosummary_generate', 'tests/test_ext_autosummary.py::test_autogen'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-7686: resolved: False
+2026-12-01 05:07:28,859 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-7686.base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:43,990 - INFO - Container sweb.eval.sphinx-doc__sphinx-7686.base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:07:43,990 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-7686.base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:44,057 - INFO - Container sweb.eval.sphinx-doc__sphinx-7686.base-sphinx-doc__sphinx-7686-controls-d1346e65-20261201t045725 removed successfully.

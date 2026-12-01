@@ -1,0 +1,53 @@
+2026-12-01 13:54:57,787 - INFO - Creating container for pylint-dev__pylint-6506...
+2026-12-01 13:54:57,826 - INFO - Container for pylint-dev__pylint-6506 created: 1a09e45cef3a81647c5691ff76a7430ff2e00448c4c89d820425836af58ab260
+2026-12-01 13:54:57,940 - INFO - Container for pylint-dev__pylint-6506 started: 1a09e45cef3a81647c5691ff76a7430ff2e00448c4c89d820425836af58ab260
+2026-12-01 13:54:57,940 - INFO - Intermediate patch for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/pylint-dev__pylint-6506/patch.diff, now applying to container...
+2026-12-01 13:54:58,038 - INFO - >>>>> Applied Patch:
+Checking patch pylint/__init__.py...
+warning: pylint/__init__.py has type 100755, expected 100644
+Applied patch pylint/__init__.py cleanly.
+
+2026-12-01 13:54:58,279 - INFO - Git diff before:
+diff --git a/pylint/__init__.py b/pylint/__init__.py
+index 3aa4b7f9..81d21553 100755
+--- a/pylint/__init__.py
++++ b/pylint/__init__.py
+@@ -20,9 +20,12 @@ def run_pylint(argv: Sequence[str] | None = None) -> None:
+     argv can be a sequence of strings normally supplied as arguments on the command line
+     """
+     from pylint.lint import Run as PylintRun
++    from pylint.config.exceptions import _UnrecognizedOptionError
+ 
+     try:
+         PylintRun(argv or sys.argv[1:])
++    except _UnrecognizedOptionError:
++        sys.exit(32)
+     except KeyboardInterrupt:
+         sys.exit(1)
+2026-12-01 13:54:58,279 - INFO - Eval script for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/pylint-dev__pylint-6506/eval.sh; copying to container...
+2026-12-01 13:55:01,734 - INFO - Test runtime: 3.40 seconds
+2026-12-01 13:55:01,734 - INFO - Test output for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/pylint-dev__pylint-6506/test_output.txt
+2026-12-01 13:55:01,786 - INFO - Git diff after:
+diff --git a/pylint/__init__.py b/pylint/__init__.py
+index 3aa4b7f9..81d21553 100755
+--- a/pylint/__init__.py
++++ b/pylint/__init__.py
+@@ -20,9 +20,12 @@ def run_pylint(argv: Sequence[str] | None = None) -> None:
+     argv can be a sequence of strings normally supplied as arguments on the command line
+     """
+     from pylint.lint import Run as PylintRun
++    from pylint.config.exceptions import _UnrecognizedOptionError
+ 
+     try:
+         PylintRun(argv or sys.argv[1:])
++    except _UnrecognizedOptionError:
++        sys.exit(32)
+     except KeyboardInterrupt:
+         sys.exit(1)
+2026-12-01 13:55:01,786 - INFO - Grading answer for pylint-dev__pylint-6506...
+2026-12-01 13:55:01,789 - INFO - report: {'pylint-dev__pylint-6506': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/config/test_config.py::test_unknown_option_name', 'tests/config/test_config.py::test_unknown_short_option_name']}, 'PASS_TO_PASS': {'success': ['tests/config/test_config.py::test_can_read_toml_env_variable', 'tests/config/test_config.py::test_unknown_message_id', 'tests/config/test_config.py::test_unknown_confidence', 'tests/config/test_config.py::test_unknown_yes_no', 'tests/config/test_config.py::test_unknown_py_version', 'tests/config/test_config.py::test_short_verbose'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-6506: resolved: False
+2026-12-01 13:55:01,789 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__selective_stale__seed20261119__a01...
+2026-12-01 13:55:16,917 - INFO - Container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:55:16,917 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__selective_stale__seed20261119__a01...
+2026-12-01 13:55:16,958 - INFO - Container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__selective_stale__seed20261119__a01 removed successfully.

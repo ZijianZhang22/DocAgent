@@ -1,0 +1,79 @@
+2026-12-01 13:54:14,679 - INFO - Creating container for pylint-dev__pylint-6506...
+2026-12-01 13:54:17,966 - INFO - Container for pylint-dev__pylint-6506 created: 51823d3bf62b2fc240ab5c3e5697c63edba2f311c660431c34a37722bbffe778
+2026-12-01 13:54:18,076 - INFO - Container for pylint-dev__pylint-6506 started: 51823d3bf62b2fc240ab5c3e5697c63edba2f311c660431c34a37722bbffe778
+2026-12-01 13:54:18,076 - INFO - Intermediate patch for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pylint-dev__pylint-6506/patch.diff, now applying to container...
+2026-12-01 13:54:18,168 - INFO - >>>>> Applied Patch:
+Checking patch pylint/lint/run.py...
+warning: pylint/lint/run.py has type 100755, expected 100644
+Applied patch pylint/lint/run.py cleanly.
+
+2026-12-01 13:54:18,403 - INFO - Git diff before:
+diff --git a/pylint/lint/run.py b/pylint/lint/run.py
+index 778e6444..9686af1f 100755
+--- a/pylint/lint/run.py
++++ b/pylint/lint/run.py
+@@ -13,7 +13,7 @@ from typing import Any
+ 
+ from pylint import config
+ from pylint.config.config_initialization import _config_initialization
+-from pylint.config.exceptions import ArgumentPreprocessingError
++from pylint.config.exceptions import ArgumentPreprocessingError, _UnrecognizedOptionError
+ from pylint.config.utils import _preprocess_options
+ from pylint.constants import full_version
+ from pylint.lint.base_options import _make_run_options
+@@ -132,9 +132,12 @@ group are mutually exclusive.",
+         linter.disable("I")
+         linter.enable("c-extension-no-member")
+ 
+-        args = _config_initialization(
+-            linter, args, reporter, config_file=self._rcfile, verbose_mode=self.verbose
+-        )
++        try:
++            args = _config_initialization(
++                linter, args, reporter, config_file=self._rcfile, verbose_mode=self.verbose
++            )
++        except _UnrecognizedOptionError:
++            sys.exit(32)
+ 
+         if linter.config.jobs < 0:
+             print(
+2026-12-01 13:54:18,403 - INFO - Eval script for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pylint-dev__pylint-6506/eval.sh; copying to container...
+2026-12-01 13:54:21,715 - INFO - Test runtime: 3.26 seconds
+2026-12-01 13:54:21,716 - INFO - Test output for pylint-dev__pylint-6506 written to logs/run_evaluation/pylint-dev__pylint-6506__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pylint-dev__pylint-6506/test_output.txt
+2026-12-01 13:54:21,768 - INFO - Git diff after:
+diff --git a/pylint/lint/run.py b/pylint/lint/run.py
+index 778e6444..9686af1f 100755
+--- a/pylint/lint/run.py
++++ b/pylint/lint/run.py
+@@ -13,7 +13,7 @@ from typing import Any
+ 
+ from pylint import config
+ from pylint.config.config_initialization import _config_initialization
+-from pylint.config.exceptions import ArgumentPreprocessingError
++from pylint.config.exceptions import ArgumentPreprocessingError, _UnrecognizedOptionError
+ from pylint.config.utils import _preprocess_options
+ from pylint.constants import full_version
+ from pylint.lint.base_options import _make_run_options
+@@ -132,9 +132,12 @@ group are mutually exclusive.",
+         linter.disable("I")
+         linter.enable("c-extension-no-member")
+ 
+-        args = _config_initialization(
+-            linter, args, reporter, config_file=self._rcfile, verbose_mode=self.verbose
+-        )
++        try:
++            args = _config_initialization(
++                linter, args, reporter, config_file=self._rcfile, verbose_mode=self.verbose
++            )
++        except _UnrecognizedOptionError:
++            sys.exit(32)
+ 
+         if linter.config.jobs < 0:
+             print(
+2026-12-01 13:54:21,768 - INFO - Grading answer for pylint-dev__pylint-6506...
+2026-12-01 13:54:21,770 - INFO - report: {'pylint-dev__pylint-6506': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/config/test_config.py::test_unknown_option_name', 'tests/config/test_config.py::test_unknown_short_option_name']}, 'PASS_TO_PASS': {'success': ['tests/config/test_config.py::test_can_read_toml_env_variable', 'tests/config/test_config.py::test_unknown_message_id', 'tests/config/test_config.py::test_unknown_confidence', 'tests/config/test_config.py::test_unknown_yes_no', 'tests/config/test_config.py::test_unknown_py_version', 'tests/config/test_config.py::test_short_verbose'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-6506: resolved: False
+2026-12-01 13:54:21,771 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__source_only__seed20261119__a01...
+2026-12-01 13:54:36,894 - INFO - Container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:54:36,894 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__source_only__seed20261119__a01...
+2026-12-01 13:54:36,932 - INFO - Container sweb.eval.pylint-dev__pylint-6506.pylint-dev__pylint-6506__source_only__seed20261119__a01 removed successfully.

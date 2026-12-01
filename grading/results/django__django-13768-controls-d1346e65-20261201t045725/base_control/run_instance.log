@@ -1,0 +1,18 @@
+2026-12-01 05:03:06,416 - INFO - Creating container for django__django-13768...
+2026-12-01 05:03:15,868 - INFO - Container for django__django-13768 created: 676bcb84407591caf8fcda4f60d32c064f9331981943d46b3de59034d15f7949
+2026-12-01 05:03:15,952 - INFO - Container for django__django-13768 started: 676bcb84407591caf8fcda4f60d32c064f9331981943d46b3de59034d15f7949
+2026-12-01 05:03:15,952 - INFO - Skipping model patch for django__django-13768 (--no-patch mode)
+2026-12-01 05:03:16,569 - INFO - Git diff before:
+
+2026-12-01 05:03:16,570 - INFO - Eval script for django__django-13768 written to logs/run_evaluation/base-django__django-13768-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-13768/eval.sh; copying to container...
+2026-12-01 05:03:20,925 - INFO - Test runtime: 4.32 seconds
+2026-12-01 05:03:20,926 - INFO - Test output for django__django-13768 written to logs/run_evaluation/base-django__django-13768-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-13768/test_output.txt
+2026-12-01 05:03:20,972 - INFO - Git diff after:
+
+2026-12-01 05:03:20,972 - INFO - Grading answer for django__django-13768...
+2026-12-01 05:03:20,976 - INFO - report: {'django__django-13768': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_send_robust_fail (dispatch.tests.DispatcherTests)']}, 'PASS_TO_PASS': {'success': ['test_receiver_signal_list (dispatch.tests.ReceiverTestCase)', 'test_receiver_single_signal (dispatch.tests.ReceiverTestCase)', 'test_cached_garbaged_collected (dispatch.tests.DispatcherTests)', 'test_cannot_connect_no_kwargs (dispatch.tests.DispatcherTests)', 'test_cannot_connect_non_callable (dispatch.tests.DispatcherTests)', 'test_disconnection (dispatch.tests.DispatcherTests)', 'test_garbage_collected (dispatch.tests.DispatcherTests)', 'test_has_listeners (dispatch.tests.DispatcherTests)', 'test_multiple_registration (dispatch.tests.DispatcherTests)', 'test_send (dispatch.tests.DispatcherTests)', 'test_send_connected_no_sender (dispatch.tests.DispatcherTests)', 'test_send_different_no_sender (dispatch.tests.DispatcherTests)', 'test_send_no_receivers (dispatch.tests.DispatcherTests)', 'test_send_robust_ignored_sender (dispatch.tests.DispatcherTests)', 'test_send_robust_no_receivers (dispatch.tests.DispatcherTests)', 'test_send_robust_success (dispatch.tests.DispatcherTests)', 'test_uid_registration (dispatch.tests.DispatcherTests)', 'test_values_returned_by_disconnection (dispatch.tests.DispatcherTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13768: resolved: False
+2026-12-01 05:03:20,976 - INFO - Attempting to stop container sweb.eval.django__django-13768.base-django__django-13768-controls-d1346e65-20261201t045725...
+2026-12-01 05:03:36,146 - INFO - Container sweb.eval.django__django-13768.base-django__django-13768-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:03:36,146 - INFO - Attempting to remove container sweb.eval.django__django-13768.base-django__django-13768-controls-d1346e65-20261201t045725...
+2026-12-01 05:03:36,215 - INFO - Container sweb.eval.django__django-13768.base-django__django-13768-controls-d1346e65-20261201t045725 removed successfully.

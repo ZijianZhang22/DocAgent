@@ -1,0 +1,55 @@
+2026-12-01 13:56:32,920 - INFO - Creating container for scikit-learn__scikit-learn-25500...
+2026-12-01 13:56:32,958 - INFO - Container for scikit-learn__scikit-learn-25500 created: 7a786379191bacf490e652d2efb975b48c79ae76c1d54522d4e15f198695131b
+2026-12-01 13:56:33,072 - INFO - Container for scikit-learn__scikit-learn-25500 started: 7a786379191bacf490e652d2efb975b48c79ae76c1d54522d4e15f198695131b
+2026-12-01 13:56:33,072 - INFO - Intermediate patch for scikit-learn__scikit-learn-25500 written to logs/run_evaluation/scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-25500/patch.diff, now applying to container...
+2026-12-01 13:56:33,169 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/calibration.py...
+warning: sklearn/calibration.py has type 100755, expected 100644
+Applied patch sklearn/calibration.py cleanly.
+
+2026-12-01 13:56:33,457 - INFO - Git diff before:
+diff --git a/sklearn/calibration.py b/sklearn/calibration.py
+index 2c4a33616..6cebc7015 100755
+--- a/sklearn/calibration.py
++++ b/sklearn/calibration.py
+@@ -760,7 +760,11 @@ class _CalibratedClassifier:
+                 # When binary, `predictions` consists only of predictions for
+                 # clf.classes_[1] but `pos_class_indices` = 0
+                 class_idx += 1
+-            proba[:, class_idx] = calibrator.predict(this_pred)
++            pred_result = calibrator.predict(this_pred)
++            # Handle case where predict returns a DataFrame due to set_config(transform_output="pandas")
++            if hasattr(pred_result, 'values'):
++                pred_result = pred_result.values
++            proba[:, class_idx] = pred_result
+ 
+         # Normalize the probabilities
+         if n_classes == 2:
+2026-12-01 13:56:33,457 - INFO - Eval script for scikit-learn__scikit-learn-25500 written to logs/run_evaluation/scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-25500/eval.sh; copying to container...
+2026-12-01 13:56:38,602 - INFO - Test runtime: 5.10 seconds
+2026-12-01 13:56:38,602 - INFO - Test output for scikit-learn__scikit-learn-25500 written to logs/run_evaluation/scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-25500/test_output.txt
+2026-12-01 13:56:38,653 - INFO - Git diff after:
+diff --git a/sklearn/calibration.py b/sklearn/calibration.py
+index 2c4a33616..6cebc7015 100755
+--- a/sklearn/calibration.py
++++ b/sklearn/calibration.py
+@@ -760,7 +760,11 @@ class _CalibratedClassifier:
+                 # When binary, `predictions` consists only of predictions for
+                 # clf.classes_[1] but `pos_class_indices` = 0
+                 class_idx += 1
+-            proba[:, class_idx] = calibrator.predict(this_pred)
++            pred_result = calibrator.predict(this_pred)
++            # Handle case where predict returns a DataFrame due to set_config(transform_output="pandas")
++            if hasattr(pred_result, 'values'):
++                pred_result = pred_result.values
++            proba[:, class_idx] = pred_result
+ 
+         # Normalize the probabilities
+         if n_classes == 2:
+2026-12-01 13:56:38,653 - INFO - Grading answer for scikit-learn__scikit-learn-25500...
+2026-12-01 13:56:38,656 - INFO - report: {'scikit-learn__scikit-learn-25500': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/tests/test_isotonic.py::test_isotonic_regression_output_predict']}, 'PASS_TO_PASS': {'success': ['sklearn/tests/test_isotonic.py::test_permutation_invariance', 'sklearn/tests/test_isotonic.py::test_check_increasing_small_number_of_samples', 'sklearn/tests/test_isotonic.py::test_check_increasing_up', 'sklearn/tests/test_isotonic.py::test_check_increasing_up_extreme', 'sklearn/tests/test_isotonic.py::test_check_increasing_down', 'sklearn/tests/test_isotonic.py::test_check_increasing_down_extreme', 'sklearn/tests/test_isotonic.py::test_check_ci_warn', 'sklearn/tests/test_isotonic.py::test_isotonic_regression', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_ties_min', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_ties_max', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_ties_secondary_', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_with_ties_in_differently_sized_groups', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_reversed', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_auto_decreasing', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_auto_increasing', 'sklearn/tests/test_isotonic.py::test_assert_raises_exceptions', 'sklearn/tests/test_isotonic.py::test_isotonic_sample_weight_parameter_default_value', 'sklearn/tests/test_isotonic.py::test_isotonic_min_max_boundaries', 'sklearn/tests/test_isotonic.py::test_isotonic_sample_weight', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_oob_raise', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_oob_clip', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_oob_nan', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_pickle', 'sklearn/tests/test_isotonic.py::test_isotonic_duplicate_min_entry', 'sklearn/tests/test_isotonic.py::test_isotonic_ymin_ymax', 'sklearn/tests/test_isotonic.py::test_isotonic_zero_weight_loop', 'sklearn/tests/test_isotonic.py::test_fast_predict', 'sklearn/tests/test_isotonic.py::test_isotonic_copy_before_fit', 'sklearn/tests/test_isotonic.py::test_isotonic_dtype', 'sklearn/tests/test_isotonic.py::test_isotonic_mismatched_dtype[int32]', 'sklearn/tests/test_isotonic.py::test_isotonic_mismatched_dtype[int64]', 'sklearn/tests/test_isotonic.py::test_isotonic_mismatched_dtype[float32]', 'sklearn/tests/test_isotonic.py::test_isotonic_mismatched_dtype[float64]', 'sklearn/tests/test_isotonic.py::test_make_unique_dtype', 'sklearn/tests/test_isotonic.py::test_make_unique_tolerance[float64]', 'sklearn/tests/test_isotonic.py::test_make_unique_tolerance[float32]', 'sklearn/tests/test_isotonic.py::test_isotonic_make_unique_tolerance', 'sklearn/tests/test_isotonic.py::test_isotonic_non_regression_inf_slope', 'sklearn/tests/test_isotonic.py::test_isotonic_thresholds[True]', 'sklearn/tests/test_isotonic.py::test_isotonic_thresholds[False]', 'sklearn/tests/test_isotonic.py::test_input_shape_validation', 'sklearn/tests/test_isotonic.py::test_isotonic_2darray_more_than_1_feature', 'sklearn/tests/test_isotonic.py::test_isotonic_regression_sample_weight_not_overwritten', 'sklearn/tests/test_isotonic.py::test_get_feature_names_out[1d]', 'sklearn/tests/test_isotonic.py::test_get_feature_names_out[2d]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-25500: resolved: False
+2026-12-01 13:56:38,656 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-25500.scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01...
+2026-12-01 13:56:53,788 - INFO - Container sweb.eval.scikit-learn__scikit-learn-25500.scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:56:53,788 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-25500.scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01...
+2026-12-01 13:56:53,821 - INFO - Container sweb.eval.scikit-learn__scikit-learn-25500.scikit-learn__scikit-learn-25500__selective_stale__seed20261119__a01 removed successfully.

@@ -1,0 +1,97 @@
+2026-12-01 13:56:54,820 - INFO - Creating container for django__django-14730...
+2026-12-01 13:56:54,853 - INFO - Container for django__django-14730 created: 7ffdd16d471533cc8ccc19902e87182175755fdd6f4a0d9485d7681caefc7215
+2026-12-01 13:56:54,971 - INFO - Container for django__django-14730 started: 7ffdd16d471533cc8ccc19902e87182175755fdd6f4a0d9485d7681caefc7215
+2026-12-01 13:56:54,971 - INFO - Intermediate patch for django__django-14730 written to logs/run_evaluation/django__django-14730__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14730/patch.diff, now applying to container...
+2026-12-01 13:56:55,050 - INFO - >>>>> Applied Patch:
+Checking patch django/db/models/fields/related.py...
+warning: django/db/models/fields/related.py has type 100755, expected 100644
+Applied patch django/db/models/fields/related.py cleanly.
+
+2026-12-01 13:56:55,726 - INFO - Git diff before:
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index febaadbb5b..4e97d341b3 100755
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -1214,6 +1214,7 @@ class ManyToManyField(RelatedField):
+             *self._check_relationship_model(**kwargs),
+             *self._check_ignored_options(**kwargs),
+             *self._check_table_uniqueness(**kwargs),
++            *self._check_symmetrical_related_name(**kwargs),
+         ]
+ 
+     def _check_unique(self, **kwargs):
+@@ -1260,6 +1261,25 @@ class ManyToManyField(RelatedField):
+ 
+         return warnings
+ 
++    def _check_symmetrical_related_name(self, **kwargs):
++        """
++        Prevent developers from defining a related_name on symmetrical
++        ManyToManyFields as it is ignored.
++        """
++        # Check if this is a symmetrical ManyToManyField
++        if self.remote_field.symmetrical:
++            # For self-referential relationships or when symmetrical=True,
++            # no reverse relation is created, so related_name is meaningless
++            if self.remote_field.related_name is not None:
++                return [
++                    checks.Error(
++                        "ManyToManyField with symmetrical=True cannot have a related_name.",
++                        obj=self,
++                        id='fields.E335',
++                    )
++                ]
++        return []
++
+     def _check_relationship_model(self, from_model=None, **kwargs):
+         if hasattr(self.remote_field.through, '_meta'):
+             qualified_model_name = "%s.%s" % (
+2026-12-01 13:56:55,726 - INFO - Eval script for django__django-14730 written to logs/run_evaluation/django__django-14730__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14730/eval.sh; copying to container...
+2026-12-01 13:57:00,900 - INFO - Test runtime: 5.14 seconds
+2026-12-01 13:57:00,900 - INFO - Test output for django__django-14730 written to logs/run_evaluation/django__django-14730__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14730/test_output.txt
+2026-12-01 13:57:00,961 - INFO - Git diff after:
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index febaadbb5b..4e97d341b3 100755
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -1214,6 +1214,7 @@ class ManyToManyField(RelatedField):
+             *self._check_relationship_model(**kwargs),
+             *self._check_ignored_options(**kwargs),
+             *self._check_table_uniqueness(**kwargs),
++            *self._check_symmetrical_related_name(**kwargs),
+         ]
+ 
+     def _check_unique(self, **kwargs):
+@@ -1260,6 +1261,25 @@ class ManyToManyField(RelatedField):
+ 
+         return warnings
+ 
++    def _check_symmetrical_related_name(self, **kwargs):
++        """
++        Prevent developers from defining a related_name on symmetrical
++        ManyToManyFields as it is ignored.
++        """
++        # Check if this is a symmetrical ManyToManyField
++        if self.remote_field.symmetrical:
++            # For self-referential relationships or when symmetrical=True,
++            # no reverse relation is created, so related_name is meaningless
++            if self.remote_field.related_name is not None:
++                return [
++                    checks.Error(
++                        "ManyToManyField with symmetrical=True cannot have a related_name.",
++                        obj=self,
++                        id='fields.E335',
++                    )
++                ]
++        return []
++
+     def _check_relationship_model(self, from_model=None, **kwargs):
+         if hasattr(self.remote_field.through, '_meta'):
+             qualified_model_name = "%s.%s" % (
+2026-12-01 13:57:00,961 - INFO - Grading answer for django__django-14730...
+2026-12-01 13:57:01,192 - INFO - report: {'django__django-14730': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': False, 'resolved': False, 'infra_failure': False}}
+Result for django__django-14730: resolved: False
+2026-12-01 13:57:01,192 - INFO - Attempting to stop container sweb.eval.django__django-14730.django__django-14730__static_stale__seed20261119__a01...
+2026-12-01 13:57:16,338 - INFO - Container sweb.eval.django__django-14730.django__django-14730__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:57:16,339 - INFO - Attempting to remove container sweb.eval.django__django-14730.django__django-14730__static_stale__seed20261119__a01...
+2026-12-01 13:57:16,409 - INFO - Container sweb.eval.django__django-14730.django__django-14730__static_stale__seed20261119__a01 removed successfully.

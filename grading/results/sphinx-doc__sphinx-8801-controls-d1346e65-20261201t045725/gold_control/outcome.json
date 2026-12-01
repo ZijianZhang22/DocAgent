@@ -1,0 +1,48 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-sphinx-doc__sphinx-8801-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/test_ext_autodoc_autoclass.py::test_classes",
+          "tests/test_ext_autodoc_autoclass.py::test_instance_variable",
+          "tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable",
+          "tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes",
+          "tests/test_ext_autodoc_autoclass.py::test_decorators",
+          "tests/test_ext_autodoc_autoclass.py::test_slots_attribute",
+          "tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type",
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:09:08,711 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:09:13,022 - INFO - Test runtime: 4.01 seconds"
+  ],
+  "elapsed_s": 20.8
+}

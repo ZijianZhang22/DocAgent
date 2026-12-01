@@ -1,0 +1,85 @@
+2026-12-01 13:52:15,619 - INFO - Creating container for sympy__sympy-17655...
+2026-12-01 13:52:23,199 - INFO - Container for sympy__sympy-17655 created: 0ff4b4376e99c72da0ce514c39cb2fbd2da62b437c828e549fa0c5ff0f915dc7
+2026-12-01 13:52:23,414 - INFO - Container for sympy__sympy-17655 started: 0ff4b4376e99c72da0ce514c39cb2fbd2da62b437c828e549fa0c5ff0f915dc7
+2026-12-01 13:52:23,414 - INFO - Intermediate patch for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-17655/patch.diff, now applying to container...
+2026-12-01 13:52:23,494 - INFO - >>>>> Applied Patch:
+Checking patch sympy/geometry/point.py...
+warning: sympy/geometry/point.py has type 100755, expected 100644
+Applied patch sympy/geometry/point.py cleanly.
+
+2026-12-01 13:52:23,809 - INFO - Git diff before:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..c84fa33e1e 100755
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -216,7 +216,26 @@ def __add__(self, other):
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
+-            raise GeometryError("Don't know how to add {} and a Point object".format(other))
++            # Handle case where other is a multiplication result (e.g., 2.0*Point)
++            # Try to see if we can handle it by converting to a proper expression
++            from sympy.core.mul import Mul
++            if isinstance(other, Mul):
++                # If this is a multiplication of a scalar and a Point,
++                # we should be able to evaluate it properly
++                try:
++                    # Try to evaluate the multiplication first
++                    evaluated = other
++                    if hasattr(evaluated, 'doit'):
++                        evaluated = evaluated.doit()
++                    # Now try to create a Point from the result
++                    if isinstance(evaluated, Point):
++                        s, o = Point._normalize_dimension(self, evaluated)
++                    else:
++                        raise GeometryError("Don't know how to add {} and a Point object".format(other))
++                except (TypeError, GeometryError):
++                    raise GeometryError("Don't know how to add {} and a Point object".format(other))
++            else:
++                raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+         return Point(coords, evaluate=False)
+2026-12-01 13:52:23,809 - INFO - Eval script for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-17655/eval.sh; copying to container...
+2026-12-01 13:52:34,870 - INFO - Test runtime: 11.02 seconds
+2026-12-01 13:52:34,871 - INFO - Test output for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-17655/test_output.txt
+2026-12-01 13:52:34,912 - INFO - Git diff after:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..c84fa33e1e 100755
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -216,7 +216,26 @@ def __add__(self, other):
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
+-            raise GeometryError("Don't know how to add {} and a Point object".format(other))
++            # Handle case where other is a multiplication result (e.g., 2.0*Point)
++            # Try to see if we can handle it by converting to a proper expression
++            from sympy.core.mul import Mul
++            if isinstance(other, Mul):
++                # If this is a multiplication of a scalar and a Point,
++                # we should be able to evaluate it properly
++                try:
++                    # Try to evaluate the multiplication first
++                    evaluated = other
++                    if hasattr(evaluated, 'doit'):
++                        evaluated = evaluated.doit()
++                    # Now try to create a Point from the result
++                    if isinstance(evaluated, Point):
++                        s, o = Point._normalize_dimension(self, evaluated)
++                    else:
++                        raise GeometryError("Don't know how to add {} and a Point object".format(other))
++                except (TypeError, GeometryError):
++                    raise GeometryError("Don't know how to add {} and a Point object".format(other))
++            else:
++                raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+         return Point(coords, evaluate=False)
+2026-12-01 13:52:34,913 - INFO - Grading answer for sympy__sympy-17655...
+2026-12-01 13:52:34,914 - INFO - report: {'sympy__sympy-17655': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_point', 'test_point3D']}, 'PASS_TO_PASS': {'success': ['test_Point2D', 'test_issue_9214', 'test_issue_11617', 'test_transform', 'test_concyclic_doctest_bug', 'test_arguments', 'test_unit', 'test_dot', 'test__normalize_dimension'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-17655: resolved: False
+2026-12-01 13:52:34,914 - INFO - Attempting to stop container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__source_only__seed20261119__a01...
+2026-12-01 13:52:50,138 - INFO - Container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:52:50,138 - INFO - Attempting to remove container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__source_only__seed20261119__a01...
+2026-12-01 13:52:50,245 - INFO - Container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__source_only__seed20261119__a01 removed successfully.

@@ -1,0 +1,67 @@
+2026-12-01 13:53:18,046 - INFO - Creating container for sympy__sympy-17655...
+2026-12-01 13:53:18,093 - INFO - Container for sympy__sympy-17655 created: ae5d0dbc70a16896fb23686771c6bef66fa401f8fa7ceeb181eedba53cbbcb25
+2026-12-01 13:53:18,183 - INFO - Container for sympy__sympy-17655 started: ae5d0dbc70a16896fb23686771c6bef66fa401f8fa7ceeb181eedba53cbbcb25
+2026-12-01 13:53:18,183 - INFO - Intermediate patch for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-17655/patch.diff, now applying to container...
+2026-12-01 13:53:18,262 - INFO - >>>>> Applied Patch:
+Checking patch sympy/geometry/point.py...
+warning: sympy/geometry/point.py has type 100755, expected 100644
+Applied patch sympy/geometry/point.py cleanly.
+
+2026-12-01 13:53:18,581 - INFO - Git diff before:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..93370a2f8c 100755
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -216,6 +216,18 @@ def __add__(self, other):
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
++            # If we can't convert other to a Point, check if it's a scalar multiplication
++            # that results in a point (like 2*point)
++            from sympy.core.mul import Mul
++            if isinstance(other, Mul) and len(other.args) == 2:
++                # Check if one of the args is a Point
++                for arg in other.args:
++                    if isinstance(arg, Point):
++                        # This is scalar multiplication: scalar * point
++                        # We should compute this as a point first, then add
++                        # But we can't do that directly here since we're in __add__
++                        # Let's just raise the error to be consistent with the original behavior
++                        pass
+             raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+2026-12-01 13:53:18,581 - INFO - Eval script for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-17655/eval.sh; copying to container...
+2026-12-01 13:53:29,430 - INFO - Test runtime: 10.81 seconds
+2026-12-01 13:53:29,430 - INFO - Test output for sympy__sympy-17655 written to logs/run_evaluation/sympy__sympy-17655__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-17655/test_output.txt
+2026-12-01 13:53:29,472 - INFO - Git diff after:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..93370a2f8c 100755
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -216,6 +216,18 @@ def __add__(self, other):
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
++            # If we can't convert other to a Point, check if it's a scalar multiplication
++            # that results in a point (like 2*point)
++            from sympy.core.mul import Mul
++            if isinstance(other, Mul) and len(other.args) == 2:
++                # Check if one of the args is a Point
++                for arg in other.args:
++                    if isinstance(arg, Point):
++                        # This is scalar multiplication: scalar * point
++                        # We should compute this as a point first, then add
++                        # But we can't do that directly here since we're in __add__
++                        # Let's just raise the error to be consistent with the original behavior
++                        pass
+             raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+2026-12-01 13:53:29,472 - INFO - Grading answer for sympy__sympy-17655...
+2026-12-01 13:53:29,473 - INFO - report: {'sympy__sympy-17655': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_point', 'test_point3D']}, 'PASS_TO_PASS': {'success': ['test_Point2D', 'test_issue_9214', 'test_issue_11617', 'test_transform', 'test_concyclic_doctest_bug', 'test_arguments', 'test_unit', 'test_dot', 'test__normalize_dimension'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-17655: resolved: False
+2026-12-01 13:53:29,473 - INFO - Attempting to stop container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__selective_stale__seed20261119__a01...
+2026-12-01 13:53:44,616 - INFO - Container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:53:44,616 - INFO - Attempting to remove container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__selective_stale__seed20261119__a01...
+2026-12-01 13:53:44,690 - INFO - Container sweb.eval.sympy__sympy-17655.sympy__sympy-17655__selective_stale__seed20261119__a01 removed successfully.

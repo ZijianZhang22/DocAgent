@@ -1,0 +1,18 @@
+2026-12-01 05:11:18,339 - INFO - Creating container for django__django-12308...
+2026-12-01 05:11:19,246 - INFO - Container for django__django-12308 created: 01833cb90b5667230bfb6affc74bd1497a6bff532c152f6ac4e587f98e8df7e5
+2026-12-01 05:11:19,347 - INFO - Container for django__django-12308 started: 01833cb90b5667230bfb6affc74bd1497a6bff532c152f6ac4e587f98e8df7e5
+2026-12-01 05:11:19,347 - INFO - Skipping model patch for django__django-12308 (--no-patch mode)
+2026-12-01 05:11:20,005 - INFO - Git diff before:
+
+2026-12-01 05:11:20,006 - INFO - Eval script for django__django-12308 written to logs/run_evaluation/base-django__django-12308-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12308/eval.sh; copying to container...
+2026-12-01 05:11:25,355 - INFO - Test runtime: 5.31 seconds
+2026-12-01 05:11:25,356 - INFO - Test output for django__django-12308 written to logs/run_evaluation/base-django__django-12308-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12308/test_output.txt
+2026-12-01 05:11:25,408 - INFO - Git diff after:
+
+2026-12-01 05:11:25,408 - INFO - Grading answer for django__django-12308...
+2026-12-01 05:11:25,413 - INFO - report: {'django__django-12308': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_json_display_for_field (admin_utils.tests.UtilsTests)', 'test_label_for_field (admin_utils.tests.UtilsTests)']}, 'PASS_TO_PASS': {'success': ['test_cyclic (admin_utils.tests.NestedObjectsTests)', 'test_non_added_parent (admin_utils.tests.NestedObjectsTests)', 'test_on_delete_do_nothing (admin_utils.tests.NestedObjectsTests)', 'test_queries (admin_utils.tests.NestedObjectsTests)', 'test_relation_on_abstract (admin_utils.tests.NestedObjectsTests)', 'test_siblings (admin_utils.tests.NestedObjectsTests)', 'test_unrelated_roots (admin_utils.tests.NestedObjectsTests)', 'test_flatten (admin_utils.tests.UtilsTests)', 'test_flatten_fieldsets (admin_utils.tests.UtilsTests)', 'test_label_for_field_form_argument (admin_utils.tests.UtilsTests)', 'test_label_for_property (admin_utils.tests.UtilsTests)', 'test_list_display_for_value (admin_utils.tests.UtilsTests)', 'test_list_display_for_value_boolean (admin_utils.tests.UtilsTests)', 'test_null_display_for_field (admin_utils.tests.UtilsTests)', 'test_number_formats_display_for_field (admin_utils.tests.UtilsTests)', 'test_number_formats_with_thousand_separator_display_for_field (admin_utils.tests.UtilsTests)', 'test_quote (admin_utils.tests.UtilsTests)', 'test_related_name (admin_utils.tests.UtilsTests)', 'test_safestring_in_field_label (admin_utils.tests.UtilsTests)', 'test_values_from_lookup_field (admin_utils.tests.UtilsTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12308: resolved: False
+2026-12-01 05:11:25,413 - INFO - Attempting to stop container sweb.eval.django__django-12308.base-django__django-12308-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:40,638 - INFO - Container sweb.eval.django__django-12308.base-django__django-12308-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:11:40,638 - INFO - Attempting to remove container sweb.eval.django__django-12308.base-django__django-12308-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:40,713 - INFO - Container sweb.eval.django__django-12308.base-django__django-12308-controls-d1346e65-20261201t045725 removed successfully.

@@ -1,0 +1,18 @@
+2026-12-01 05:09:13,261 - INFO - Creating container for sphinx-doc__sphinx-8721...
+2026-12-01 05:09:21,459 - INFO - Container for sphinx-doc__sphinx-8721 created: a86588608b94c3413a99d3f47aa801b6e344490ddea042a7eb1ede8ef69b1043
+2026-12-01 05:09:21,697 - INFO - Container for sphinx-doc__sphinx-8721 started: a86588608b94c3413a99d3f47aa801b6e344490ddea042a7eb1ede8ef69b1043
+2026-12-01 05:09:21,697 - INFO - Skipping model patch for sphinx-doc__sphinx-8721 (--no-patch mode)
+2026-12-01 05:09:21,910 - INFO - Git diff before:
+
+2026-12-01 05:09:21,910 - INFO - Eval script for sphinx-doc__sphinx-8721 written to logs/run_evaluation/base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-8721/eval.sh; copying to container...
+2026-12-01 05:09:25,962 - INFO - Test runtime: 4.01 seconds
+2026-12-01 05:09:25,963 - INFO - Test output for sphinx-doc__sphinx-8721 written to logs/run_evaluation/base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-8721/test_output.txt
+2026-12-01 05:09:26,004 - INFO - Git diff after:
+
+2026-12-01 05:09:26,004 - INFO - Grading answer for sphinx-doc__sphinx-8721...
+2026-12-01 05:09:26,010 - INFO - report: {'sphinx-doc__sphinx-8721': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_viewcode.py::test_viewcode_epub_default']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_viewcode.py::test_viewcode_epub_enabled', 'tests/test_ext_viewcode.py::test_linkcode', 'tests/test_ext_viewcode.py::test_local_source_files'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-8721: resolved: False
+2026-12-01 05:09:26,011 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-8721.base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:41,239 - INFO - Container sweb.eval.sphinx-doc__sphinx-8721.base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:09:41,239 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-8721.base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:41,331 - INFO - Container sweb.eval.sphinx-doc__sphinx-8721.base-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725 removed successfully.

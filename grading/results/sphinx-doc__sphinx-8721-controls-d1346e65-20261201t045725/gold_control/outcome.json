@@ -1,0 +1,43 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-sphinx-doc__sphinx-8721-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+          "tests/test_ext_viewcode.py::test_linkcode",
+          "tests/test_ext_viewcode.py::test_local_source_files"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:09:42,090 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:09:46,269 - INFO - Test runtime: 3.93 seconds"
+  ],
+  "elapsed_s": 20.7
+}

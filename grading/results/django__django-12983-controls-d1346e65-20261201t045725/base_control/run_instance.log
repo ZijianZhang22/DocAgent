@@ -1,0 +1,18 @@
+2026-12-01 05:11:36,784 - INFO - Creating container for django__django-12983...
+2026-12-01 05:11:46,623 - INFO - Container for django__django-12983 created: 66e345eedc4f3958d9c13243effd872dd7af7c47747a1bb8b5201ba0e7f417ec
+2026-12-01 05:11:47,771 - INFO - Container for django__django-12983 started: 66e345eedc4f3958d9c13243effd872dd7af7c47747a1bb8b5201ba0e7f417ec
+2026-12-01 05:11:47,771 - INFO - Skipping model patch for django__django-12983 (--no-patch mode)
+2026-12-01 05:11:48,429 - INFO - Git diff before:
+
+2026-12-01 05:11:48,429 - INFO - Eval script for django__django-12983 written to logs/run_evaluation/base-django__django-12983-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12983/eval.sh; copying to container...
+2026-12-01 05:11:53,362 - INFO - Test runtime: 4.89 seconds
+2026-12-01 05:11:53,363 - INFO - Test output for django__django-12983 written to logs/run_evaluation/base-django__django-12983-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12983/test_output.txt
+2026-12-01 05:11:53,417 - INFO - Git diff after:
+
+2026-12-01 05:11:53,417 - INFO - Grading answer for django__django-12983...
+2026-12-01 05:11:53,421 - INFO - report: {'django__django-12983': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_slugify (utils_tests.test_text.TestUtilsText)']}, 'PASS_TO_PASS': {'success': ['test_compress_sequence (utils_tests.test_text.TestUtilsText)', 'test_format_lazy (utils_tests.test_text.TestUtilsText)', 'test_get_text_list (utils_tests.test_text.TestUtilsText)', 'test_get_valid_filename (utils_tests.test_text.TestUtilsText)', 'test_normalize_newlines (utils_tests.test_text.TestUtilsText)', 'test_phone2numeric (utils_tests.test_text.TestUtilsText)', 'test_smart_split (utils_tests.test_text.TestUtilsText)', 'test_truncate_chars (utils_tests.test_text.TestUtilsText)', 'test_truncate_chars_html (utils_tests.test_text.TestUtilsText)', 'test_truncate_html_words (utils_tests.test_text.TestUtilsText)', 'test_truncate_words (utils_tests.test_text.TestUtilsText)', 'test_unescape_entities (utils_tests.test_text.TestUtilsText)', 'test_unescape_entities_deprecated (utils_tests.test_text.TestUtilsText)', 'test_unescape_string_literal (utils_tests.test_text.TestUtilsText)', 'test_wrap (utils_tests.test_text.TestUtilsText)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12983: resolved: False
+2026-12-01 05:11:53,422 - INFO - Attempting to stop container sweb.eval.django__django-12983.base-django__django-12983-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:08,742 - INFO - Container sweb.eval.django__django-12983.base-django__django-12983-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:12:08,742 - INFO - Attempting to remove container sweb.eval.django__django-12983.base-django__django-12983-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:08,813 - INFO - Container sweb.eval.django__django-12983.base-django__django-12983-controls-d1346e65-20261201t045725 removed successfully.

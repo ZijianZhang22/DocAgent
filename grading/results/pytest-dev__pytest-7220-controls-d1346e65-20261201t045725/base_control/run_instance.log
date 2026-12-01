@@ -1,0 +1,18 @@
+2026-12-01 05:09:04,475 - INFO - Creating container for pytest-dev__pytest-7220...
+2026-12-01 05:09:11,545 - INFO - Container for pytest-dev__pytest-7220 created: 59e01468ba5db185f40d9e4f8639ad3de8fa2424c78815064065333f77b3eb2b
+2026-12-01 05:09:11,647 - INFO - Container for pytest-dev__pytest-7220 started: 59e01468ba5db185f40d9e4f8639ad3de8fa2424c78815064065333f77b3eb2b
+2026-12-01 05:09:11,647 - INFO - Skipping model patch for pytest-dev__pytest-7220 (--no-patch mode)
+2026-12-01 05:09:11,734 - INFO - Git diff before:
+
+2026-12-01 05:09:11,734 - INFO - Eval script for pytest-dev__pytest-7220 written to logs/run_evaluation/base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725/base-control-no-patch/pytest-dev__pytest-7220/eval.sh; copying to container...
+2026-12-01 05:09:15,335 - INFO - Test runtime: 3.56 seconds
+2026-12-01 05:09:15,336 - INFO - Test output for pytest-dev__pytest-7220 written to logs/run_evaluation/base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725/base-control-no-patch/pytest-dev__pytest-7220/test_output.txt
+2026-12-01 05:09:15,379 - INFO - Git diff after:
+
+2026-12-01 05:09:15,379 - INFO - Grading answer for pytest-dev__pytest-7220...
+2026-12-01 05:09:15,380 - INFO - report: {'pytest-dev__pytest-7220': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['testing/test_nodes.py::test_failure_with_changed_cwd']}, 'PASS_TO_PASS': {'success': ['testing/test_nodes.py::test_ischildnode[--True]', 'testing/test_nodes.py::test_ischildnode[-foo-True]', 'testing/test_nodes.py::test_ischildnode[-foo/bar-True]', 'testing/test_nodes.py::test_ischildnode[-foo/bar::TestBaz-True]', 'testing/test_nodes.py::test_ischildnode[foo-food-False]', 'testing/test_nodes.py::test_ischildnode[foo/bar::TestBaz-foo/bar-False]', 'testing/test_nodes.py::test_ischildnode[foo/bar::TestBaz-foo/bar::TestBop-False]', 'testing/test_nodes.py::test_ischildnode[foo/bar-foo/bar::TestBop-True]', 'testing/test_nodes.py::test_node_from_parent_disallowed_arguments', 'testing/test_nodes.py::test__check_initialpaths_for_relpath', 'testing/test_nodes.py::test_std_warn_not_pytestwarning'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pytest-dev__pytest-7220: resolved: False
+2026-12-01 05:09:15,380 - INFO - Attempting to stop container sweb.eval.pytest-dev__pytest-7220.base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:30,482 - INFO - Container sweb.eval.pytest-dev__pytest-7220.base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:09:30,482 - INFO - Attempting to remove container sweb.eval.pytest-dev__pytest-7220.base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:30,539 - INFO - Container sweb.eval.pytest-dev__pytest-7220.base-pytest-dev__pytest-7220-controls-d1346e65-20261201t045725 removed successfully.

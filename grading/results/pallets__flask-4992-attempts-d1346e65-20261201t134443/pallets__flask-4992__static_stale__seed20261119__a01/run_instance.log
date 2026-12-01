@@ -1,0 +1,119 @@
+2026-12-01 13:48:57,784 - INFO - Creating container for pallets__flask-4992...
+2026-12-01 13:48:57,813 - INFO - Container for pallets__flask-4992 created: 4dc883b1160134e4935eb5742e65248bcbe255a287f58c60d304b700446249ee
+2026-12-01 13:48:57,906 - INFO - Container for pallets__flask-4992 started: 4dc883b1160134e4935eb5742e65248bcbe255a287f58c60d304b700446249ee
+2026-12-01 13:48:57,906 - INFO - Intermediate patch for pallets__flask-4992 written to logs/run_evaluation/pallets__flask-4992__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/pallets__flask-4992/patch.diff, now applying to container...
+2026-12-01 13:48:57,982 - INFO - >>>>> Applied Patch:
+Checking patch src/flask/config.py...
+warning: src/flask/config.py has type 100755, expected 100644
+Applied patch src/flask/config.py cleanly.
+
+2026-12-01 13:48:58,044 - INFO - Git diff before:
+diff --git a/src/flask/config.py b/src/flask/config.py
+index d4fc310f..fa50715f 100755
+--- a/src/flask/config.py
++++ b/src/flask/config.py
+@@ -234,6 +234,7 @@ class Config(dict):
+         filename: str,
+         load: t.Callable[[t.IO[t.Any]], t.Mapping],
+         silent: bool = False,
++        mode: str = "r",
+     ) -> bool:
+         """Update the values in the config from a file that is loaded
+         using the ``load`` parameter. The loaded data is passed to the
+@@ -254,6 +255,8 @@ class Config(dict):
+         :type load: ``Callable[[Reader], Mapping]`` where ``Reader``
+             implements a ``read`` method.
+         :param silent: Ignore the file if it doesn't exist.
++        :param mode: The mode to open the file with. Defaults to "r" for text mode.
++            Use "rb" for binary mode, which is required for ``tomllib.load()``.
+         :return: ``True`` if the file was loaded successfully.
+ 
+         .. versionadded:: 2.0
+@@ -261,7 +264,7 @@ class Config(dict):
+         filename = os.path.join(self.root_path, filename)
+ 
+         try:
+-            with open(filename) as f:
++            with open(filename, mode=mode) as f:
+                 obj = load(f)
+         except OSError as e:
+             if silent and e.errno in (errno.ENOENT, errno.EISDIR):
+2026-12-01 13:48:58,044 - INFO - Eval script for pallets__flask-4992 written to logs/run_evaluation/pallets__flask-4992__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/pallets__flask-4992/eval.sh; copying to container...
+2026-12-01 13:49:00,873 - INFO - Test runtime: 2.79 seconds
+2026-12-01 13:49:00,873 - INFO - Test output for pallets__flask-4992 written to logs/run_evaluation/pallets__flask-4992__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/pallets__flask-4992/test_output.txt
+2026-12-01 13:49:00,912 - INFO - Git diff after:
+diff --git a/src/flask/config.py b/src/flask/config.py
+index d4fc310f..fa50715f 100755
+--- a/src/flask/config.py
++++ b/src/flask/config.py
+@@ -234,6 +234,7 @@ class Config(dict):
+         filename: str,
+         load: t.Callable[[t.IO[t.Any]], t.Mapping],
+         silent: bool = False,
++        mode: str = "r",
+     ) -> bool:
+         """Update the values in the config from a file that is loaded
+         using the ``load`` parameter. The loaded data is passed to the
+@@ -254,6 +255,8 @@ class Config(dict):
+         :type load: ``Callable[[Reader], Mapping]`` where ``Reader``
+             implements a ``read`` method.
+         :param silent: Ignore the file if it doesn't exist.
++        :param mode: The mode to open the file with. Defaults to "r" for text mode.
++            Use "rb" for binary mode, which is required for ``tomllib.load()``.
+         :return: ``True`` if the file was loaded successfully.
+ 
+         .. versionadded:: 2.0
+@@ -261,7 +264,7 @@ class Config(dict):
+         filename = os.path.join(self.root_path, filename)
+ 
+         try:
+-            with open(filename) as f:
++            with open(filename, mode=mode) as f:
+                 obj = load(f)
+         except OSError as e:
+             if silent and e.errno in (errno.ENOENT, errno.EISDIR):
+diff --git a/tests/test_config.py b/tests/test_config.py
+index 76c5d272..580ae864 100755
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -6,7 +6,6 @@ import pytest
+ 
+ import flask
+ 
+-
+ # config keys used for the TestConfig
+ TEST_KEY = "foo"
+ SECRET_KEY = "config"
+@@ -30,13 +29,23 @@ def test_config_from_object():
+     common_object_test(app)
+ 
+ 
+-def test_config_from_file():
++def test_config_from_file_json():
+     app = flask.Flask(__name__)
+     current_dir = os.path.dirname(os.path.abspath(__file__))
+     app.config.from_file(os.path.join(current_dir, "static", "config.json"), json.load)
+     common_object_test(app)
+ 
+ 
++def test_config_from_file_toml():
++    tomllib = pytest.importorskip("tomllib", reason="tomllib added in 3.11")
++    app = flask.Flask(__name__)
++    current_dir = os.path.dirname(os.path.abspath(__file__))
++    app.config.from_file(
++        os.path.join(current_dir, "static", "config.toml"), tomllib.load, text=False
++    )
++    common_object_test(app)
++
++
+ def test_from_prefixed_env(monkeypatch):
+     monkeypatch.setenv("FLASK_STRING", "value")
+     monkeypatch.setenv("FLASK_BOOL", "true")
+2026-12-01 13:49:00,912 - INFO - Git diff changed after running eval script
+2026-12-01 13:49:00,912 - INFO - Grading answer for pallets__flask-4992...
+2026-12-01 13:49:00,912 - INFO - report: {'pallets__flask-4992': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_config.py::test_config_from_file_toml']}, 'PASS_TO_PASS': {'success': ['tests/test_config.py::test_config_from_pyfile', 'tests/test_config.py::test_config_from_object', 'tests/test_config.py::test_config_from_file_json', 'tests/test_config.py::test_from_prefixed_env', 'tests/test_config.py::test_from_prefixed_env_custom_prefix', 'tests/test_config.py::test_from_prefixed_env_nested', 'tests/test_config.py::test_config_from_mapping', 'tests/test_config.py::test_config_from_class', 'tests/test_config.py::test_config_from_envvar', 'tests/test_config.py::test_config_from_envvar_missing', 'tests/test_config.py::test_config_missing', 'tests/test_config.py::test_config_missing_file', 'tests/test_config.py::test_custom_config_class', 'tests/test_config.py::test_session_lifetime', 'tests/test_config.py::test_get_namespace', 'tests/test_config.py::test_from_pyfile_weird_encoding[utf-8]', 'tests/test_config.py::test_from_pyfile_weird_encoding[iso-8859-15]', 'tests/test_config.py::test_from_pyfile_weird_encoding[latin-1]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pallets__flask-4992: resolved: False
+2026-12-01 13:49:00,912 - INFO - Attempting to stop container sweb.eval.pallets__flask-4992.pallets__flask-4992__static_stale__seed20261119__a01...
+2026-12-01 13:49:16,020 - INFO - Container sweb.eval.pallets__flask-4992.pallets__flask-4992__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:49:16,020 - INFO - Attempting to remove container sweb.eval.pallets__flask-4992.pallets__flask-4992__static_stale__seed20261119__a01...
+2026-12-01 13:49:16,049 - INFO - Container sweb.eval.pallets__flask-4992.pallets__flask-4992__static_stale__seed20261119__a01 removed successfully.

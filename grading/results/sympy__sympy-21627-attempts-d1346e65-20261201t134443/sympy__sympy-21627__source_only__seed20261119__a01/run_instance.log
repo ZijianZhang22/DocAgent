@@ -1,0 +1,61 @@
+2026-12-01 13:56:57,478 - INFO - Creating container for sympy__sympy-21627...
+2026-12-01 13:56:58,565 - INFO - Container for sympy__sympy-21627 created: 39cec80fb9cbc779c4c7903da90660561eb4534200a667e9806388d61ab333c9
+2026-12-01 13:56:58,655 - INFO - Container for sympy__sympy-21627 started: 39cec80fb9cbc779c4c7903da90660561eb4534200a667e9806388d61ab333c9
+2026-12-01 13:56:58,655 - INFO - Intermediate patch for sympy__sympy-21627 written to logs/run_evaluation/sympy__sympy-21627__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-21627/patch.diff, now applying to container...
+2026-12-01 13:56:58,724 - INFO - >>>>> Applied Patch:
+Checking patch sympy/functions/elementary/hyperbolic.py...
+warning: sympy/functions/elementary/hyperbolic.py has type 100755, expected 100644
+Applied patch sympy/functions/elementary/hyperbolic.py cleanly.
+
+2026-12-01 13:56:59,045 - INFO - Git diff before:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..0e63bd48c6 100755
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -499,6 +499,15 @@ def _eval_is_finite(self):
+         arg = self.args[0]
+         return arg.is_finite
+ 
++    def _eval_is_zero(self):
++        # cosh(x) = 0 only when x is purely imaginary and x = i*(2*n + 1)*pi/2
++        # for integer n. For most practical cases, we return None to avoid
++        # infinite recursion.
++        arg = self.args[0]
++        if arg.is_zero:
++            return False  # cosh(0) = 1, not 0
++        return None
++
+ 
+ class tanh(HyperbolicFunction):
+     r"""
+2026-12-01 13:56:59,045 - INFO - Eval script for sympy__sympy-21627 written to logs/run_evaluation/sympy__sympy-21627__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-21627/eval.sh; copying to container...
+2026-12-01 13:57:07,557 - INFO - Test runtime: 8.48 seconds
+2026-12-01 13:57:07,558 - INFO - Test output for sympy__sympy-21627 written to logs/run_evaluation/sympy__sympy-21627__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-21627/test_output.txt
+2026-12-01 13:57:07,594 - INFO - Git diff after:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..0e63bd48c6 100755
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -499,6 +499,15 @@ def _eval_is_finite(self):
+         arg = self.args[0]
+         return arg.is_finite
+ 
++    def _eval_is_zero(self):
++        # cosh(x) = 0 only when x is purely imaginary and x = i*(2*n + 1)*pi/2
++        # for integer n. For most practical cases, we return None to avoid
++        # infinite recursion.
++        arg = self.args[0]
++        if arg.is_zero:
++            return False  # cosh(0) = 1, not 0
++        return None
++
+ 
+ class tanh(HyperbolicFunction):
+     r"""
+2026-12-01 13:57:07,594 - INFO - Grading answer for sympy__sympy-21627...
+2026-12-01 13:57:07,598 - INFO - report: {'sympy__sympy-21627': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Abs']}, 'PASS_TO_PASS': {'success': ['test_re', 'test_im', 'test_sign', 'test_as_real_imag', 'test_Abs_rewrite', 'test_Abs_real', 'test_Abs_properties', 'test_abs', 'test_arg', 'test_arg_rewrite', 'test_adjoint', 'test_conjugate', 'test_conjugate_transpose', 'test_transpose', 'test_polarify', 'test_unpolarify', 'test_issue_4035', 'test_issue_3206', 'test_issue_4754_derivative_conjugate', 'test_derivatives_issue_4757', 'test_issue_11413', 'test_periodic_argument', 'test_principal_branch', 'test_issue_14216', 'test_issue_14238', 'test_zero_assumptions'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-21627: resolved: False
+2026-12-01 13:57:07,599 - INFO - Attempting to stop container sweb.eval.sympy__sympy-21627.sympy__sympy-21627__source_only__seed20261119__a01...
+2026-12-01 13:57:22,751 - INFO - Container sweb.eval.sympy__sympy-21627.sympy__sympy-21627__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:57:22,751 - INFO - Attempting to remove container sweb.eval.sympy__sympy-21627.sympy__sympy-21627__source_only__seed20261119__a01...
+2026-12-01 13:57:22,828 - INFO - Container sweb.eval.sympy__sympy-21627.sympy__sympy-21627__source_only__seed20261119__a01 removed successfully.

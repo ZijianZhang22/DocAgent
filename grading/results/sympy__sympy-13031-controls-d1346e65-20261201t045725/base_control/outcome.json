@@ -1,0 +1,50 @@
+{
+  "name": "base_control",
+  "run_id": "base-sympy__sympy-13031-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_sparse_matrix"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_transpose",
+          "test_trace",
+          "test_CL_RL",
+          "test_add",
+          "test_errors",
+          "test_len",
+          "test_sparse_zeros_sparse_eye",
+          "test_copyin",
+          "test_sparse_solve"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:08:30,201 - INFO - Skipping model patch for sympy__sympy-13031 (--no-patch mode)",
+    "2026-12-01 05:08:33,139 - INFO - Test runtime: 2.66 seconds"
+  ],
+  "elapsed_s": 25.1
+}

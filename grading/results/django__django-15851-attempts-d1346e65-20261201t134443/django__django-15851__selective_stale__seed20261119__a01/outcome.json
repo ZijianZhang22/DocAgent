@@ -1,0 +1,49 @@
+{
+  "name": "django__django-15851__selective_stale__seed20261119__a01",
+  "run_id": "django__django-15851__selective_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__selective_stale",
+  "arm": "selective_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_crash_password_does_not_leak (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:57:00,225 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:57:06,319 - INFO - Test runtime: 5.34 seconds"
+  ],
+  "elapsed_s": 22.3
+}

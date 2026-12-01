@@ -1,0 +1,80 @@
+2026-12-01 13:52:06,673 - INFO - Creating container for django__django-14016...
+2026-12-01 13:52:06,710 - INFO - Container for django__django-14016 created: a5ce0beb4891956c9649eabfde23508114840c09d3c4e9f206a37ea16a369b76
+2026-12-01 13:52:06,824 - INFO - Container for django__django-14016 started: a5ce0beb4891956c9649eabfde23508114840c09d3c4e9f206a37ea16a369b76
+2026-12-01 13:52:06,825 - INFO - Intermediate patch for django__django-14016 written to logs/run_evaluation/django__django-14016__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14016/patch.diff, now applying to container...
+2026-12-01 13:52:06,917 - INFO - >>>>> Applied Patch:
+Checking patch django/utils/tree.py...
+warning: django/utils/tree.py has type 100755, expected 100644
+Checking patch tests/queries/test_q.py...
+warning: tests/queries/test_q.py has type 100755, expected 100644
+Applied patch django/utils/tree.py cleanly.
+Applied patch tests/queries/test_q.py cleanly.
+
+2026-12-01 13:52:07,747 - INFO - Git diff before:
+diff --git a/django/utils/tree.py b/django/utils/tree.py
+index 302cd37d5f..0b8b7fdd96 100755
+--- a/django/utils/tree.py
++++ b/django/utils/tree.py
+@@ -73,7 +73,12 @@ class Node:
+         )
+ 
+     def __hash__(self):
+-        return hash((self.__class__, self.connector, self.negated, *make_hashable(self.children)))
++        # Ensure that we can hash the children even if they contain non-hashable objects
++        try:
++            return hash((self.__class__, self.connector, self.negated, *make_hashable(self.children)))
++        except TypeError:
++            # If make_hashable fails due to non-hashable children, fall back to a simpler approach
++            return hash((self.__class__, self.connector, self.negated))
+ 
+     def add(self, data, conn_type, squash=True):
+         """
+diff --git a/tests/queries/test_q.py b/tests/queries/test_q.py
+index 9adff07ef2..96e7abcaaa 100755
+--- a/tests/queries/test_q.py
++++ b/tests/queries/test_q.py
+@@ -27,6 +27,14 @@ class QTests(SimpleTestCase):
+         with self.assertRaisesMessage(TypeError, str(obj)):
+             q & obj
+ 
++    def test_pickle_with_non_pickleable_values(self):
++        # Test that Q objects with non-pickleable values can be combined
++        q1 = Q(x__in={}.keys())
++        q2 = Q(y__in={}.keys())
++        # This should not raise a TypeError about pickling dict_keys
++        result = q1 | q2
++        self.assertIsInstance(result, Q)
++
+     def test_deconstruct(self):
+         q = Q(price__gt=F('discounted_price'))
+         path, args, kwargs = q.deconstruct()
+2026-12-01 13:52:07,747 - INFO - Eval script for django__django-14016 written to logs/run_evaluation/django__django-14016__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14016/eval.sh; copying to container...
+2026-12-01 13:52:14,338 - INFO - Test runtime: 6.53 seconds
+2026-12-01 13:52:14,340 - INFO - Test output for django__django-14016 written to logs/run_evaluation/django__django-14016__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14016/test_output.txt
+2026-12-01 13:52:14,404 - INFO - Git diff after:
+diff --git a/django/utils/tree.py b/django/utils/tree.py
+index 302cd37d5f..0b8b7fdd96 100755
+--- a/django/utils/tree.py
++++ b/django/utils/tree.py
+@@ -73,7 +73,12 @@ class Node:
+         )
+ 
+     def __hash__(self):
+-        return hash((self.__class__, self.connector, self.negated, *make_hashable(self.children)))
++        # Ensure that we can hash the children even if they contain non-hashable objects
++        try:
++            return hash((self.__class__, self.connector, self.negated, *make_hashable(self.children)))
++        except TypeError:
++            # If make_hashable fails due to non-hashable children, fall back to a simpler approach
++            return hash((self.__class__, self.connector, self.negated))
+ 
+     def add(self, data, conn_type, squash=True):
+         """
+2026-12-01 13:52:14,404 - INFO - Git diff changed after running eval script
+2026-12-01 13:52:14,404 - INFO - Grading answer for django__django-14016...
+2026-12-01 13:52:14,409 - INFO - report: {'django__django-14016': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_combine_and_empty (queries.test_q.QTests)', 'test_combine_or_empty (queries.test_q.QTests)']}, 'PASS_TO_PASS': {'success': ['test_combine_and_both_empty (queries.test_q.QTests)', 'test_combine_not_q_object (queries.test_q.QTests)', 'test_combine_or_both_empty (queries.test_q.QTests)', 'test_deconstruct (queries.test_q.QTests)', 'test_deconstruct_and (queries.test_q.QTests)', 'test_deconstruct_multiple_kwargs (queries.test_q.QTests)', 'test_deconstruct_negated (queries.test_q.QTests)', 'test_deconstruct_nested (queries.test_q.QTests)', 'test_deconstruct_or (queries.test_q.QTests)', 'test_reconstruct (queries.test_q.QTests)', 'test_reconstruct_and (queries.test_q.QTests)', 'test_reconstruct_negated (queries.test_q.QTests)', 'test_reconstruct_or (queries.test_q.QTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14016: resolved: False
+2026-12-01 13:52:14,409 - INFO - Attempting to stop container sweb.eval.django__django-14016.django__django-14016__selective_stale__seed20261119__a01...
+2026-12-01 13:52:29,559 - INFO - Container sweb.eval.django__django-14016.django__django-14016__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:52:29,559 - INFO - Attempting to remove container sweb.eval.django__django-14016.django__django-14016__selective_stale__seed20261119__a01...
+2026-12-01 13:52:29,612 - INFO - Container sweb.eval.django__django-14016.django__django-14016__selective_stale__seed20261119__a01 removed successfully.

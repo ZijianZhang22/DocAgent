@@ -1,0 +1,59 @@
+2026-12-01 13:51:42,867 - INFO - Creating container for django__django-14016...
+2026-12-01 13:51:42,912 - INFO - Container for django__django-14016 created: 726fdb0ebd3464c18ad53c3e194d009f966f204ce50ee9a571f43c55b49f6f91
+2026-12-01 13:51:43,025 - INFO - Container for django__django-14016 started: 726fdb0ebd3464c18ad53c3e194d009f966f204ce50ee9a571f43c55b49f6f91
+2026-12-01 13:51:43,025 - INFO - Intermediate patch for django__django-14016 written to logs/run_evaluation/django__django-14016__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14016/patch.diff, now applying to container...
+2026-12-01 13:51:43,119 - INFO - >>>>> Applied Patch:
+Checking patch django/utils/hashable.py...
+warning: django/utils/hashable.py has type 100755, expected 100644
+Applied patch django/utils/hashable.py cleanly.
+
+2026-12-01 13:51:43,927 - INFO - Git diff before:
+diff --git a/django/utils/hashable.py b/django/utils/hashable.py
+index 7d137ccc2f..388db31b46 100755
+--- a/django/utils/hashable.py
++++ b/django/utils/hashable.py
+@@ -19,6 +19,12 @@ def make_hashable(value):
+     except TypeError:
+         if is_iterable(value):
+             return tuple(map(make_hashable, value))
+-        # Non-hashable, non-iterable.
+-        raise
++        # Non-hashable, non-iterable - for objects like dict_keys that can't be
++        # hashed but are still valid in Q objects, we convert to a string representation
++        # to avoid pickling issues while maintaining equality checks.
++        try:
++            return str(value)
++        except Exception:
++            # If even string conversion fails, raise the original error
++            raise
+     return value
+2026-12-01 13:51:43,927 - INFO - Eval script for django__django-14016 written to logs/run_evaluation/django__django-14016__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14016/eval.sh; copying to container...
+2026-12-01 13:51:50,545 - INFO - Test runtime: 6.57 seconds
+2026-12-01 13:51:50,546 - INFO - Test output for django__django-14016 written to logs/run_evaluation/django__django-14016__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-14016/test_output.txt
+2026-12-01 13:51:50,607 - INFO - Git diff after:
+diff --git a/django/utils/hashable.py b/django/utils/hashable.py
+index 7d137ccc2f..388db31b46 100755
+--- a/django/utils/hashable.py
++++ b/django/utils/hashable.py
+@@ -19,6 +19,12 @@ def make_hashable(value):
+     except TypeError:
+         if is_iterable(value):
+             return tuple(map(make_hashable, value))
+-        # Non-hashable, non-iterable.
+-        raise
++        # Non-hashable, non-iterable - for objects like dict_keys that can't be
++        # hashed but are still valid in Q objects, we convert to a string representation
++        # to avoid pickling issues while maintaining equality checks.
++        try:
++            return str(value)
++        except Exception:
++            # If even string conversion fails, raise the original error
++            raise
+     return value
+2026-12-01 13:51:50,607 - INFO - Grading answer for django__django-14016...
+2026-12-01 13:51:50,612 - INFO - report: {'django__django-14016': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_combine_and_empty (queries.test_q.QTests)', 'test_combine_or_empty (queries.test_q.QTests)']}, 'PASS_TO_PASS': {'success': ['test_combine_and_both_empty (queries.test_q.QTests)', 'test_combine_not_q_object (queries.test_q.QTests)', 'test_combine_or_both_empty (queries.test_q.QTests)', 'test_deconstruct (queries.test_q.QTests)', 'test_deconstruct_and (queries.test_q.QTests)', 'test_deconstruct_multiple_kwargs (queries.test_q.QTests)', 'test_deconstruct_negated (queries.test_q.QTests)', 'test_deconstruct_nested (queries.test_q.QTests)', 'test_deconstruct_or (queries.test_q.QTests)', 'test_reconstruct (queries.test_q.QTests)', 'test_reconstruct_and (queries.test_q.QTests)', 'test_reconstruct_negated (queries.test_q.QTests)', 'test_reconstruct_or (queries.test_q.QTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14016: resolved: False
+2026-12-01 13:51:50,612 - INFO - Attempting to stop container sweb.eval.django__django-14016.django__django-14016__static_stale__seed20261119__a01...
+2026-12-01 13:52:05,759 - INFO - Container sweb.eval.django__django-14016.django__django-14016__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:52:05,759 - INFO - Attempting to remove container sweb.eval.django__django-14016.django__django-14016__static_stale__seed20261119__a01...
+2026-12-01 13:52:05,815 - INFO - Container sweb.eval.django__django-14016.django__django-14016__static_stale__seed20261119__a01 removed successfully.

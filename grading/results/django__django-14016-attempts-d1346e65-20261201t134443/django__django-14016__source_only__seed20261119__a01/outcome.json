@@ -1,0 +1,55 @@
+{
+  "name": "django__django-14016__source_only__seed20261119__a01",
+  "run_id": "django__django-14016__source_only__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__source_only",
+  "arm": "source_only",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_combine_and_empty (queries.test_q.QTests)",
+          "test_combine_or_empty (queries.test_q.QTests)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_combine_and_both_empty (queries.test_q.QTests)",
+          "test_combine_not_q_object (queries.test_q.QTests)",
+          "test_combine_or_both_empty (queries.test_q.QTests)",
+          "test_deconstruct (queries.test_q.QTests)",
+          "test_deconstruct_and (queries.test_q.QTests)",
+          "test_deconstruct_multiple_kwargs (queries.test_q.QTests)",
+          "test_deconstruct_negated (queries.test_q.QTests)",
+          "test_deconstruct_nested (queries.test_q.QTests)",
+          "test_deconstruct_or (queries.test_q.QTests)",
+          "test_reconstruct (queries.test_q.QTests)",
+          "test_reconstruct_and (queries.test_q.QTests)",
+          "test_reconstruct_negated (queries.test_q.QTests)",
+          "test_reconstruct_or (queries.test_q.QTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:51:19,301 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:51:26,740 - INFO - Test runtime: 6.57 seconds"
+  ],
+  "elapsed_s": 27.5
+}

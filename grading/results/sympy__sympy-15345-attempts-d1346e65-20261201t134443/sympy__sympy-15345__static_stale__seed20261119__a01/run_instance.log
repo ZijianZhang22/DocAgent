@@ -1,0 +1,68 @@
+2026-12-01 13:55:18,383 - INFO - Creating container for sympy__sympy-15345...
+2026-12-01 13:55:21,532 - INFO - Container for sympy__sympy-15345 created: 46661e38c0b71be14184848251db2ef556a3882efb46330ea28e22b1175ff89b
+2026-12-01 13:55:21,644 - INFO - Container for sympy__sympy-15345 started: 46661e38c0b71be14184848251db2ef556a3882efb46330ea28e22b1175ff89b
+2026-12-01 13:55:21,644 - INFO - Intermediate patch for sympy__sympy-15345 written to logs/run_evaluation/sympy__sympy-15345__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-15345/patch.diff, now applying to container...
+2026-12-01 13:55:21,739 - INFO - >>>>> Applied Patch:
+Checking patch sympy/printing/mathematica.py...
+warning: sympy/printing/mathematica.py has type 100755, expected 100644
+Checking patch sympy/printing/tests/test_mathematica.py...
+warning: sympy/printing/tests/test_mathematica.py has type 100755, expected 100644
+Applied patch sympy/printing/mathematica.py cleanly.
+Applied patch sympy/printing/tests/test_mathematica.py cleanly.
+
+2026-12-01 13:55:22,081 - INFO - Git diff before:
+diff --git a/sympy/printing/mathematica.py b/sympy/printing/mathematica.py
+index ea7e3a2d9..53565b17b 100755
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -31,6 +31,8 @@
+     "asech": [(lambda x: True, "ArcSech")],
+     "acsch": [(lambda x: True, "ArcCsch")],
+     "conjugate": [(lambda x: True, "Conjugate")],
++    "Max": [(lambda x: True, "Max")],
++    "Min": [(lambda x: True, "Min")],
+ 
+ }
+ 
+diff --git a/sympy/printing/tests/test_mathematica.py b/sympy/printing/tests/test_mathematica.py
+index dd636d062..1578742f9 100755
+--- a/sympy/printing/tests/test_mathematica.py
++++ b/sympy/printing/tests/test_mathematica.py
+@@ -30,6 +30,13 @@ def test_Function():
+     assert mcode(conjugate(x)) == "Conjugate[x]"
+ 
+ 
++def test_MinMax():
++    from sympy.functions.elementary.miscellaneous import Max, Min
++    x = symbols('x')
++    assert mcode(Max(x, 2)) == "Max[x, 2]"
++    assert mcode(Min(x, 2)) == "Min[x, 2]"
++
++
+ def test_Pow():
+     assert mcode(x**3) == "x^3"
+     assert mcode(x**(y**3)) == "x^(y^3)"
+2026-12-01 13:55:22,081 - INFO - Eval script for sympy__sympy-15345 written to logs/run_evaluation/sympy__sympy-15345__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-15345/eval.sh; copying to container...
+2026-12-01 13:55:25,722 - INFO - Test runtime: 3.59 seconds
+2026-12-01 13:55:25,722 - INFO - Test output for sympy__sympy-15345 written to logs/run_evaluation/sympy__sympy-15345__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-15345/test_output.txt
+2026-12-01 13:55:25,772 - INFO - Git diff after:
+diff --git a/sympy/printing/mathematica.py b/sympy/printing/mathematica.py
+index ea7e3a2d9..53565b17b 100755
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -31,6 +31,8 @@
+     "asech": [(lambda x: True, "ArcSech")],
+     "acsch": [(lambda x: True, "ArcCsch")],
+     "conjugate": [(lambda x: True, "Conjugate")],
++    "Max": [(lambda x: True, "Max")],
++    "Min": [(lambda x: True, "Min")],
+ 
+ }
+2026-12-01 13:55:25,772 - INFO - Git diff changed after running eval script
+2026-12-01 13:55:25,772 - INFO - Grading answer for sympy__sympy-15345...
+2026-12-01 13:55:25,774 - INFO - report: {'sympy__sympy-15345': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Function']}, 'PASS_TO_PASS': {'success': ['test_Integer', 'test_Rational', 'test_Pow', 'test_Mul', 'test_constants', 'test_containers', 'test_Integral', 'test_Derivative'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-15345: resolved: False
+2026-12-01 13:55:25,774 - INFO - Attempting to stop container sweb.eval.sympy__sympy-15345.sympy__sympy-15345__static_stale__seed20261119__a01...
+2026-12-01 13:55:40,897 - INFO - Container sweb.eval.sympy__sympy-15345.sympy__sympy-15345__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:55:40,897 - INFO - Attempting to remove container sweb.eval.sympy__sympy-15345.sympy__sympy-15345__static_stale__seed20261119__a01...
+2026-12-01 13:55:40,951 - INFO - Container sweb.eval.sympy__sympy-15345.sympy__sympy-15345__static_stale__seed20261119__a01 removed successfully.

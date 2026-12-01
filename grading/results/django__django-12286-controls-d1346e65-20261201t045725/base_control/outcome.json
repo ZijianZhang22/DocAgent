@@ -1,0 +1,48 @@
+{
+  "name": "base_control",
+  "run_id": "base-django__django-12286-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_valid_variant_consistent_language_settings (check_framework.test_translation.TranslationCheckTests)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_inconsistent_language_settings (check_framework.test_translation.TranslationCheckTests)",
+          "test_invalid_language_code (check_framework.test_translation.TranslationCheckTests)",
+          "test_invalid_languages (check_framework.test_translation.TranslationCheckTests)",
+          "test_invalid_languages_bidi (check_framework.test_translation.TranslationCheckTests)",
+          "test_valid_language_code (check_framework.test_translation.TranslationCheckTests)",
+          "test_valid_languages (check_framework.test_translation.TranslationCheckTests)",
+          "test_valid_languages_bidi (check_framework.test_translation.TranslationCheckTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:09:19,119 - INFO - Skipping model patch for django__django-12286 (--no-patch mode)",
+    "2026-12-01 05:09:26,052 - INFO - Test runtime: 6.08 seconds"
+  ],
+  "elapsed_s": 26.4
+}

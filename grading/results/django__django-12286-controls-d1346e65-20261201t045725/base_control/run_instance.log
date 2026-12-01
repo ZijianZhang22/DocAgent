@@ -1,0 +1,18 @@
+2026-12-01 05:09:15,062 - INFO - Creating container for django__django-12286...
+2026-12-01 05:09:18,390 - INFO - Container for django__django-12286 created: 829af03dab4c29c26f4d308942dd734f029551272edb924aa162c7f51b0dd1bd
+2026-12-01 05:09:19,119 - INFO - Container for django__django-12286 started: 829af03dab4c29c26f4d308942dd734f029551272edb924aa162c7f51b0dd1bd
+2026-12-01 05:09:19,119 - INFO - Skipping model patch for django__django-12286 (--no-patch mode)
+2026-12-01 05:09:19,919 - INFO - Git diff before:
+
+2026-12-01 05:09:19,920 - INFO - Eval script for django__django-12286 written to logs/run_evaluation/base-django__django-12286-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12286/eval.sh; copying to container...
+2026-12-01 05:09:26,052 - INFO - Test runtime: 6.08 seconds
+2026-12-01 05:09:26,053 - INFO - Test output for django__django-12286 written to logs/run_evaluation/base-django__django-12286-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12286/test_output.txt
+2026-12-01 05:09:26,114 - INFO - Git diff after:
+
+2026-12-01 05:09:26,114 - INFO - Grading answer for django__django-12286...
+2026-12-01 05:09:26,120 - INFO - report: {'django__django-12286': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_valid_variant_consistent_language_settings (check_framework.test_translation.TranslationCheckTests)']}, 'PASS_TO_PASS': {'success': ['test_inconsistent_language_settings (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_invalid_languages_bidi (check_framework.test_translation.TranslationCheckTests)', 'test_valid_language_code (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages (check_framework.test_translation.TranslationCheckTests)', 'test_valid_languages_bidi (check_framework.test_translation.TranslationCheckTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12286: resolved: False
+2026-12-01 05:09:26,120 - INFO - Attempting to stop container sweb.eval.django__django-12286.base-django__django-12286-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:41,306 - INFO - Container sweb.eval.django__django-12286.base-django__django-12286-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:09:41,306 - INFO - Attempting to remove container sweb.eval.django__django-12286.base-django__django-12286-controls-d1346e65-20261201t045725...
+2026-12-01 05:09:41,378 - INFO - Container sweb.eval.django__django-12286.base-django__django-12286-controls-d1346e65-20261201t045725 removed successfully.

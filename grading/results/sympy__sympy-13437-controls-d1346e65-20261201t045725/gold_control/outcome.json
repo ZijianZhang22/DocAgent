@@ -1,0 +1,55 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-sympy__sympy-13437-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_bell"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_bernoulli",
+          "test_fibonacci",
+          "test_harmonic",
+          "test_harmonic_rational",
+          "test_harmonic_evalf",
+          "test_harmonic_rewrite_polygamma",
+          "test_harmonic_rewrite_sum",
+          "test_euler",
+          "test_euler_odd",
+          "test_euler_polynomials",
+          "test_euler_polynomial_rewrite",
+          "test_catalan",
+          "test_genocchi",
+          "test_nC_nP_nT",
+          "test_issue_8496"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:07:47,605 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:11:26,055 - INFO - Test runtime: 218.21 seconds"
+  ],
+  "elapsed_s": 234.5
+}

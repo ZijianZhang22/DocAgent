@@ -1,0 +1,44 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-django__django-13220-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_eq (test_exceptions.test_validation_error.TestValidationError)",
+          "test_eq_nested (test_exceptions.test_validation_error.TestValidationError)",
+          "test_hash (test_exceptions.test_validation_error.TestValidationError)",
+          "test_hash_nested (test_exceptions.test_validation_error.TestValidationError)"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_messages_concatenates_error_dict_values (test_exceptions.test_validation_error.TestValidationError)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:11:38,191 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:11:45,407 - INFO - Test runtime: 6.38 seconds"
+  ],
+  "elapsed_s": 23.3
+}

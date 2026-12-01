@@ -1,0 +1,18 @@
+2026-12-01 05:05:01,893 - INFO - Creating container for matplotlib__matplotlib-23964...
+2026-12-01 05:05:09,301 - INFO - Container for matplotlib__matplotlib-23964 created: 70ff1f5b8574da82a8a6c228c248734e5b361b9b646f7505d85c9dff579386d0
+2026-12-01 05:05:09,417 - INFO - Container for matplotlib__matplotlib-23964 started: 70ff1f5b8574da82a8a6c228c248734e5b361b9b646f7505d85c9dff579386d0
+2026-12-01 05:05:09,418 - INFO - Skipping model patch for matplotlib__matplotlib-23964 (--no-patch mode)
+2026-12-01 05:05:10,219 - INFO - Git diff before:
+
+2026-12-01 05:05:10,219 - INFO - Eval script for matplotlib__matplotlib-23964 written to logs/run_evaluation/base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725/base-control-no-patch/matplotlib__matplotlib-23964/eval.sh; copying to container...
+2026-12-01 05:05:27,868 - INFO - Test runtime: 17.61 seconds
+2026-12-01 05:05:27,869 - INFO - Test output for matplotlib__matplotlib-23964 written to logs/run_evaluation/base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725/base-control-no-patch/matplotlib__matplotlib-23964/test_output.txt
+2026-12-01 05:05:27,909 - INFO - Git diff after:
+
+2026-12-01 05:05:27,909 - INFO - Grading answer for matplotlib__matplotlib-23964...
+2026-12-01 05:05:27,912 - INFO - report: {'matplotlib__matplotlib-23964': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['lib/matplotlib/tests/test_backend_ps.py::test_empty_line']}, 'PASS_TO_PASS': {'success': ['lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[ps-portrait]', 'lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[ps-landscape]', 'lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[ps', 'lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[eps-portrait]', 'lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[eps-landscape]', 'lib/matplotlib/tests/test_backend_ps.py::test_savefig_to_stringio[eps', 'lib/matplotlib/tests/test_backend_ps.py::test_patheffects', 'lib/matplotlib/tests/test_backend_ps.py::test_transparency[eps]', 'lib/matplotlib/tests/test_backend_ps.py::test_bbox', 'lib/matplotlib/tests/test_backend_ps.py::test_failing_latex', 'lib/matplotlib/tests/test_backend_ps.py::test_text_clip[eps]', 'lib/matplotlib/tests/test_backend_ps.py::test_d_glyph', 'lib/matplotlib/tests/test_backend_ps.py::test_fonttype[3]', 'lib/matplotlib/tests/test_backend_ps.py::test_fonttype[42]', 'lib/matplotlib/tests/test_backend_ps.py::test_linedash', 'lib/matplotlib/tests/test_backend_ps.py::test_no_duplicate_definition'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for matplotlib__matplotlib-23964: resolved: False
+2026-12-01 05:05:27,913 - INFO - Attempting to stop container sweb.eval.matplotlib__matplotlib-23964.base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:43,085 - INFO - Container sweb.eval.matplotlib__matplotlib-23964.base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:05:43,085 - INFO - Attempting to remove container sweb.eval.matplotlib__matplotlib-23964.base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:43,147 - INFO - Container sweb.eval.matplotlib__matplotlib-23964.base-matplotlib__matplotlib-23964-controls-d1346e65-20261201t045725 removed successfully.

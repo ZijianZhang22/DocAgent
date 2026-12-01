@@ -1,0 +1,18 @@
+2026-12-01 05:11:23,874 - INFO - Creating container for sympy__sympy-15345...
+2026-12-01 05:11:24,412 - INFO - Container for sympy__sympy-15345 created: b45e6f8d8c1dfb2eef80a315c8396c0ea98a84cfd8dd224f9dbd9b61d602014c
+2026-12-01 05:11:24,499 - INFO - Container for sympy__sympy-15345 started: b45e6f8d8c1dfb2eef80a315c8396c0ea98a84cfd8dd224f9dbd9b61d602014c
+2026-12-01 05:11:24,499 - INFO - Skipping model patch for sympy__sympy-15345 (--no-patch mode)
+2026-12-01 05:11:24,761 - INFO - Git diff before:
+
+2026-12-01 05:11:24,762 - INFO - Eval script for sympy__sympy-15345 written to logs/run_evaluation/base-sympy__sympy-15345-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-15345/eval.sh; copying to container...
+2026-12-01 05:11:27,345 - INFO - Test runtime: 2.55 seconds
+2026-12-01 05:11:27,345 - INFO - Test output for sympy__sympy-15345 written to logs/run_evaluation/base-sympy__sympy-15345-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-15345/test_output.txt
+2026-12-01 05:11:27,383 - INFO - Git diff after:
+
+2026-12-01 05:11:27,383 - INFO - Grading answer for sympy__sympy-15345...
+2026-12-01 05:11:27,384 - INFO - report: {'sympy__sympy-15345': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Function']}, 'PASS_TO_PASS': {'success': ['test_Integer', 'test_Rational', 'test_Pow', 'test_Mul', 'test_constants', 'test_containers', 'test_Integral', 'test_Derivative'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-15345: resolved: False
+2026-12-01 05:11:27,384 - INFO - Attempting to stop container sweb.eval.sympy__sympy-15345.base-sympy__sympy-15345-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:42,548 - INFO - Container sweb.eval.sympy__sympy-15345.base-sympy__sympy-15345-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:11:42,549 - INFO - Attempting to remove container sweb.eval.sympy__sympy-15345.base-sympy__sympy-15345-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:42,654 - INFO - Container sweb.eval.sympy__sympy-15345.base-sympy__sympy-15345-controls-d1346e65-20261201t045725 removed successfully.

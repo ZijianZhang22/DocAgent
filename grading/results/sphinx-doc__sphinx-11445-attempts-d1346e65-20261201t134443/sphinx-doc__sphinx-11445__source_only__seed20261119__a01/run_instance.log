@@ -1,0 +1,82 @@
+2026-12-01 13:51:37,332 - INFO - Creating container for sphinx-doc__sphinx-11445...
+2026-12-01 13:51:44,853 - INFO - Container for sphinx-doc__sphinx-11445 created: 98d27ff6aa5e8be18e62998cd6c01f8ce58b4c2716baf21c6a6023dcfa146736
+2026-12-01 13:51:44,951 - INFO - Container for sphinx-doc__sphinx-11445 started: 98d27ff6aa5e8be18e62998cd6c01f8ce58b4c2716baf21c6a6023dcfa146736
+2026-12-01 13:51:44,952 - INFO - Intermediate patch for sphinx-doc__sphinx-11445 written to logs/run_evaluation/sphinx-doc__sphinx-11445__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-11445/patch.diff, now applying to container...
+2026-12-01 13:51:45,030 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:15: trailing whitespace.
+                if (stripped_line.startswith(':') and 
+/tmp/patch.diff:16: trailing whitespace.
+                    ':' in stripped_line[1:] and 
+Checking patch sphinx/util/rst.py...
+warning: sphinx/util/rst.py has type 100755, expected 100644
+Applied patch sphinx/util/rst.py cleanly.
+warning: 2 lines add whitespace errors.
+
+2026-12-01 13:51:45,261 - INFO - Git diff before:
+diff --git a/sphinx/util/rst.py b/sphinx/util/rst.py
+index 7a1538325..57daeb50f 100755
+--- a/sphinx/util/rst.py
++++ b/sphinx/util/rst.py
+@@ -80,7 +80,23 @@ def prepend_prolog(content: StringList, prolog: str) -> None:
+     if prolog:
+         pos = 0
+         for line in content:
++            # Check if this is a docinfo line (metadata)
+             if docinfo_re.match(line):
++                # Domain directives like :mod:`mypackage2` should not be treated as docinfo
++                # Docinfo lines have the format ":key: value" with a space after the colon
++                # Domain directives like ":mod:`mypackage2`" don't follow this pattern
++                stripped_line = line.strip()
++                if (stripped_line.startswith(':') and 
++                    ':' in stripped_line[1:] and 
++                    not stripped_line.endswith('::')):  # Not a directive block
++                    # Find the first colon position
++                    colon_pos = stripped_line.find(':', 1)
++                    if colon_pos > 0:
++                        # If there's no space after the first colon, it's likely a domain directive
++                        # (e.g., ":mod:`mypackage2`" vs ":author: John Doe")
++                        if colon_pos + 1 < len(stripped_line) and not stripped_line[colon_pos + 1].isspace():
++                            # This is likely a domain directive, not docinfo - stop processing
++                            break
+                 pos += 1
+             else:
+                 break
+2026-12-01 13:51:45,261 - INFO - Eval script for sphinx-doc__sphinx-11445 written to logs/run_evaluation/sphinx-doc__sphinx-11445__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-11445/eval.sh; copying to container...
+2026-12-01 13:51:48,242 - INFO - Test runtime: 2.94 seconds
+2026-12-01 13:51:48,242 - INFO - Test output for sphinx-doc__sphinx-11445 written to logs/run_evaluation/sphinx-doc__sphinx-11445__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-11445/test_output.txt
+2026-12-01 13:51:48,283 - INFO - Git diff after:
+diff --git a/sphinx/util/rst.py b/sphinx/util/rst.py
+index 7a1538325..57daeb50f 100755
+--- a/sphinx/util/rst.py
++++ b/sphinx/util/rst.py
+@@ -80,7 +80,23 @@ def prepend_prolog(content: StringList, prolog: str) -> None:
+     if prolog:
+         pos = 0
+         for line in content:
++            # Check if this is a docinfo line (metadata)
+             if docinfo_re.match(line):
++                # Domain directives like :mod:`mypackage2` should not be treated as docinfo
++                # Docinfo lines have the format ":key: value" with a space after the colon
++                # Domain directives like ":mod:`mypackage2`" don't follow this pattern
++                stripped_line = line.strip()
++                if (stripped_line.startswith(':') and 
++                    ':' in stripped_line[1:] and 
++                    not stripped_line.endswith('::')):  # Not a directive block
++                    # Find the first colon position
++                    colon_pos = stripped_line.find(':', 1)
++                    if colon_pos > 0:
++                        # If there's no space after the first colon, it's likely a domain directive
++                        # (e.g., ":mod:`mypackage2`" vs ":author: John Doe")
++                        if colon_pos + 1 < len(stripped_line) and not stripped_line[colon_pos + 1].isspace():
++                            # This is likely a domain directive, not docinfo - stop processing
++                            break
+                 pos += 1
+             else:
+                 break
+2026-12-01 13:51:48,283 - INFO - Grading answer for sphinx-doc__sphinx-11445...
+2026-12-01 13:51:48,285 - INFO - report: {'sphinx-doc__sphinx-11445': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_with_newline', 'tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_without_newline'], 'failure': []}, 'PASS_TO_PASS': {'success': ['tests/test_util_rst.py::test_escape', 'tests/test_util_rst.py::test_append_epilog', 'tests/test_util_rst.py::test_prepend_prolog', 'tests/test_util_rst.py::test_prepend_prolog_with_CR', 'tests/test_util_rst.py::test_prepend_prolog_without_CR', 'tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections', 'tests/test_util_rst.py::test_textwidth', 'tests/test_util_rst.py::test_heading'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-11445: resolved: True
+2026-12-01 13:51:48,286 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-11445.sphinx-doc__sphinx-11445__source_only__seed20261119__a01...
+2026-12-01 13:52:03,426 - INFO - Container sweb.eval.sphinx-doc__sphinx-11445.sphinx-doc__sphinx-11445__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:52:03,427 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-11445.sphinx-doc__sphinx-11445__source_only__seed20261119__a01...
+2026-12-01 13:52:03,477 - INFO - Container sweb.eval.sphinx-doc__sphinx-11445.sphinx-doc__sphinx-11445__source_only__seed20261119__a01 removed successfully.

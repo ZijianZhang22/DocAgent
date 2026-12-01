@@ -1,0 +1,50 @@
+{
+  "name": "sphinx-doc__sphinx-11445__source_only__seed20261119__a01",
+  "run_id": "sphinx-doc__sphinx-11445__source_only__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__source_only",
+  "arm": "source_only",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_with_newline",
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_without_newline"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/test_util_rst.py::test_escape",
+          "tests/test_util_rst.py::test_append_epilog",
+          "tests/test_util_rst.py::test_prepend_prolog",
+          "tests/test_util_rst.py::test_prepend_prolog_with_CR",
+          "tests/test_util_rst.py::test_prepend_prolog_without_CR",
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections",
+          "tests/test_util_rst.py::test_textwidth",
+          "tests/test_util_rst.py::test_heading"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:51:45,030 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:51:48,242 - INFO - Test runtime: 2.94 seconds"
+  ],
+  "elapsed_s": 26.7
+}

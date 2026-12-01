@@ -1,0 +1,49 @@
+{
+  "name": "base_control",
+  "run_id": "base-django__django-15851-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_parameters (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_accent (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_basic (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_column (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_crash_password_does_not_leak (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_nopass (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_passfile (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_service (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)",
+          "test_ssl_certificate (dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:13:56,252 - INFO - Skipping model patch for django__django-15851 (--no-patch mode)",
+    "2026-12-01 05:14:02,465 - INFO - Test runtime: 5.46 seconds"
+  ],
+  "elapsed_s": 30.5
+}

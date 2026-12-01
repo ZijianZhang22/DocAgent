@@ -1,0 +1,18 @@
+2026-12-01 05:06:45,123 - INFO - Creating container for sympy__sympy-20212...
+2026-12-01 05:06:45,754 - INFO - Container for sympy__sympy-20212 created: a15716cdca4cd1140217435fb9ae8ea36871ae89039e34b6699686cf34785cd5
+2026-12-01 05:06:45,868 - INFO - Container for sympy__sympy-20212 started: a15716cdca4cd1140217435fb9ae8ea36871ae89039e34b6699686cf34785cd5
+2026-12-01 05:06:45,868 - INFO - Skipping model patch for sympy__sympy-20212 (--no-patch mode)
+2026-12-01 05:06:46,221 - INFO - Git diff before:
+
+2026-12-01 05:06:46,222 - INFO - Eval script for sympy__sympy-20212 written to logs/run_evaluation/base-sympy__sympy-20212-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-20212/eval.sh; copying to container...
+2026-12-01 05:07:04,140 - INFO - Test runtime: 17.88 seconds
+2026-12-01 05:07:04,141 - INFO - Test output for sympy__sympy-20212 written to logs/run_evaluation/base-sympy__sympy-20212-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-20212/test_output.txt
+2026-12-01 05:07:04,183 - INFO - Git diff after:
+
+2026-12-01 05:07:04,183 - INFO - Grading answer for sympy__sympy-20212...
+2026-12-01 05:07:04,184 - INFO - report: {'sympy__sympy-20212': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_zero']}, 'PASS_TO_PASS': {'success': ['test_rational', 'test_large_rational', 'test_negative_real', 'test_expand', 'test_issue_3449', 'test_issue_3866', 'test_negative_one', 'test_issue_4362', 'test_Pow_Expr_args', 'test_Pow_signs', 'test_power_with_noncommutative_mul_as_base', 'test_power_rewrite_exp', 'test_pow_as_base_exp', 'test_nseries', 'test_issue_6100_12942_4473', 'test_issue_6208', 'test_issue_6990', 'test_issue_6068', 'test_issue_6782', 'test_issue_6653', 'test_issue_6429', 'test_issue_7638', 'test_issue_8582', 'test_issue_8650', 'test_issue_13914', 'test_better_sqrt', 'test_issue_2993', 'test_issue_17450', 'test_issue_18190', 'test_issue_14815', 'test_issue_18509', 'test_issue_18762'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-20212: resolved: False
+2026-12-01 05:07:04,184 - INFO - Attempting to stop container sweb.eval.sympy__sympy-20212.base-sympy__sympy-20212-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:19,340 - INFO - Container sweb.eval.sympy__sympy-20212.base-sympy__sympy-20212-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:07:19,340 - INFO - Attempting to remove container sweb.eval.sympy__sympy-20212.base-sympy__sympy-20212-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:19,415 - INFO - Container sweb.eval.sympy__sympy-20212.base-sympy__sympy-20212-controls-d1346e65-20261201t045725 removed successfully.

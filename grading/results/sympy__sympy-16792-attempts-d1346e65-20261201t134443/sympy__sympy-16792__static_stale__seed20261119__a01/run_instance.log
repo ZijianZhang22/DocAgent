@@ -1,0 +1,73 @@
+2026-12-01 13:58:52,920 - INFO - Creating container for sympy__sympy-16792...
+2026-12-01 13:58:53,575 - INFO - Container for sympy__sympy-16792 created: 28900b4ffc799fcd8a600240744451c17f4fdfeb0ea98b277dc90a037c3d5a38
+2026-12-01 13:58:53,690 - INFO - Container for sympy__sympy-16792 started: 28900b4ffc799fcd8a600240744451c17f4fdfeb0ea98b277dc90a037c3d5a38
+2026-12-01 13:58:53,690 - INFO - Intermediate patch for sympy__sympy-16792 written to logs/run_evaluation/sympy__sympy-16792__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-16792/patch.diff, now applying to container...
+2026-12-01 13:58:53,768 - INFO - >>>>> Applied Patch:
+Checking patch sympy/utilities/codegen.py...
+warning: sympy/utilities/codegen.py has type 100755, expected 100644
+Applied patch sympy/utilities/codegen.py cleanly.
+
+2026-12-01 13:58:54,071 - INFO - Git diff before:
+diff --git a/sympy/utilities/codegen.py b/sympy/utilities/codegen.py
+index f0befb2bd..06439e9e3 100755
+--- a/sympy/utilities/codegen.py
++++ b/sympy/utilities/codegen.py
+@@ -652,6 +652,21 @@ def routine(self, name, expr, argument_sequence=None, global_vars=None):
+                 new_symbols.remove(symbol)
+         symbols = new_symbols
+ 
++        # If argument_sequence is provided, make sure all arguments are included
++        # even if they don't appear in the expression (this handles cases like
++        # autowrap with cython backend where array arguments may not appear in expr)
++        if argument_sequence is not None:
++            for arg_name in argument_sequence:
++                # Check if this argument was already processed as a symbol
++                found = False
++                for symbol in symbols:
++                    if str(symbol) == str(arg_name):
++                        found = True
++                        break
++                if not found:
++                    # Add the argument to symbols so it gets included as an InputArgument
++                    symbols.add(arg_name)
++
+         # Decide whether to use output argument or return value
+         return_val = []
+         output_args = []
+2026-12-01 13:58:54,071 - INFO - Eval script for sympy__sympy-16792 written to logs/run_evaluation/sympy__sympy-16792__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-16792/eval.sh; copying to container...
+2026-12-01 13:58:57,923 - INFO - Test runtime: 3.81 seconds
+2026-12-01 13:58:57,923 - INFO - Test output for sympy__sympy-16792 written to logs/run_evaluation/sympy__sympy-16792__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-16792/test_output.txt
+2026-12-01 13:58:57,965 - INFO - Git diff after:
+diff --git a/sympy/utilities/codegen.py b/sympy/utilities/codegen.py
+index f0befb2bd..06439e9e3 100755
+--- a/sympy/utilities/codegen.py
++++ b/sympy/utilities/codegen.py
+@@ -652,6 +652,21 @@ def routine(self, name, expr, argument_sequence=None, global_vars=None):
+                 new_symbols.remove(symbol)
+         symbols = new_symbols
+ 
++        # If argument_sequence is provided, make sure all arguments are included
++        # even if they don't appear in the expression (this handles cases like
++        # autowrap with cython backend where array arguments may not appear in expr)
++        if argument_sequence is not None:
++            for arg_name in argument_sequence:
++                # Check if this argument was already processed as a symbol
++                found = False
++                for symbol in symbols:
++                    if str(symbol) == str(arg_name):
++                        found = True
++                        break
++                if not found:
++                    # Add the argument to symbols so it gets included as an InputArgument
++                    symbols.add(arg_name)
++
+         # Decide whether to use output argument or return value
+         return_val = []
+         output_args = []
+2026-12-01 13:58:57,965 - INFO - Grading answer for sympy__sympy-16792...
+2026-12-01 13:58:57,966 - INFO - report: {'sympy__sympy-16792': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_ccode_unused_array_arg']}, 'PASS_TO_PASS': {'success': ['test_Routine_argument_order', 'test_empty_c_code', 'test_empty_c_code_with_comment', 'test_empty_c_header', 'test_simple_c_code', 'test_c_code_reserved_words', 'test_numbersymbol_c_code', 'test_c_code_argument_order', 'test_simple_c_header', 'test_simple_c_codegen', 'test_multiple_results_c', 'test_no_results_c', 'test_ansi_math1_codegen', 'test_ansi_math2_codegen', 'test_complicated_codegen', 'test_loops_c', 'test_dummy_loops_c', 'test_partial_loops_c', 'test_output_arg_c', 'test_output_arg_c_reserved_words', 'test_ccode_results_named_ordered', 'test_ccode_matrixsymbol_slice', 'test_ccode_cse', 'test_empty_f_code', 'test_empty_f_code_with_header', 'test_empty_f_header', 'test_simple_f_code', 'test_numbersymbol_f_code', 'test_erf_f_code', 'test_f_code_argument_order', 'test_simple_f_header', 'test_simple_f_codegen', 'test_multiple_results_f', 'test_no_results_f', 'test_intrinsic_math_codegen', 'test_intrinsic_math2_codegen', 'test_complicated_codegen_f95', 'test_loops', 'test_dummy_loops_f95', 'test_loops_InOut', 'test_partial_loops_f', 'test_output_arg_f', 'test_inline_function', 'test_f_code_call_signature_wrap', 'test_check_case', 'test_check_case_false_positive', 'test_c_fortran_omit_routine_name', 'test_fcode_matrix_output', 'test_fcode_results_named_ordered', 'test_fcode_matrixsymbol_slice', 'test_fcode_matrixsymbol_slice_autoname', 'test_global_vars', 'test_custom_codegen', 'test_c_with_printer'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-16792: resolved: False
+2026-12-01 13:58:57,967 - INFO - Attempting to stop container sweb.eval.sympy__sympy-16792.sympy__sympy-16792__static_stale__seed20261119__a01...
+2026-12-01 13:59:13,194 - INFO - Container sweb.eval.sympy__sympy-16792.sympy__sympy-16792__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:59:13,194 - INFO - Attempting to remove container sweb.eval.sympy__sympy-16792.sympy__sympy-16792__static_stale__seed20261119__a01...
+2026-12-01 13:59:13,271 - INFO - Container sweb.eval.sympy__sympy-16792.sympy__sympy-16792__static_stale__seed20261119__a01 removed successfully.

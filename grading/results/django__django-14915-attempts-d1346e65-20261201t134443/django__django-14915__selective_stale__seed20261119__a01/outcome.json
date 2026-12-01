@@ -1,0 +1,64 @@
+{
+  "name": "django__django-14915__selective_stale__seed20261119__a01",
+  "run_id": "django__django-14915__selective_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__selective_stale",
+  "arm": "selective_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_choice_value_hash (model_forms.test_modelchoicefield.ModelChoiceFieldTests)"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_basics (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choice_iterator_passes_model_to_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices_bool (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices_bool_empty_label (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices_freshness (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices_not_fetched_when_not_rendering (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_choices_radio_blank (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_clean_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_clean_to_field_name (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_custom_choice_iterator_passes_model_to_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_deepcopies_widget (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_disabled_modelchoicefield (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_disabled_modelchoicefield_has_changed (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_disabled_modelchoicefield_initial_model_instance (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_disabled_modelmultiplechoicefield_has_changed (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_disabled_multiplemodelchoicefield (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "ModelChoiceField with RadioSelect widget doesn't produce unnecessary",
+          "Widgets that render multiple subwidgets shouldn't make more than one",
+          "Iterator defaults to ModelChoiceIterator and can be overridden with",
+          "test_queryset_manager (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_queryset_none (model_forms.test_modelchoicefield.ModelChoiceFieldTests)",
+          "test_result_cache_not_shared (model_forms.test_modelchoicefield.ModelChoiceFieldTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:53:39,469 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:53:46,999 - INFO - Test runtime: 6.67 seconds"
+  ],
+  "elapsed_s": 23.8
+}

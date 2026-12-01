@@ -1,0 +1,64 @@
+2026-12-01 13:57:08,480 - INFO - Creating container for sympy__sympy-13031...
+2026-12-01 13:57:11,561 - INFO - Container for sympy__sympy-13031 created: faa67067aea493c279df58f9f08f0d909e5add86ae21344a690c6d0ac304158c
+2026-12-01 13:57:11,676 - INFO - Container for sympy__sympy-13031 started: faa67067aea493c279df58f9f08f0d909e5add86ae21344a690c6d0ac304158c
+2026-12-01 13:57:11,677 - INFO - Intermediate patch for sympy__sympy-13031 written to logs/run_evaluation/sympy__sympy-13031__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13031/patch.diff, now applying to container...
+2026-12-01 13:57:11,778 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:17: trailing whitespace.
+        
+Checking patch sympy/matrices/common.py...
+warning: sympy/matrices/common.py has type 100755, expected 100644
+Applied patch sympy/matrices/common.py cleanly.
+warning: 1 line adds whitespace errors.
+
+2026-12-01 13:57:12,059 - INFO - Git diff before:
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc84..a77864a44 100755
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -378,6 +378,15 @@ def hstack(cls, *args):
+             return cls._new()
+ 
+         kls = type(args[0])
++        # Handle empty matrices properly - check for special case where
++        # we have zero rows but different column counts
++        if args and all(arg.rows == 0 for arg in args):
++            # For zero-row matrices, we need to ensure proper handling
++            result = args[0]
++            for arg in args[1:]:
++                result = result.row_join(arg)
++            return result
++        
+         return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+2026-12-01 13:57:12,059 - INFO - Eval script for sympy__sympy-13031 written to logs/run_evaluation/sympy__sympy-13031__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13031/eval.sh; copying to container...
+2026-12-01 13:57:15,615 - INFO - Test runtime: 3.51 seconds
+2026-12-01 13:57:15,615 - INFO - Test output for sympy__sympy-13031 written to logs/run_evaluation/sympy__sympy-13031__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13031/test_output.txt
+2026-12-01 13:57:15,669 - INFO - Git diff after:
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc84..a77864a44 100755
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -378,6 +378,15 @@ def hstack(cls, *args):
+             return cls._new()
+ 
+         kls = type(args[0])
++        # Handle empty matrices properly - check for special case where
++        # we have zero rows but different column counts
++        if args and all(arg.rows == 0 for arg in args):
++            # For zero-row matrices, we need to ensure proper handling
++            result = args[0]
++            for arg in args[1:]:
++                result = result.row_join(arg)
++            return result
++        
+         return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+2026-12-01 13:57:15,669 - INFO - Grading answer for sympy__sympy-13031...
+2026-12-01 13:57:15,671 - INFO - report: {'sympy__sympy-13031': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_sparse_matrix']}, 'PASS_TO_PASS': {'success': ['test_transpose', 'test_trace', 'test_CL_RL', 'test_add', 'test_errors', 'test_len', 'test_sparse_zeros_sparse_eye', 'test_copyin', 'test_sparse_solve'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13031: resolved: False
+2026-12-01 13:57:15,671 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13031.sympy__sympy-13031__static_stale__seed20261119__a01...
+2026-12-01 13:57:30,803 - INFO - Container sweb.eval.sympy__sympy-13031.sympy__sympy-13031__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:57:30,803 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13031.sympy__sympy-13031__static_stale__seed20261119__a01...
+2026-12-01 13:57:30,857 - INFO - Container sweb.eval.sympy__sympy-13031.sympy__sympy-13031__static_stale__seed20261119__a01 removed successfully.

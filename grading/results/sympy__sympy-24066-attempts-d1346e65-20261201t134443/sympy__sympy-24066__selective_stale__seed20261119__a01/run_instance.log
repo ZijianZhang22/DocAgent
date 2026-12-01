@@ -1,0 +1,68 @@
+2026-12-01 13:53:28,857 - INFO - Creating container for sympy__sympy-24066...
+2026-12-01 13:53:28,882 - INFO - Container for sympy__sympy-24066 created: 1fef52ed552aecabc30bd3da03747da1dac20e937cbc228e3b03feeff43cadee
+2026-12-01 13:53:28,954 - INFO - Container for sympy__sympy-24066 started: 1fef52ed552aecabc30bd3da03747da1dac20e937cbc228e3b03feeff43cadee
+2026-12-01 13:53:28,954 - INFO - Intermediate patch for sympy__sympy-24066 written to logs/run_evaluation/sympy__sympy-24066__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-24066/patch.diff, now applying to container...
+2026-12-01 13:53:29,015 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:15: trailing whitespace.
+                # But we should make sure that for valid cases, 
+Checking patch sympy/physics/units/unitsystem.py...
+warning: sympy/physics/units/unitsystem.py has type 100755, expected 100644
+Applied patch sympy/physics/units/unitsystem.py cleanly.
+warning: 1 line adds whitespace errors.
+
+2026-12-01 13:53:29,317 - INFO - Git diff before:
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index 3daf84c108..2405c659c8 100755
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -192,6 +192,17 @@ def _collect_factor_and_dimension(self, expr):
+         elif isinstance(expr, Function):
+             fds = [self._collect_factor_and_dimension(
+                 arg) for arg in expr.args]
++            # Special handling for functions like exp, log, etc.
++            # These should have dimensionless arguments
++            if len(fds) == 1:
++                arg_factor, arg_dim = fds[0]
++                # If the function is a transcendental function (exp, log, sin, cos, etc.)
++                # and its argument has a dimension, then it's an error in the original code
++                # But we should make sure that for valid cases, 
++                # the argument is treated as dimensionless when it actually is
++                if self.get_dimension_system().is_dimensionless(arg_dim):
++                    return (expr.func(*(f[0] for f in fds)),
++                            Dimension(1))
+             return (expr.func(*(f[0] for f in fds)),
+                     *(d[1] for d in fds))
+         elif isinstance(expr, Dimension):
+2026-12-01 13:53:29,317 - INFO - Eval script for sympy__sympy-24066 written to logs/run_evaluation/sympy__sympy-24066__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-24066/eval.sh; copying to container...
+2026-12-01 13:53:32,974 - INFO - Test runtime: 3.62 seconds
+2026-12-01 13:53:32,974 - INFO - Test output for sympy__sympy-24066 written to logs/run_evaluation/sympy__sympy-24066__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sympy__sympy-24066/test_output.txt
+2026-12-01 13:53:33,011 - INFO - Git diff after:
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index 3daf84c108..2405c659c8 100755
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -192,6 +192,17 @@ def _collect_factor_and_dimension(self, expr):
+         elif isinstance(expr, Function):
+             fds = [self._collect_factor_and_dimension(
+                 arg) for arg in expr.args]
++            # Special handling for functions like exp, log, etc.
++            # These should have dimensionless arguments
++            if len(fds) == 1:
++                arg_factor, arg_dim = fds[0]
++                # If the function is a transcendental function (exp, log, sin, cos, etc.)
++                # and its argument has a dimension, then it's an error in the original code
++                # But we should make sure that for valid cases, 
++                # the argument is treated as dimensionless when it actually is
++                if self.get_dimension_system().is_dimensionless(arg_dim):
++                    return (expr.func(*(f[0] for f in fds)),
++                            Dimension(1))
+             return (expr.func(*(f[0] for f in fds)),
+                     *(d[1] for d in fds))
+         elif isinstance(expr, Dimension):
+2026-12-01 13:53:33,011 - INFO - Grading answer for sympy__sympy-24066...
+2026-12-01 13:53:33,012 - INFO - report: {'sympy__sympy-24066': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_issue_24062'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_str_repr', 'test_eq', 'test_convert_to', 'test_Quantity_definition', 'test_abbrev', 'test_print', 'test_Quantity_eq', 'test_add_sub', 'test_quantity_abs', 'test_check_unit_consistency', 'test_mul_div', 'test_units', 'test_issue_quart', 'test_issue_5565', 'test_find_unit', 'test_Quantity_derivative', 'test_quantity_postprocessing', 'test_factor_and_dimension', 'test_dimensional_expr_of_derivative', 'test_get_dimensional_expr_with_function', 'test_binary_information', 'test_conversion_with_2_nonstandard_dimensions', 'test_eval_subs', 'test_issue_14932', 'test_issue_14547', 'test_deprecated_quantity_methods', 'test_issue_22164', 'test_issue_22819', 'test_issue_20288', 'test_prefixed_property'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-24066: resolved: True
+2026-12-01 13:53:33,012 - INFO - Attempting to stop container sweb.eval.sympy__sympy-24066.sympy__sympy-24066__selective_stale__seed20261119__a01...
+2026-12-01 13:53:48,149 - INFO - Container sweb.eval.sympy__sympy-24066.sympy__sympy-24066__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:53:48,149 - INFO - Attempting to remove container sweb.eval.sympy__sympy-24066.sympy__sympy-24066__selective_stale__seed20261119__a01...
+2026-12-01 13:53:48,286 - INFO - Container sweb.eval.sympy__sympy-24066.sympy__sympy-24066__selective_stale__seed20261119__a01 removed successfully.

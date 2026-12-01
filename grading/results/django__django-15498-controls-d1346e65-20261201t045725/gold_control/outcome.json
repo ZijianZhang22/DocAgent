@@ -1,0 +1,65 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-django__django-15498-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_was_modified_since_empty_string (view_tests.tests.test_static.StaticUtilsTests)"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "A floating point mtime does not disturb was_modified_since (#18675).",
+          "test_404 (view_tests.tests.test_static.StaticHelperTest)",
+          "The static view should stream files in chunks to avoid large memory usage",
+          "test_copes_with_empty_path_component (view_tests.tests.test_static.StaticHelperTest)",
+          "No URLs are served if DEBUG=False.",
+          "test_empty_prefix (view_tests.tests.test_static.StaticHelperTest)",
+          "test_index (view_tests.tests.test_static.StaticHelperTest)",
+          "test_index_custom_template (view_tests.tests.test_static.StaticHelperTest)",
+          "test_index_subdir (view_tests.tests.test_static.StaticHelperTest)",
+          "Handle bogus If-Modified-Since values gracefully",
+          "Handle even more bogus If-Modified-Since values gracefully",
+          "test_is_modified_since (view_tests.tests.test_static.StaticHelperTest)",
+          "test_not_modified_since (view_tests.tests.test_static.StaticHelperTest)",
+          "test_prefix (view_tests.tests.test_static.StaticHelperTest)",
+          "The static view can serve static media",
+          "No URLs are served if prefix contains a netloc part.",
+          "test_unknown_mime_type (view_tests.tests.test_static.StaticHelperTest)",
+          "test_404 (view_tests.tests.test_static.StaticTests)",
+          "test_copes_with_empty_path_component (view_tests.tests.test_static.StaticTests)",
+          "test_index (view_tests.tests.test_static.StaticTests)",
+          "test_index_custom_template (view_tests.tests.test_static.StaticTests)",
+          "test_index_subdir (view_tests.tests.test_static.StaticTests)",
+          "test_is_modified_since (view_tests.tests.test_static.StaticTests)",
+          "test_not_modified_since (view_tests.tests.test_static.StaticTests)",
+          "test_unknown_mime_type (view_tests.tests.test_static.StaticTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:04:24,920 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:04:30,818 - INFO - Test runtime: 5.17 seconds"
+  ],
+  "elapsed_s": 22.2
+}

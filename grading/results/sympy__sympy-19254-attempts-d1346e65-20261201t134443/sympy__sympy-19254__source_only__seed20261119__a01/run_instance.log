@@ -1,0 +1,108 @@
+2026-12-01 13:59:45,429 - INFO - Creating container for sympy__sympy-19254...
+2026-12-01 13:59:46,103 - INFO - Container for sympy__sympy-19254 created: 065e958957bc8948c12ae8226be58e82270f577823d4623bd0334596a8b6bb0d
+2026-12-01 13:59:46,195 - INFO - Container for sympy__sympy-19254 started: 065e958957bc8948c12ae8226be58e82270f577823d4623bd0334596a8b6bb0d
+2026-12-01 13:59:46,196 - INFO - Intermediate patch for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-19254/patch.diff, now applying to container...
+2026-12-01 13:59:46,276 - INFO - >>>>> Applied Patch:
+Checking patch sympy/polys/factortools.py...
+warning: sympy/polys/factortools.py has type 100755, expected 100644
+Checking patch sympy/polys/tests/test_factortools.py...
+warning: sympy/polys/tests/test_factortools.py has type 100755, expected 100644
+Applied patch sympy/polys/factortools.py cleanly.
+Applied patch sympy/polys/tests/test_factortools.py cleanly.
+
+2026-12-01 13:59:46,615 - INFO - Git diff before:
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+index 93298f47e6..9ec3a8882d 100755
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -124,21 +124,23 @@ def dmp_trial_division(f, factors, u, K):
+ 
+ 
+ def dup_zz_mignotte_bound(f, K):
+-    """Mignotte bound for univariate polynomials in `K[x]`. """
++    """Knuth-Cohen bound for univariate polynomials in `K[x]`. """
+     a = dup_max_norm(f, K)
+     b = abs(dup_LC(f, K))
+     n = dup_degree(f)
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max(||f||_inf, |lc(f)|)
++    return 2**(n - 1)*max(a, b)
+ 
+ 
+ def dmp_zz_mignotte_bound(f, u, K):
+-    """Mignotte bound for multivariate polynomials in `K[X]`. """
++    """Knuth-Cohen bound for multivariate polynomials in `K[X]`. """
+     a = dmp_max_norm(f, u, K)
+     b = abs(dmp_ground_LC(f, u, K))
+     n = sum(dmp_degree_list(f, u))
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max(||f||_inf, |lc(f)|)
++    return 2**(n - 1)*max(a, b)
+ 
+ 
+ def dup_zz_hensel_step(m, f, g, h, s, t, K):
+diff --git a/sympy/polys/tests/test_factortools.py b/sympy/polys/tests/test_factortools.py
+index 7bcd935756..1be495d9f7 100755
+--- a/sympy/polys/tests/test_factortools.py
++++ b/sympy/polys/tests/test_factortools.py
+@@ -27,12 +27,12 @@ def test_dmp_trial_division():
+ 
+ def test_dup_zz_mignotte_bound():
+     R, x = ring("x", ZZ)
+-    assert R.dup_zz_mignotte_bound(2*x**2 + 3*x + 4) == 32
++    assert R.dup_zz_mignotte_bound(2*x**2 + 3*x + 4) == 8
+ 
+ 
+ def test_dmp_zz_mignotte_bound():
+     R, x, y = ring("x,y", ZZ)
+-    assert R.dmp_zz_mignotte_bound(2*x**2 + 3*x + 4) == 32
++    assert R.dmp_zz_mignotte_bound(2*x**2 + 3*x + 4) == 8
+ 
+ 
+ def test_dup_zz_hensel_step():
+2026-12-01 13:59:46,615 - INFO - Eval script for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-19254/eval.sh; copying to container...
+2026-12-01 13:59:50,211 - INFO - Test runtime: 3.56 seconds
+2026-12-01 13:59:50,212 - INFO - Test output for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-19254/test_output.txt
+2026-12-01 13:59:50,255 - INFO - Git diff after:
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+index 93298f47e6..9ec3a8882d 100755
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -124,21 +124,23 @@ def dmp_trial_division(f, factors, u, K):
+ 
+ 
+ def dup_zz_mignotte_bound(f, K):
+-    """Mignotte bound for univariate polynomials in `K[x]`. """
++    """Knuth-Cohen bound for univariate polynomials in `K[x]`. """
+     a = dup_max_norm(f, K)
+     b = abs(dup_LC(f, K))
+     n = dup_degree(f)
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max(||f||_inf, |lc(f)|)
++    return 2**(n - 1)*max(a, b)
+ 
+ 
+ def dmp_zz_mignotte_bound(f, u, K):
+-    """Mignotte bound for multivariate polynomials in `K[X]`. """
++    """Knuth-Cohen bound for multivariate polynomials in `K[X]`. """
+     a = dmp_max_norm(f, u, K)
+     b = abs(dmp_ground_LC(f, u, K))
+     n = sum(dmp_degree_list(f, u))
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max(||f||_inf, |lc(f)|)
++    return 2**(n - 1)*max(a, b)
+ 
+ 
+ def dup_zz_hensel_step(m, f, g, h, s, t, K):
+2026-12-01 13:59:50,255 - INFO - Git diff changed after running eval script
+2026-12-01 13:59:50,255 - INFO - Grading answer for sympy__sympy-19254...
+2026-12-01 13:59:50,257 - INFO - report: {'sympy__sympy-19254': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_dup_zz_mignotte_bound']}, 'PASS_TO_PASS': {'success': ['test_dup_trial_division', 'test_dmp_trial_division', 'test_dup_zz_hensel_step', 'test_dup_zz_hensel_lift', 'test_dup_zz_irreducible_p', 'test_dup_cyclotomic_p', 'test_dup_zz_cyclotomic_poly', 'test_dup_zz_cyclotomic_factor', 'test_dup_zz_factor', 'test_issue_6355', 'test_dmp_zz_factor', 'test_dup_ext_factor', 'test_dmp_ext_factor', 'test_dup_factor_list', 'test_dmp_factor_list', 'test_dup_irreducible_p'], 'failure': ['test_dmp_zz_mignotte_bound', 'test_dmp_zz_wang']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-19254: resolved: False
+2026-12-01 13:59:50,257 - INFO - Attempting to stop container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__source_only__seed20261119__a01...
+2026-12-01 14:00:05,498 - INFO - Container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 14:00:05,498 - INFO - Attempting to remove container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__source_only__seed20261119__a01...
+2026-12-01 14:00:05,575 - INFO - Container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__source_only__seed20261119__a01 removed successfully.

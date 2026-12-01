@@ -1,0 +1,60 @@
+{
+  "name": "sympy__sympy-19254__selective_stale__seed20261119__a01",
+  "run_id": "sympy__sympy-19254__selective_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__selective_stale",
+  "arm": "selective_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_dup_zz_mignotte_bound"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_dup_trial_division",
+          "test_dmp_trial_division",
+          "test_dup_zz_hensel_step",
+          "test_dup_zz_hensel_lift",
+          "test_dup_zz_irreducible_p",
+          "test_dup_cyclotomic_p",
+          "test_dup_zz_cyclotomic_poly",
+          "test_dup_zz_cyclotomic_factor",
+          "test_dup_zz_factor",
+          "test_issue_6355",
+          "test_dmp_zz_factor",
+          "test_dup_ext_factor",
+          "test_dmp_ext_factor",
+          "test_dup_factor_list",
+          "test_dmp_factor_list",
+          "test_dup_irreducible_p"
+        ],
+        "failure": [
+          "test_dmp_zz_mignotte_bound",
+          "test_dmp_zz_wang"
+        ]
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 14:00:26,624 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 14:00:30,513 - INFO - Test runtime: 3.51 seconds"
+  ],
+  "elapsed_s": 20.1
+}

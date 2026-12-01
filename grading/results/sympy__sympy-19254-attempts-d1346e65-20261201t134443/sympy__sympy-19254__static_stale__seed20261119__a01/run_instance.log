@@ -1,0 +1,97 @@
+2026-12-01 14:00:06,192 - INFO - Creating container for sympy__sympy-19254...
+2026-12-01 14:00:06,333 - INFO - Container for sympy__sympy-19254 created: 624bf788e94129da3d928ca56850a43b20b5cd4979c73b3758a893fc169e7c01
+2026-12-01 14:00:06,427 - INFO - Container for sympy__sympy-19254 started: 624bf788e94129da3d928ca56850a43b20b5cd4979c73b3758a893fc169e7c01
+2026-12-01 14:00:06,427 - INFO - Intermediate patch for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-19254/patch.diff, now applying to container...
+2026-12-01 14:00:06,506 - INFO - >>>>> Applied Patch:
+Checking patch sympy/polys/factortools.py...
+warning: sympy/polys/factortools.py has type 100755, expected 100644
+Applied patch sympy/polys/factortools.py cleanly.
+
+2026-12-01 14:00:06,845 - INFO - Git diff before:
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+index 93298f47e6..7147387e6a 100755
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -124,21 +124,29 @@ def dmp_trial_division(f, factors, u, K):
+ 
+ 
+ def dup_zz_mignotte_bound(f, K):
+-    """Mignotte bound for univariate polynomials in `K[x]`. """
++    """Knuth-Cohen bound for univariate polynomials in `K[x]`. """
+     a = dup_max_norm(f, K)
+     b = abs(dup_LC(f, K))
+     n = dup_degree(f)
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max_coefficient
++    # This is more accurate than Mignotte's bound for most cases
++    if n <= 0:
++        return a
++    return 2**(n - 1)*a
+ 
+ 
+ def dmp_zz_mignotte_bound(f, u, K):
+-    """Mignotte bound for multivariate polynomials in `K[X]`. """
++    """Knuth-Cohen bound for multivariate polynomials in `K[X]`. """
+     a = dmp_max_norm(f, u, K)
+     b = abs(dmp_ground_LC(f, u, K))
+     n = sum(dmp_degree_list(f, u))
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(sum_degrees-1) * max_coefficient
++    # This is more accurate than Mignotte's bound for most cases
++    if n <= 0:
++        return a
++    return 2**(n - 1)*a
+ 
+ 
+ def dup_zz_hensel_step(m, f, g, h, s, t, K):
+2026-12-01 14:00:06,845 - INFO - Eval script for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-19254/eval.sh; copying to container...
+2026-12-01 14:00:10,465 - INFO - Test runtime: 3.58 seconds
+2026-12-01 14:00:10,466 - INFO - Test output for sympy__sympy-19254 written to logs/run_evaluation/sympy__sympy-19254__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-19254/test_output.txt
+2026-12-01 14:00:10,508 - INFO - Git diff after:
+diff --git a/sympy/polys/factortools.py b/sympy/polys/factortools.py
+index 93298f47e6..7147387e6a 100755
+--- a/sympy/polys/factortools.py
++++ b/sympy/polys/factortools.py
+@@ -124,21 +124,29 @@ def dmp_trial_division(f, factors, u, K):
+ 
+ 
+ def dup_zz_mignotte_bound(f, K):
+-    """Mignotte bound for univariate polynomials in `K[x]`. """
++    """Knuth-Cohen bound for univariate polynomials in `K[x]`. """
+     a = dup_max_norm(f, K)
+     b = abs(dup_LC(f, K))
+     n = dup_degree(f)
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(n-1) * max_coefficient
++    # This is more accurate than Mignotte's bound for most cases
++    if n <= 0:
++        return a
++    return 2**(n - 1)*a
+ 
+ 
+ def dmp_zz_mignotte_bound(f, u, K):
+-    """Mignotte bound for multivariate polynomials in `K[X]`. """
++    """Knuth-Cohen bound for multivariate polynomials in `K[X]`. """
+     a = dmp_max_norm(f, u, K)
+     b = abs(dmp_ground_LC(f, u, K))
+     n = sum(dmp_degree_list(f, u))
+ 
+-    return K.sqrt(K(n + 1))*2**n*a*b
++    # Knuth-Cohen bound: 2^(sum_degrees-1) * max_coefficient
++    # This is more accurate than Mignotte's bound for most cases
++    if n <= 0:
++        return a
++    return 2**(n - 1)*a
+ 
+ 
+ def dup_zz_hensel_step(m, f, g, h, s, t, K):
+2026-12-01 14:00:10,508 - INFO - Grading answer for sympy__sympy-19254...
+2026-12-01 14:00:10,510 - INFO - report: {'sympy__sympy-19254': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_dup_zz_mignotte_bound']}, 'PASS_TO_PASS': {'success': ['test_dup_trial_division', 'test_dmp_trial_division', 'test_dup_zz_hensel_step', 'test_dup_zz_hensel_lift', 'test_dup_zz_irreducible_p', 'test_dup_cyclotomic_p', 'test_dup_zz_cyclotomic_poly', 'test_dup_zz_cyclotomic_factor', 'test_dup_zz_factor', 'test_issue_6355', 'test_dmp_zz_factor', 'test_dup_ext_factor', 'test_dmp_ext_factor', 'test_dup_factor_list', 'test_dmp_factor_list', 'test_dup_irreducible_p'], 'failure': ['test_dmp_zz_mignotte_bound', 'test_dmp_zz_wang']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-19254: resolved: False
+2026-12-01 14:00:10,510 - INFO - Attempting to stop container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__static_stale__seed20261119__a01...
+2026-12-01 14:00:25,696 - INFO - Container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 14:00:25,696 - INFO - Attempting to remove container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__static_stale__seed20261119__a01...
+2026-12-01 14:00:25,772 - INFO - Container sweb.eval.sympy__sympy-19254.sympy__sympy-19254__static_stale__seed20261119__a01 removed successfully.

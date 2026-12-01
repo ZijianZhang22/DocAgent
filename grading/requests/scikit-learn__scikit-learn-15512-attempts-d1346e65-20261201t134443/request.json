@@ -1,0 +1,43 @@
+{
+  "controls": [],
+  "created_at": "2026-12-01T13:44:43Z",
+  "dataset_name": "SWE-bench/SWE-bench_Lite",
+  "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "instance_id": "scikit-learn__scikit-learn-15512",
+  "manifest_hash": "d1346e6518090a1d6c9c1e69c7bdb927657b10caa6e65de992740ce985e32519",
+  "max_workers": 1,
+  "predictions": [
+    {
+      "arm": "source_only",
+      "attempt_id": "scikit-learn__scikit-learn-15512__source_only__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/01-source_only.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__source_only",
+      "patch_sha256": "1e40c8c0debaff2ccfffc3cad0e232fa034a1e11280acb859275e32116d74584",
+      "run_id": "scikit-learn__scikit-learn-15512__source_only__seed20261119__a01"
+    },
+    {
+      "arm": "static_stale",
+      "attempt_id": "scikit-learn__scikit-learn-15512__static_stale__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/02-static_stale.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__static_stale",
+      "patch_sha256": "a6ca53b1917b4a27c8d716142054894350db31dc6a8be635cf4c50b5e2017152",
+      "run_id": "scikit-learn__scikit-learn-15512__static_stale__seed20261119__a01"
+    },
+    {
+      "arm": "selective_stale",
+      "attempt_id": "scikit-learn__scikit-learn-15512__selective_stale__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/03-selective_stale.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__selective_stale",
+      "patch_sha256": "7311fb2348ebf6c8638971a391920f35e07660701a465ff4cec31b17325c99ed",
+      "run_id": "scikit-learn__scikit-learn-15512__selective_stale__seed20261119__a01"
+    }
+  ],
+  "request_id": "scikit-learn__scikit-learn-15512-attempts-d1346e65-20261201t134443",
+  "schema_version": 1,
+  "split": "test",
+  "swebench_revision": "87ab1f6ced28f75ba73ca899dc759b019310944a",
+  "timeout_s": 1800
+}

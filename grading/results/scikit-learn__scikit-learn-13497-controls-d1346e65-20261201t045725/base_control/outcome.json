@@ -1,0 +1,48 @@
+{
+  "name": "base_control",
+  "run_id": "base-scikit-learn__scikit-learn-13497-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_options"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_dd",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cc",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cd",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cd_unique_label",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_classif_discrete",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_regression",
+          "sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_classif_mixed"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:10:25,618 - INFO - Skipping model patch for scikit-learn__scikit-learn-13497 (--no-patch mode)",
+    "2026-12-01 05:10:28,552 - INFO - Test runtime: 2.73 seconds"
+  ],
+  "elapsed_s": 25.0
+}

@@ -1,0 +1,18 @@
+2026-12-01 05:01:14,210 - INFO - Creating container for mwaskom__seaborn-3010...
+2026-12-01 05:01:22,454 - INFO - Container for mwaskom__seaborn-3010 created: fab87c9635597c2f5a92bcae57b445b689a174658aeba72de8a93ec28c9de715
+2026-12-01 05:01:23,163 - INFO - Container for mwaskom__seaborn-3010 started: fab87c9635597c2f5a92bcae57b445b689a174658aeba72de8a93ec28c9de715
+2026-12-01 05:01:23,164 - INFO - Skipping model patch for mwaskom__seaborn-3010 (--no-patch mode)
+2026-12-01 05:01:23,233 - INFO - Git diff before:
+
+2026-12-01 05:01:23,233 - INFO - Eval script for mwaskom__seaborn-3010 written to logs/run_evaluation/base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725/base-control-no-patch/mwaskom__seaborn-3010/eval.sh; copying to container...
+2026-12-01 05:01:25,750 - INFO - Test runtime: 2.48 seconds
+2026-12-01 05:01:25,750 - INFO - Test output for mwaskom__seaborn-3010 written to logs/run_evaluation/base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725/base-control-no-patch/mwaskom__seaborn-3010/test_output.txt
+2026-12-01 05:01:25,781 - INFO - Git diff after:
+
+2026-12-01 05:01:25,781 - INFO - Grading answer for mwaskom__seaborn-3010...
+2026-12-01 05:01:25,782 - INFO - report: {'mwaskom__seaborn-3010': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/_stats/test_regression.py::TestPolyFit::test_missing_data']}, 'PASS_TO_PASS': {'success': ['tests/_stats/test_regression.py::TestPolyFit::test_no_grouper', 'tests/_stats/test_regression.py::TestPolyFit::test_one_grouper'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for mwaskom__seaborn-3010: resolved: False
+2026-12-01 05:01:25,782 - INFO - Attempting to stop container sweb.eval.mwaskom__seaborn-3010.base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725...
+2026-12-01 05:01:40,864 - INFO - Container sweb.eval.mwaskom__seaborn-3010.base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:01:40,864 - INFO - Attempting to remove container sweb.eval.mwaskom__seaborn-3010.base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725...
+2026-12-01 05:01:40,880 - INFO - Container sweb.eval.mwaskom__seaborn-3010.base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725 removed successfully.

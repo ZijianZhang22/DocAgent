@@ -1,0 +1,43 @@
+{
+  "name": "base_control",
+  "run_id": "base-mwaskom__seaborn-3010-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "tests/_stats/test_regression.py::TestPolyFit::test_missing_data"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/_stats/test_regression.py::TestPolyFit::test_no_grouper",
+          "tests/_stats/test_regression.py::TestPolyFit::test_one_grouper"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:01:23,164 - INFO - Skipping model patch for mwaskom__seaborn-3010 (--no-patch mode)",
+    "2026-12-01 05:01:25,750 - INFO - Test runtime: 2.48 seconds"
+  ],
+  "elapsed_s": 26.7
+}

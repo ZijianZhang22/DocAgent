@@ -1,0 +1,56 @@
+{
+  "name": "base_control",
+  "run_id": "base-django__django-14752-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_serialize_result (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_custom_to_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_custom_to_field_custom_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_custom_to_field_permission_denied (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_field_does_not_allowed (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_field_does_not_exist (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_field_no_related_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "Search results are paginated.",
+          "Users require the change permission for the related model to the",
+          "test_limit_choices_to (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_missing_search_fields (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_must_be_logged_in (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "Searching across model relations use QuerySet.distinct() to avoid",
+          "test_success (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "test_to_field_resolution_with_fk_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+          "to_field resolution should correctly resolve for target models using"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:12:30,129 - INFO - Skipping model patch for django__django-14752 (--no-patch mode)",
+    "2026-12-01 05:12:39,101 - INFO - Test runtime: 8.09 seconds"
+  ],
+  "elapsed_s": 27.8
+}

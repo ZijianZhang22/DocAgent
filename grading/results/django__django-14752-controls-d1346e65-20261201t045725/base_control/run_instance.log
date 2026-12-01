@@ -1,0 +1,18 @@
+2026-12-01 05:12:26,604 - INFO - Creating container for django__django-14752...
+2026-12-01 05:12:30,000 - INFO - Container for django__django-14752 created: 12b5afae9ee2f2d1cdf630614f7a7ef6e33b1bcdc6f8f6b786a86b909745e0d9
+2026-12-01 05:12:30,129 - INFO - Container for django__django-14752 started: 12b5afae9ee2f2d1cdf630614f7a7ef6e33b1bcdc6f8f6b786a86b909745e0d9
+2026-12-01 05:12:30,129 - INFO - Skipping model patch for django__django-14752 (--no-patch mode)
+2026-12-01 05:12:30,960 - INFO - Git diff before:
+
+2026-12-01 05:12:30,961 - INFO - Eval script for django__django-14752 written to logs/run_evaluation/base-django__django-14752-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14752/eval.sh; copying to container...
+2026-12-01 05:12:39,101 - INFO - Test runtime: 8.09 seconds
+2026-12-01 05:12:39,102 - INFO - Test output for django__django-14752 written to logs/run_evaluation/base-django__django-14752-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14752/test_output.txt
+2026-12-01 05:12:39,161 - INFO - Git diff after:
+
+2026-12-01 05:12:39,161 - INFO - Grading answer for django__django-14752...
+2026-12-01 05:12:39,168 - INFO - report: {'django__django-14752': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_serialize_result (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)']}, 'PASS_TO_PASS': {'success': ['test_custom_to_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_custom_to_field_custom_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_custom_to_field_permission_denied (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_field_does_not_allowed (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_field_does_not_exist (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_field_no_related_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'Search results are paginated.', 'Users require the change permission for the related model to the', 'test_limit_choices_to (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_missing_search_fields (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_must_be_logged_in (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'Searching across model relations use QuerySet.distinct() to avoid', 'test_success (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'test_to_field_resolution_with_fk_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)', 'to_field resolution should correctly resolve for target models using'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14752: resolved: False
+2026-12-01 05:12:39,168 - INFO - Attempting to stop container sweb.eval.django__django-14752.base-django__django-14752-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:54,321 - INFO - Container sweb.eval.django__django-14752.base-django__django-14752-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:12:54,321 - INFO - Attempting to remove container sweb.eval.django__django-14752.base-django__django-14752-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:54,382 - INFO - Container sweb.eval.django__django-14752.base-django__django-14752-controls-d1346e65-20261201t045725 removed successfully.

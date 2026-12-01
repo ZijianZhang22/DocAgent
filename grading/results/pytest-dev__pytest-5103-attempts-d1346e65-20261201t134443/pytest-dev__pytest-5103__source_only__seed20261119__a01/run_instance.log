@@ -1,0 +1,183 @@
+2026-12-01 13:50:34,889 - INFO - Creating container for pytest-dev__pytest-5103...
+2026-12-01 13:50:37,823 - INFO - Container for pytest-dev__pytest-5103 created: 22a971bb706eee8e3d9d00bac565d634aab4895028aa6665acbcae34fb13508c
+2026-12-01 13:50:37,937 - INFO - Container for pytest-dev__pytest-5103 started: 22a971bb706eee8e3d9d00bac565d634aab4895028aa6665acbcae34fb13508c
+2026-12-01 13:50:37,937 - INFO - Intermediate patch for pytest-dev__pytest-5103 written to logs/run_evaluation/pytest-dev__pytest-5103__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pytest-dev__pytest-5103/patch.diff, now applying to container...
+2026-12-01 13:50:38,031 - INFO - >>>>> Applied Patch:
+Checking patch src/_pytest/assertion/rewrite.py...
+warning: src/_pytest/assertion/rewrite.py has type 100755, expected 100644
+Applied patch src/_pytest/assertion/rewrite.py cleanly.
+
+2026-12-01 13:50:38,126 - INFO - Git diff before:
+diff --git a/src/_pytest/assertion/rewrite.py b/src/_pytest/assertion/rewrite.py
+index 2903b899..b2139b87 100755
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -968,6 +968,39 @@ warn_explicit(
+         """
+         visit `ast.Call` nodes on Python3.5 and after
+         """
++        # Special handling for all() and any() to provide better error messages
++        if isinstance(call.func, ast.Name) and call.func.id in ('all', 'any') and len(call.args) == 1:
++            arg = call.args[0]
++            # If it's a generator expression or similar iterable, we want to unroll it
++            if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id == 'iter':
++                # This is likely an implicit iter() call from a generator - handle specially
++                pass
++            else:
++                # For all/any calls with a single argument, we can provide better error messages
++                # by checking if it's a generator expression or list comprehension
++                new_func, func_expl = self.visit(call.func)
++                arg_expls = []
++                new_args = []
++                new_kwargs = []
++                for arg in call.args:
++                    res, expl = self.visit(arg)
++                    arg_expls.append(expl)
++                    new_args.append(res)
++                for keyword in call.keywords:
++                    res, expl = self.visit(keyword.value)
++                    new_kwargs.append(ast.keyword(keyword.arg, res))
++                    if keyword.arg:
++                        arg_expls.append(keyword.arg + "=" + expl)
++                    else:  # **args have `arg` keywords with an .arg of None
++                        arg_expls.append("**" + expl)
++
++                expl = "%s(%s)" % (func_expl, ", ".join(arg_expls))
++                new_call = ast.Call(new_func, new_args, new_kwargs)
++                res = self.assign(new_call)
++                res_expl = self.explanation_param(self.display(res))
++                outer_expl = "%s\n{%s = %s\n}" % (res_expl, res_expl, expl)
++                return res, outer_expl
++
+         new_func, func_expl = self.visit(call.func)
+         arg_expls = []
+         new_args = []
+@@ -1001,6 +1034,36 @@ warn_explicit(
+         """
+         visit `ast.Call nodes on 3.4 and below`
+         """
++        # Special handling for all() and any() to provide better error messages
++        if isinstance(call.func, ast.Name) and call.func.id in ('all', 'any') and len(call.args) == 1:
++            arg = call.args[0]
++            # If it's a generator expression or similar iterable, we want to unroll it
++            new_func, func_expl = self.visit(call.func)
++            arg_expls = []
++            new_args = []
++            new_kwargs = []
++            new_star = new_kwarg = None
++            for arg in call.args:
++                res, expl = self.visit(arg)
++                new_args.append(res)
++                arg_expls.append(expl)
++            for keyword in call.keywords:
++                res, expl = self.visit(keyword.value)
++                new_kwargs.append(ast.keyword(keyword.arg, res))
++                arg_expls.append(keyword.arg + "=" + expl)
++            if call.starargs:
++                new_star, expl = self.visit(call.starargs)
++                arg_expls.append("*" + expl)
++            if call.kwargs:
++                new_kwarg, expl = self.visit(call.kwargs)
++                arg_expls.append("**" + expl)
++            expl = "%s(%s)" % (func_expl, ", ".join(arg_expls))
++            new_call = ast.Call(new_func, new_args, new_kwargs, new_star, new_kwarg)
++            res = self.assign(new_call)
++            res_expl = self.explanation_param(self.display(res))
++            outer_expl = "%s\n{%s = %s\n}" % (res_expl, res_expl, expl)
++            return res, outer_expl
++
+         new_func, func_expl = self.visit(call.func)
+         arg_expls = []
+         new_args = []
+2026-12-01 13:50:38,127 - INFO - Eval script for pytest-dev__pytest-5103 written to logs/run_evaluation/pytest-dev__pytest-5103__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pytest-dev__pytest-5103/eval.sh; copying to container...
+2026-12-01 13:50:45,229 - INFO - Test runtime: 7.06 seconds
+2026-12-01 13:50:45,229 - INFO - Test output for pytest-dev__pytest-5103 written to logs/run_evaluation/pytest-dev__pytest-5103__source_only__seed20261119__a01/qwen3-coder-30b__source_only/pytest-dev__pytest-5103/test_output.txt
+2026-12-01 13:50:45,277 - INFO - Git diff after:
+diff --git a/src/_pytest/assertion/rewrite.py b/src/_pytest/assertion/rewrite.py
+index 2903b899..b2139b87 100755
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -968,6 +968,39 @@ warn_explicit(
+         """
+         visit `ast.Call` nodes on Python3.5 and after
+         """
++        # Special handling for all() and any() to provide better error messages
++        if isinstance(call.func, ast.Name) and call.func.id in ('all', 'any') and len(call.args) == 1:
++            arg = call.args[0]
++            # If it's a generator expression or similar iterable, we want to unroll it
++            if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id == 'iter':
++                # This is likely an implicit iter() call from a generator - handle specially
++                pass
++            else:
++                # For all/any calls with a single argument, we can provide better error messages
++                # by checking if it's a generator expression or list comprehension
++                new_func, func_expl = self.visit(call.func)
++                arg_expls = []
++                new_args = []
++                new_kwargs = []
++                for arg in call.args:
++                    res, expl = self.visit(arg)
++                    arg_expls.append(expl)
++                    new_args.append(res)
++                for keyword in call.keywords:
++                    res, expl = self.visit(keyword.value)
++                    new_kwargs.append(ast.keyword(keyword.arg, res))
++                    if keyword.arg:
++                        arg_expls.append(keyword.arg + "=" + expl)
++                    else:  # **args have `arg` keywords with an .arg of None
++                        arg_expls.append("**" + expl)
++
++                expl = "%s(%s)" % (func_expl, ", ".join(arg_expls))
++                new_call = ast.Call(new_func, new_args, new_kwargs)
++                res = self.assign(new_call)
++                res_expl = self.explanation_param(self.display(res))
++                outer_expl = "%s\n{%s = %s\n}" % (res_expl, res_expl, expl)
++                return res, outer_expl
++
+         new_func, func_expl = self.visit(call.func)
+         arg_expls = []
+         new_args = []
+@@ -1001,6 +1034,36 @@ warn_explicit(
+         """
+         visit `ast.Call nodes on 3.4 and below`
+         """
++        # Special handling for all() and any() to provide better error messages
++        if isinstance(call.func, ast.Name) and call.func.id in ('all', 'any') and len(call.args) == 1:
++            arg = call.args[0]
++            # If it's a generator expression or similar iterable, we want to unroll it
++            new_func, func_expl = self.visit(call.func)
++            arg_expls = []
++            new_args = []
++            new_kwargs = []
++            new_star = new_kwarg = None
++            for arg in call.args:
++                res, expl = self.visit(arg)
++                new_args.append(res)
++                arg_expls.append(expl)
++            for keyword in call.keywords:
++                res, expl = self.visit(keyword.value)
++                new_kwargs.append(ast.keyword(keyword.arg, res))
++                arg_expls.append(keyword.arg + "=" + expl)
++            if call.starargs:
++                new_star, expl = self.visit(call.starargs)
++                arg_expls.append("*" + expl)
++            if call.kwargs:
++                new_kwarg, expl = self.visit(call.kwargs)
++                arg_expls.append("**" + expl)
++            expl = "%s(%s)" % (func_expl, ", ".join(arg_expls))
++            new_call = ast.Call(new_func, new_args, new_kwargs, new_star, new_kwarg)
++            res = self.assign(new_call)
++            res_expl = self.explanation_param(self.display(res))
++            outer_expl = "%s\n{%s = %s\n}" % (res_expl, res_expl, expl)
++            return res, outer_expl
++
+         new_func, func_expl = self.visit(call.func)
+         arg_expls = []
+         new_args = []
+2026-12-01 13:50:45,277 - INFO - Grading answer for pytest-dev__pytest-5103...
+2026-12-01 13:50:45,279 - INFO - report: {'pytest-dev__pytest-5103': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['testing/test_assertrewrite.py::TestAssertionRewrite::test_unroll_expression']}, 'PASS_TO_PASS': {'success': ['testing/test_assertrewrite.py::TestAssertionRewrite::test_place_initial_imports', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_dont_rewrite', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_name', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_dont_rewrite_if_hasattr_fails', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assert_already_has_message', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_boolop', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_short_circuit_evaluation', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_unary_op', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_binary_op', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_boolop_percent', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_call', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_attribute', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_comparisons', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_len', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_custom_reprcompare', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assert_raising_nonzero_in_comparison', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_formatchar', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_custom_repr', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_custom_repr_non_ascii', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_read_pyc', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_dont_rewrite_plugin', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_message', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_message_multiline', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_message_tuple', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_message_expr', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_message_escape', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_assertion_messages_bytes', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_at_operator_issue1290', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_starred_with_side_effect', 'testing/test_assertrewrite.py::TestAssertionRewrite::test_for_loop', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_pycache_is_a_file', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_pycache_is_readonly', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_zipfile', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_readonly', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_dont_write_bytecode', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_orphaned_pyc_file', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_pyc_vs_pyo', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_package', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_translate_newlines', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_package_without__init__py', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_rewrite_warning', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_rewrite_module_imported_from_conftest', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_remember_rewritten_modules', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_rewrite_warning_using_pytest_plugins', 'testing/test_assertrewrite.py::TestRewriteOnImport::test_rewrite_warning_using_pytest_plugins_env_var', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_loader_is_package_false_for_module', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_loader_is_package_true_for_package', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_sys_meta_path_munged', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_write_pyc', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_resources_provider_for_loader', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_reload_is_same', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_reload_reloads', 'testing/test_assertrewrite.py::TestAssertionRewriteHookDetails::test_get_data_support', 'testing/test_assertrewrite.py::test_issue731', 'testing/test_assertrewrite.py::TestIssue925::test_simple_case', 'testing/test_assertrewrite.py::TestIssue925::test_long_case', 'testing/test_assertrewrite.py::TestIssue925::test_many_brackets', 'testing/test_assertrewrite.py::TestIssue2121::test_rewrite_python_files_contain_subdirs', 'testing/test_assertrewrite.py::test_source_mtime_long_long[-1]', 'testing/test_assertrewrite.py::test_source_mtime_long_long[1]', 'testing/test_assertrewrite.py::test_rewrite_infinite_recursion', 'testing/test_assertrewrite.py::TestEarlyRewriteBailout::test_basic', 'testing/test_assertrewrite.py::TestEarlyRewriteBailout::test_pattern_contains_subdirectories', 'testing/test_assertrewrite.py::TestEarlyRewriteBailout::test_cwd_changed'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pytest-dev__pytest-5103: resolved: False
+2026-12-01 13:50:45,280 - INFO - Attempting to stop container sweb.eval.pytest-dev__pytest-5103.pytest-dev__pytest-5103__source_only__seed20261119__a01...
+2026-12-01 13:51:00,405 - INFO - Container sweb.eval.pytest-dev__pytest-5103.pytest-dev__pytest-5103__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:51:00,405 - INFO - Attempting to remove container sweb.eval.pytest-dev__pytest-5103.pytest-dev__pytest-5103__source_only__seed20261119__a01...
+2026-12-01 13:51:00,505 - INFO - Container sweb.eval.pytest-dev__pytest-5103.pytest-dev__pytest-5103__source_only__seed20261119__a01 removed successfully.

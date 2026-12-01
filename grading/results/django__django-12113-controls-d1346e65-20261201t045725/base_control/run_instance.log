@@ -1,0 +1,18 @@
+2026-12-01 05:10:38,440 - INFO - Creating container for django__django-12113...
+2026-12-01 05:10:41,758 - INFO - Container for django__django-12113 created: e5610be4415395ce34d3b6d331d02ff19c918f1dfcdd45c5d076a05f66a071a1
+2026-12-01 05:10:41,926 - INFO - Container for django__django-12113 started: e5610be4415395ce34d3b6d331d02ff19c918f1dfcdd45c5d076a05f66a071a1
+2026-12-01 05:10:41,926 - INFO - Skipping model patch for django__django-12113 (--no-patch mode)
+2026-12-01 05:10:42,762 - INFO - Git diff before:
+
+2026-12-01 05:10:42,762 - INFO - Eval script for django__django-12113 written to logs/run_evaluation/base-django__django-12113-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12113/eval.sh; copying to container...
+2026-12-01 05:10:49,169 - INFO - Test runtime: 6.36 seconds
+2026-12-01 05:10:49,170 - INFO - Test output for django__django-12113 written to logs/run_evaluation/base-django__django-12113-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-12113/test_output.txt
+2026-12-01 05:10:49,233 - INFO - Git diff after:
+
+2026-12-01 05:10:49,233 - INFO - Grading answer for django__django-12113...
+2026-12-01 05:10:49,239 - INFO - report: {'django__django-12113': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_custom_test_name (backends.sqlite.test_creation.TestDbSignatureTests)']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12113: resolved: False
+2026-12-01 05:10:49,239 - INFO - Attempting to stop container sweb.eval.django__django-12113.base-django__django-12113-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:04,403 - INFO - Container sweb.eval.django__django-12113.base-django__django-12113-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:11:04,403 - INFO - Attempting to remove container sweb.eval.django__django-12113.base-django__django-12113-controls-d1346e65-20261201t045725...
+2026-12-01 05:11:04,456 - INFO - Container sweb.eval.django__django-12113.base-django__django-12113-controls-d1346e65-20261201t045725 removed successfully.

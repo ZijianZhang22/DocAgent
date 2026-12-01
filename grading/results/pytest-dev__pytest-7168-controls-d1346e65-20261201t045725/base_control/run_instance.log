@@ -1,0 +1,18 @@
+2026-12-01 05:05:45,273 - INFO - Creating container for pytest-dev__pytest-7168...
+2026-12-01 05:05:51,843 - INFO - Container for pytest-dev__pytest-7168 created: 8eb1898f62e249b58269913b8d369df1dfc5fa0110100615d64bb90762699997
+2026-12-01 05:05:51,931 - INFO - Container for pytest-dev__pytest-7168 started: 8eb1898f62e249b58269913b8d369df1dfc5fa0110100615d64bb90762699997
+2026-12-01 05:05:51,931 - INFO - Skipping model patch for pytest-dev__pytest-7168 (--no-patch mode)
+2026-12-01 05:05:52,005 - INFO - Git diff before:
+
+2026-12-01 05:05:52,005 - INFO - Eval script for pytest-dev__pytest-7168 written to logs/run_evaluation/base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725/base-control-no-patch/pytest-dev__pytest-7168/eval.sh; copying to container...
+2026-12-01 05:05:55,005 - INFO - Test runtime: 2.96 seconds
+2026-12-01 05:05:55,005 - INFO - Test output for pytest-dev__pytest-7168 written to logs/run_evaluation/base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725/base-control-no-patch/pytest-dev__pytest-7168/test_output.txt
+2026-12-01 05:05:55,044 - INFO - Git diff after:
+
+2026-12-01 05:05:55,044 - INFO - Grading answer for pytest-dev__pytest-7168...
+2026-12-01 05:05:55,060 - INFO - report: {'pytest-dev__pytest-7168': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': False, 'resolved': False, 'infra_failure': False}}
+Result for pytest-dev__pytest-7168: resolved: False
+2026-12-01 05:05:55,060 - INFO - Attempting to stop container sweb.eval.pytest-dev__pytest-7168.base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725...
+2026-12-01 05:06:10,158 - INFO - Container sweb.eval.pytest-dev__pytest-7168.base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:06:10,158 - INFO - Attempting to remove container sweb.eval.pytest-dev__pytest-7168.base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725...
+2026-12-01 05:06:10,191 - INFO - Container sweb.eval.pytest-dev__pytest-7168.base-pytest-dev__pytest-7168-controls-d1346e65-20261201t045725 removed successfully.

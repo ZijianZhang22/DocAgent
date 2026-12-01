@@ -1,0 +1,18 @@
+2026-12-01 05:12:06,604 - INFO - Creating container for sympy__sympy-18189...
+2026-12-01 05:12:07,196 - INFO - Container for sympy__sympy-18189 created: 65e5f00d25e15acf03e9f6650e2191b8139d66df4e5b2aa7d4d89e0c0615f168
+2026-12-01 05:12:07,285 - INFO - Container for sympy__sympy-18189 started: 65e5f00d25e15acf03e9f6650e2191b8139d66df4e5b2aa7d4d89e0c0615f168
+2026-12-01 05:12:07,286 - INFO - Skipping model patch for sympy__sympy-18189 (--no-patch mode)
+2026-12-01 05:12:07,579 - INFO - Git diff before:
+
+2026-12-01 05:12:07,580 - INFO - Eval script for sympy__sympy-18189 written to logs/run_evaluation/base-sympy__sympy-18189-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-18189/eval.sh; copying to container...
+2026-12-01 05:12:28,505 - INFO - Test runtime: 20.89 seconds
+2026-12-01 05:12:28,506 - INFO - Test output for sympy__sympy-18189 written to logs/run_evaluation/base-sympy__sympy-18189-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-18189/test_output.txt
+2026-12-01 05:12:28,542 - INFO - Git diff after:
+
+2026-12-01 05:12:28,543 - INFO - Grading answer for sympy__sympy-18189...
+2026-12-01 05:12:28,544 - INFO - report: {'sympy__sympy-18189': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_diophantine']}, 'PASS_TO_PASS': {'success': ['test_input_format', 'test_univariate', 'test_classify_diop', 'test_linear', 'test_quadratic_simple_hyperbolic_case', 'test_quadratic_elliptical_case', 'test_quadratic_parabolic_case', 'test_quadratic_perfect_square', 'test_quadratic_non_perfect_square', 'test_issue_9106', 'test_issue_18138', 'test_DN', 'test_bf_pell', 'test_length', 'test_transformation_to_pell', 'test_find_DN', 'test_ldescent', 'test_diop_ternary_quadratic_normal', 'test_transformation_to_normal', 'test_diop_ternary_quadratic', 'test_square_factor', 'test_parametrize_ternary_quadratic', 'test_no_square_ternary_quadratic', 'test_descent', 'test_general_pythagorean', 'test_diop_general_sum_of_squares_quick', 'test_diop_partition', 'test_prime_as_sum_of_two_squares', 'test_sum_of_three_squares', 'test_sum_of_four_squares', 'test_power_representation', 'test_assumptions', 'test_diopcoverage', 'test_holzer', 'test_issue_9539', 'test_issue_8943', 'test_diop_sum_of_even_powers', 'test_sum_of_squares_powers', 'test__can_do_sum_of_squares', 'test_diophantine_permute_sign', 'test_issue_9538'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-18189: resolved: False
+2026-12-01 05:12:28,544 - INFO - Attempting to stop container sweb.eval.sympy__sympy-18189.base-sympy__sympy-18189-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:43,651 - INFO - Container sweb.eval.sympy__sympy-18189.base-sympy__sympy-18189-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:12:43,651 - INFO - Attempting to remove container sweb.eval.sympy__sympy-18189.base-sympy__sympy-18189-controls-d1346e65-20261201t045725...
+2026-12-01 05:12:43,719 - INFO - Container sweb.eval.sympy__sympy-18189.base-sympy__sympy-18189-controls-d1346e65-20261201t045725 removed successfully.

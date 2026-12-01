@@ -1,0 +1,55 @@
+{
+  "name": "base_control",
+  "run_id": "base-django__django-14016-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_combine_and_empty (queries.test_q.QTests)",
+          "test_combine_or_empty (queries.test_q.QTests)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_combine_and_both_empty (queries.test_q.QTests)",
+          "test_combine_not_q_object (queries.test_q.QTests)",
+          "test_combine_or_both_empty (queries.test_q.QTests)",
+          "test_deconstruct (queries.test_q.QTests)",
+          "test_deconstruct_and (queries.test_q.QTests)",
+          "test_deconstruct_multiple_kwargs (queries.test_q.QTests)",
+          "test_deconstruct_negated (queries.test_q.QTests)",
+          "test_deconstruct_nested (queries.test_q.QTests)",
+          "test_deconstruct_or (queries.test_q.QTests)",
+          "test_reconstruct (queries.test_q.QTests)",
+          "test_reconstruct_and (queries.test_q.QTests)",
+          "test_reconstruct_negated (queries.test_q.QTests)",
+          "test_reconstruct_or (queries.test_q.QTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:12:52,063 - INFO - Skipping model patch for django__django-14016 (--no-patch mode)",
+    "2026-12-01 05:13:00,142 - INFO - Test runtime: 7.19 seconds"
+  ],
+  "elapsed_s": 26.9
+}

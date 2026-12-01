@@ -1,0 +1,18 @@
+2026-12-01 05:12:48,579 - INFO - Creating container for django__django-14016...
+2026-12-01 05:12:51,945 - INFO - Container for django__django-14016 created: 9496ed3a38b2690f758f68d5805409c39b5d7015099218622ee65645f3bf1b3e
+2026-12-01 05:12:52,063 - INFO - Container for django__django-14016 started: 9496ed3a38b2690f758f68d5805409c39b5d7015099218622ee65645f3bf1b3e
+2026-12-01 05:12:52,063 - INFO - Skipping model patch for django__django-14016 (--no-patch mode)
+2026-12-01 05:12:52,903 - INFO - Git diff before:
+
+2026-12-01 05:12:52,904 - INFO - Eval script for django__django-14016 written to logs/run_evaluation/base-django__django-14016-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14016/eval.sh; copying to container...
+2026-12-01 05:13:00,142 - INFO - Test runtime: 7.19 seconds
+2026-12-01 05:13:00,144 - INFO - Test output for django__django-14016 written to logs/run_evaluation/base-django__django-14016-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14016/test_output.txt
+2026-12-01 05:13:00,205 - INFO - Git diff after:
+
+2026-12-01 05:13:00,206 - INFO - Grading answer for django__django-14016...
+2026-12-01 05:13:00,212 - INFO - report: {'django__django-14016': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_combine_and_empty (queries.test_q.QTests)', 'test_combine_or_empty (queries.test_q.QTests)']}, 'PASS_TO_PASS': {'success': ['test_combine_and_both_empty (queries.test_q.QTests)', 'test_combine_not_q_object (queries.test_q.QTests)', 'test_combine_or_both_empty (queries.test_q.QTests)', 'test_deconstruct (queries.test_q.QTests)', 'test_deconstruct_and (queries.test_q.QTests)', 'test_deconstruct_multiple_kwargs (queries.test_q.QTests)', 'test_deconstruct_negated (queries.test_q.QTests)', 'test_deconstruct_nested (queries.test_q.QTests)', 'test_deconstruct_or (queries.test_q.QTests)', 'test_reconstruct (queries.test_q.QTests)', 'test_reconstruct_and (queries.test_q.QTests)', 'test_reconstruct_negated (queries.test_q.QTests)', 'test_reconstruct_or (queries.test_q.QTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14016: resolved: False
+2026-12-01 05:13:00,212 - INFO - Attempting to stop container sweb.eval.django__django-14016.base-django__django-14016-controls-d1346e65-20261201t045725...
+2026-12-01 05:13:15,378 - INFO - Container sweb.eval.django__django-14016.base-django__django-14016-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:13:15,378 - INFO - Attempting to remove container sweb.eval.django__django-14016.base-django__django-14016-controls-d1346e65-20261201t045725...
+2026-12-01 05:13:15,437 - INFO - Container sweb.eval.django__django-14016.base-django__django-14016-controls-d1346e65-20261201t045725 removed successfully.

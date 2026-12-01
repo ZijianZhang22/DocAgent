@@ -1,0 +1,18 @@
+2026-12-01 05:17:38,765 - INFO - Creating container for sympy__sympy-19254...
+2026-12-01 05:17:38,875 - INFO - Container for sympy__sympy-19254 created: 2c8add4ebc461cbcbc84822d7c83d7a409df568a8d2601bd0c7d4ef4d1bacaf3
+2026-12-01 05:17:38,994 - INFO - Container for sympy__sympy-19254 started: 2c8add4ebc461cbcbc84822d7c83d7a409df568a8d2601bd0c7d4ef4d1bacaf3
+2026-12-01 05:17:38,994 - INFO - Skipping model patch for sympy__sympy-19254 (--no-patch mode)
+2026-12-01 05:17:39,402 - INFO - Git diff before:
+
+2026-12-01 05:17:39,402 - INFO - Eval script for sympy__sympy-19254 written to logs/run_evaluation/base-sympy__sympy-19254-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-19254/eval.sh; copying to container...
+2026-12-01 05:17:44,037 - INFO - Test runtime: 4.59 seconds
+2026-12-01 05:17:44,037 - INFO - Test output for sympy__sympy-19254 written to logs/run_evaluation/base-sympy__sympy-19254-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-19254/test_output.txt
+2026-12-01 05:17:44,088 - INFO - Git diff after:
+
+2026-12-01 05:17:44,088 - INFO - Grading answer for sympy__sympy-19254...
+2026-12-01 05:17:44,089 - INFO - report: {'sympy__sympy-19254': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_dup_zz_mignotte_bound']}, 'PASS_TO_PASS': {'success': ['test_dup_trial_division', 'test_dmp_trial_division', 'test_dmp_zz_mignotte_bound', 'test_dup_zz_hensel_step', 'test_dup_zz_hensel_lift', 'test_dup_zz_irreducible_p', 'test_dup_cyclotomic_p', 'test_dup_zz_cyclotomic_poly', 'test_dup_zz_cyclotomic_factor', 'test_dup_zz_factor', 'test_dmp_zz_wang', 'test_issue_6355', 'test_dmp_zz_factor', 'test_dup_ext_factor', 'test_dmp_ext_factor', 'test_dup_factor_list', 'test_dmp_factor_list', 'test_dup_irreducible_p'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-19254: resolved: False
+2026-12-01 05:17:44,090 - INFO - Attempting to stop container sweb.eval.sympy__sympy-19254.base-sympy__sympy-19254-controls-d1346e65-20261201t045725...
+2026-12-01 05:17:59,224 - INFO - Container sweb.eval.sympy__sympy-19254.base-sympy__sympy-19254-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:17:59,224 - INFO - Attempting to remove container sweb.eval.sympy__sympy-19254.base-sympy__sympy-19254-controls-d1346e65-20261201t045725...
+2026-12-01 05:17:59,288 - INFO - Container sweb.eval.sympy__sympy-19254.base-sympy__sympy-19254-controls-d1346e65-20261201t045725 removed successfully.

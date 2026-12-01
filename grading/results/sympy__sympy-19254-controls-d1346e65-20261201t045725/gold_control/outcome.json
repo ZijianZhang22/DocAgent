@@ -1,0 +1,58 @@
+{
+  "name": "gold_control",
+  "run_id": "gold-sympy__sympy-19254-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "gold",
+  "mode": "harness main(predictions_path='gold')",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_dup_zz_mignotte_bound"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_dup_trial_division",
+          "test_dmp_trial_division",
+          "test_dmp_zz_mignotte_bound",
+          "test_dup_zz_hensel_step",
+          "test_dup_zz_hensel_lift",
+          "test_dup_zz_irreducible_p",
+          "test_dup_cyclotomic_p",
+          "test_dup_zz_cyclotomic_poly",
+          "test_dup_zz_cyclotomic_factor",
+          "test_dup_zz_factor",
+          "test_dmp_zz_wang",
+          "test_issue_6355",
+          "test_dmp_zz_factor",
+          "test_dup_ext_factor",
+          "test_dmp_ext_factor",
+          "test_dup_factor_list",
+          "test_dmp_factor_list",
+          "test_dup_irreducible_p"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:18:00,010 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 05:18:04,995 - INFO - Test runtime: 4.52 seconds"
+  ],
+  "elapsed_s": 21.4
+}

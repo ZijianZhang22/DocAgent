@@ -1,0 +1,104 @@
+{
+  "name": "base_control",
+  "run_id": "base-django__django-15400-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_add (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_radd (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_bool (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_bytes (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_class (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_cmp (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_contains (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_copy_class (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_copy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_copy_list (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_copy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_deepcopy_class (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_deepcopy_list (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_delattr (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_delitem (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_dir (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_getattr (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_getitem (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_gt (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_hash (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_iter (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_len (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_lt (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_pickle (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_setattr (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_setattr2 (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_setitem (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_text (utils_tests.test_lazyobject.LazyObjectTestCase)",
+          "test_bool (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_bytes (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_cmp (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_contains (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_copy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_copy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_copy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_copy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_deepcopy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_deepcopy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_delattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_delitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_dict (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_dir (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_getattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_getitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_gt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_hash (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_iter (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_len (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_list_set (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_lt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_none (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_pickle (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_repr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_setattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_setattr2 (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_setitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_text (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "test_trace (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)",
+          "Test in a fairly synthetic setting."
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:02:46,449 - INFO - Skipping model patch for django__django-15400 (--no-patch mode)",
+    "2026-12-01 05:02:52,305 - INFO - Test runtime: 5.12 seconds"
+  ],
+  "elapsed_s": 30.0
+}

@@ -1,0 +1,77 @@
+2026-12-01 13:50:17,024 - INFO - Creating container for sympy__sympy-13043...
+2026-12-01 13:50:17,052 - INFO - Container for sympy__sympy-13043 created: a378320d55efcab072ec6b20883e65434d186419b46601857a446238b8252ea8
+2026-12-01 13:50:17,137 - INFO - Container for sympy__sympy-13043 started: a378320d55efcab072ec6b20883e65434d186419b46601857a446238b8252ea8
+2026-12-01 13:50:17,138 - INFO - Intermediate patch for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13043/patch.diff, now applying to container...
+2026-12-01 13:50:17,207 - INFO - >>>>> Applied Patch:
+Checking patch sympy/integrals/intpoly.py...
+warning: sympy/integrals/intpoly.py has type 100755, expected 100644
+Applied patch sympy/integrals/intpoly.py cleanly.
+
+2026-12-01 13:50:17,397 - INFO - Git diff before:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206..daf689440 100755
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -19,6 +19,7 @@
+ from sympy.abc import x, y
+ 
+ from sympy.polys.polytools import LC, gcd_list, degree_list
++from sympy.core.compatibility import default_sort_key
+ 
+ 
+ def polytope_integrate(poly, expr, **kwargs):
+@@ -569,7 +570,7 @@ def decompose(expr, separate=False):
+             degrees = [(sum(degree_list(monom, *symbols)), monom)
+                        for monom in expr.args]
+             if separate:
+-                return [monom[1] for monom in degrees]
++                return sorted([monom[1] for monom in degrees], key=default_sort_key)
+             else:
+                 for monom in degrees:
+                     degree, term = monom
+@@ -593,7 +594,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return sorted(list(poly_dict.values()), key=default_sort_key)
+     return poly_dict
+2026-12-01 13:50:17,398 - INFO - Eval script for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13043/eval.sh; copying to container...
+2026-12-01 13:50:20,102 - INFO - Test runtime: 2.67 seconds
+2026-12-01 13:50:20,103 - INFO - Test output for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-13043/test_output.txt
+2026-12-01 13:50:20,142 - INFO - Git diff after:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206..daf689440 100755
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -19,6 +19,7 @@
+ from sympy.abc import x, y
+ 
+ from sympy.polys.polytools import LC, gcd_list, degree_list
++from sympy.core.compatibility import default_sort_key
+ 
+ 
+ def polytope_integrate(poly, expr, **kwargs):
+@@ -569,7 +570,7 @@ def decompose(expr, separate=False):
+             degrees = [(sum(degree_list(monom, *symbols)), monom)
+                        for monom in expr.args]
+             if separate:
+-                return [monom[1] for monom in degrees]
++                return sorted([monom[1] for monom in degrees], key=default_sort_key)
+             else:
+                 for monom in degrees:
+                     degree, term = monom
+@@ -593,7 +594,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return sorted(list(poly_dict.values()), key=default_sort_key)
+     return poly_dict
+2026-12-01 13:50:20,142 - INFO - Grading answer for sympy__sympy-13043...
+2026-12-01 13:50:20,147 - INFO - report: {'sympy__sympy-13043': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_decompose']}, 'PASS_TO_PASS': {'success': ['test_best_origin'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13043: resolved: False
+2026-12-01 13:50:20,148 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__static_stale__seed20261119__a01...
+2026-12-01 13:50:35,291 - INFO - Container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:50:35,291 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__static_stale__seed20261119__a01...
+2026-12-01 13:50:35,431 - INFO - Container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__static_stale__seed20261119__a01 removed successfully.

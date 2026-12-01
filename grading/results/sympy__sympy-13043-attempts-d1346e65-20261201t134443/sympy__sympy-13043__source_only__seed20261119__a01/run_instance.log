@@ -1,0 +1,61 @@
+2026-12-01 13:49:51,409 - INFO - Creating container for sympy__sympy-13043...
+2026-12-01 13:49:58,036 - INFO - Container for sympy__sympy-13043 created: 57d4001ffb2952442137ac6cc4a3c9919d0234299b0916bfca8ae24c83281f3e
+2026-12-01 13:49:58,128 - INFO - Container for sympy__sympy-13043 started: 57d4001ffb2952442137ac6cc4a3c9919d0234299b0916bfca8ae24c83281f3e
+2026-12-01 13:49:58,128 - INFO - Intermediate patch for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-13043/patch.diff, now applying to container...
+2026-12-01 13:49:58,196 - INFO - >>>>> Applied Patch:
+Checking patch sympy/integrals/intpoly.py...
+warning: sympy/integrals/intpoly.py has type 100755, expected 100644
+Applied patch sympy/integrals/intpoly.py cleanly.
+
+2026-12-01 13:49:58,385 - INFO - Git diff before:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206..b4e14c149 100755
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -569,7 +569,7 @@ def decompose(expr, separate=False):
+             degrees = [(sum(degree_list(monom, *symbols)), monom)
+                        for monom in expr.args]
+             if separate:
+-                return [monom[1] for monom in degrees]
++                return sorted([monom[1] for monom in degrees])
+             else:
+                 for monom in degrees:
+                     degree, term = monom
+@@ -593,7 +593,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return sorted(list(poly_dict.values()))
+     return poly_dict
+2026-12-01 13:49:58,386 - INFO - Eval script for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-13043/eval.sh; copying to container...
+2026-12-01 13:50:01,115 - INFO - Test runtime: 2.69 seconds
+2026-12-01 13:50:01,116 - INFO - Test output for sympy__sympy-13043 written to logs/run_evaluation/sympy__sympy-13043__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sympy__sympy-13043/test_output.txt
+2026-12-01 13:50:01,153 - INFO - Git diff after:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206..b4e14c149 100755
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -569,7 +569,7 @@ def decompose(expr, separate=False):
+             degrees = [(sum(degree_list(monom, *symbols)), monom)
+                        for monom in expr.args]
+             if separate:
+-                return [monom[1] for monom in degrees]
++                return sorted([monom[1] for monom in degrees])
+             else:
+                 for monom in degrees:
+                     degree, term = monom
+@@ -593,7 +593,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return sorted(list(poly_dict.values()))
+     return poly_dict
+2026-12-01 13:50:01,154 - INFO - Grading answer for sympy__sympy-13043...
+2026-12-01 13:50:01,158 - INFO - report: {'sympy__sympy-13043': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_decompose']}, 'PASS_TO_PASS': {'success': ['test_best_origin'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13043: resolved: False
+2026-12-01 13:50:01,159 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__source_only__seed20261119__a01...
+2026-12-01 13:50:16,285 - INFO - Container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:50:16,285 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__source_only__seed20261119__a01...
+2026-12-01 13:50:16,400 - INFO - Container sweb.eval.sympy__sympy-13043.sympy__sympy-13043__source_only__seed20261119__a01 removed successfully.

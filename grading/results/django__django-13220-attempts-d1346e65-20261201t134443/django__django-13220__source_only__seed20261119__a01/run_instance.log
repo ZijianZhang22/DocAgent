@@ -1,0 +1,126 @@
+2026-12-01 13:45:59,838 - INFO - Creating container for django__django-13220...
+2026-12-01 13:46:09,223 - INFO - Container for django__django-13220 created: 686c9df9766e51446c8b31cefe96ae989105cb06b0d8ea7b1772da978b2432a5
+2026-12-01 13:46:09,844 - INFO - Container for django__django-13220 started: 686c9df9766e51446c8b31cefe96ae989105cb06b0d8ea7b1772da978b2432a5
+2026-12-01 13:46:09,844 - INFO - Intermediate patch for django__django-13220 written to logs/run_evaluation/django__django-13220__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-13220/patch.diff, now applying to container...
+2026-12-01 13:46:09,931 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:12: trailing whitespace.
+        
+/tmp/patch.diff:18: trailing whitespace.
+            
+/tmp/patch.diff:44: trailing whitespace.
+        
+Checking patch django/core/exceptions.py...
+warning: django/core/exceptions.py has type 100755, expected 100644
+Applied patch django/core/exceptions.py cleanly.
+warning: 3 lines add whitespace errors.
+
+2026-12-01 13:46:10,603 - INFO - Git diff before:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..1e69b4413f 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -179,6 +179,45 @@ class ValidationError(Exception):
+             return repr(dict(self))
+         return repr(list(self))
+ 
++    def __eq__(self, other):
++        """
++        Compare two ValidationErrors for equality.
++        
++        Two ValidationErrors are considered equal if they contain the same
++        messages, regardless of order or representation type.
++        """
++        if not isinstance(other, ValidationError):
++            return False
++            
++        # Get normalized message lists for both ValidationErrors
++        def get_normalized_messages(error):
++            """Convert ValidationError to a normalized list of messages."""
++            if hasattr(error, 'error_dict'):
++                # For dict-based errors, flatten all messages
++                messages = []
++                for field, field_errors in error.error_dict.items():
++                    for msg in field_errors:
++                        if isinstance(msg, ValidationError):
++                            messages.extend(get_normalized_messages(msg))
++                        else:
++                            messages.append(str(msg))
++                return sorted(messages)
++            elif hasattr(error, 'error_list'):
++                # For list-based errors, flatten all messages
++                messages = []
++                for item in error.error_list:
++                    if isinstance(item, ValidationError):
++                        messages.extend(get_normalized_messages(item))
++                    else:
++                        messages.append(str(item))
++                return sorted(messages)
++            else:
++                # For single message errors
++                return [str(error.message)]
++        
++        # Compare normalized message lists
++        return get_normalized_messages(self) == get_normalized_messages(other)
++
+     def __repr__(self):
+         return 'ValidationError(%s)' % self
+2026-12-01 13:46:10,603 - INFO - Eval script for django__django-13220 written to logs/run_evaluation/django__django-13220__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-13220/eval.sh; copying to container...
+2026-12-01 13:46:15,536 - INFO - Test runtime: 4.89 seconds
+2026-12-01 13:46:15,538 - INFO - Test output for django__django-13220 written to logs/run_evaluation/django__django-13220__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-13220/test_output.txt
+2026-12-01 13:46:15,589 - INFO - Git diff after:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..1e69b4413f 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -179,6 +179,45 @@ class ValidationError(Exception):
+             return repr(dict(self))
+         return repr(list(self))
+ 
++    def __eq__(self, other):
++        """
++        Compare two ValidationErrors for equality.
++        
++        Two ValidationErrors are considered equal if they contain the same
++        messages, regardless of order or representation type.
++        """
++        if not isinstance(other, ValidationError):
++            return False
++            
++        # Get normalized message lists for both ValidationErrors
++        def get_normalized_messages(error):
++            """Convert ValidationError to a normalized list of messages."""
++            if hasattr(error, 'error_dict'):
++                # For dict-based errors, flatten all messages
++                messages = []
++                for field, field_errors in error.error_dict.items():
++                    for msg in field_errors:
++                        if isinstance(msg, ValidationError):
++                            messages.extend(get_normalized_messages(msg))
++                        else:
++                            messages.append(str(msg))
++                return sorted(messages)
++            elif hasattr(error, 'error_list'):
++                # For list-based errors, flatten all messages
++                messages = []
++                for item in error.error_list:
++                    if isinstance(item, ValidationError):
++                        messages.extend(get_normalized_messages(item))
++                    else:
++                        messages.append(str(item))
++                return sorted(messages)
++            else:
++                # For single message errors
++                return [str(error.message)]
++        
++        # Compare normalized message lists
++        return get_normalized_messages(self) == get_normalized_messages(other)
++
+     def __repr__(self):
+         return 'ValidationError(%s)' % self
+2026-12-01 13:46:15,589 - INFO - Grading answer for django__django-13220...
+2026-12-01 13:46:15,594 - INFO - report: {'django__django-13220': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_eq (test_exceptions.test_validation_error.TestValidationError)', 'test_eq_nested (test_exceptions.test_validation_error.TestValidationError)', 'test_hash (test_exceptions.test_validation_error.TestValidationError)', 'test_hash_nested (test_exceptions.test_validation_error.TestValidationError)']}, 'PASS_TO_PASS': {'success': ['test_messages_concatenates_error_dict_values (test_exceptions.test_validation_error.TestValidationError)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13220: resolved: False
+2026-12-01 13:46:15,594 - INFO - Attempting to stop container sweb.eval.django__django-13220.django__django-13220__source_only__seed20261119__a01...
+2026-12-01 13:46:30,782 - INFO - Container sweb.eval.django__django-13220.django__django-13220__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:46:30,782 - INFO - Attempting to remove container sweb.eval.django__django-13220.django__django-13220__source_only__seed20261119__a01...
+2026-12-01 13:46:30,854 - INFO - Container sweb.eval.django__django-13220.django__django-13220__source_only__seed20261119__a01 removed successfully.

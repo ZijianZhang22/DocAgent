@@ -1,0 +1,74 @@
+2026-12-01 13:46:31,289 - INFO - Creating container for django__django-13220...
+2026-12-01 13:46:31,315 - INFO - Container for django__django-13220 created: 43e0fcfd2ed646acd0c71f9e05ac05bbafeb7e2f83d0ba084e5426b5bccb753e
+2026-12-01 13:46:31,404 - INFO - Container for django__django-13220 started: 43e0fcfd2ed646acd0c71f9e05ac05bbafeb7e2f83d0ba084e5426b5bccb753e
+2026-12-01 13:46:31,404 - INFO - Intermediate patch for django__django-13220 written to logs/run_evaluation/django__django-13220__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13220/patch.diff, now applying to container...
+2026-12-01 13:46:31,480 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:16: trailing whitespace.
+        
+/tmp/patch.diff:20: trailing whitespace.
+        
+Checking patch django/core/exceptions.py...
+warning: django/core/exceptions.py has type 100755, expected 100644
+Applied patch django/core/exceptions.py cleanly.
+warning: 2 lines add whitespace errors.
+
+2026-12-01 13:46:32,139 - INFO - Git diff before:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..3cdc16d026 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -179,6 +179,20 @@ class ValidationError(Exception):
+             return repr(dict(self))
+         return repr(list(self))
+ 
++    def __eq__(self, other):
++        """
++        Two ValidationErrors are equal if they contain the same messages,
++        regardless of order or internal representation.
++        """
++        if not isinstance(other, ValidationError):
++            return False
++        
++        # Get all messages from both ValidationError instances
++        self_messages = set(self.messages)
++        other_messages = set(other.messages)
++        
++        return self_messages == other_messages
++
+     def __repr__(self):
+         return 'ValidationError(%s)' % self
+2026-12-01 13:46:32,139 - INFO - Eval script for django__django-13220 written to logs/run_evaluation/django__django-13220__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13220/eval.sh; copying to container...
+2026-12-01 13:46:37,064 - INFO - Test runtime: 4.89 seconds
+2026-12-01 13:46:37,065 - INFO - Test output for django__django-13220 written to logs/run_evaluation/django__django-13220__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13220/test_output.txt
+2026-12-01 13:46:37,116 - INFO - Git diff after:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..3cdc16d026 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -179,6 +179,20 @@ class ValidationError(Exception):
+             return repr(dict(self))
+         return repr(list(self))
+ 
++    def __eq__(self, other):
++        """
++        Two ValidationErrors are equal if they contain the same messages,
++        regardless of order or internal representation.
++        """
++        if not isinstance(other, ValidationError):
++            return False
++        
++        # Get all messages from both ValidationError instances
++        self_messages = set(self.messages)
++        other_messages = set(other.messages)
++        
++        return self_messages == other_messages
++
+     def __repr__(self):
+         return 'ValidationError(%s)' % self
+2026-12-01 13:46:37,116 - INFO - Grading answer for django__django-13220...
+2026-12-01 13:46:37,120 - INFO - report: {'django__django-13220': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_eq (test_exceptions.test_validation_error.TestValidationError)', 'test_eq_nested (test_exceptions.test_validation_error.TestValidationError)', 'test_hash (test_exceptions.test_validation_error.TestValidationError)', 'test_hash_nested (test_exceptions.test_validation_error.TestValidationError)']}, 'PASS_TO_PASS': {'success': ['test_messages_concatenates_error_dict_values (test_exceptions.test_validation_error.TestValidationError)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13220: resolved: False
+2026-12-01 13:46:37,120 - INFO - Attempting to stop container sweb.eval.django__django-13220.django__django-13220__static_stale__seed20261119__a01...
+2026-12-01 13:46:52,283 - INFO - Container sweb.eval.django__django-13220.django__django-13220__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:46:52,283 - INFO - Attempting to remove container sweb.eval.django__django-13220.django__django-13220__static_stale__seed20261119__a01...
+2026-12-01 13:46:52,353 - INFO - Container sweb.eval.django__django-13220.django__django-13220__static_stale__seed20261119__a01 removed successfully.

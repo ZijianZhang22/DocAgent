@@ -1,0 +1,18 @@
+2026-12-01 05:15:59,451 - INFO - Creating container for django__django-16527...
+2026-12-01 05:16:02,798 - INFO - Container for django__django-16527 created: 84f9892a4f95bdc268c79d21f38bfc9516a2365a52095bf4fec2bb23b86f3931
+2026-12-01 05:16:02,920 - INFO - Container for django__django-16527 started: 84f9892a4f95bdc268c79d21f38bfc9516a2365a52095bf4fec2bb23b86f3931
+2026-12-01 05:16:02,920 - INFO - Skipping model patch for django__django-16527 (--no-patch mode)
+2026-12-01 05:16:03,795 - INFO - Git diff before:
+
+2026-12-01 05:16:03,795 - INFO - Eval script for django__django-16527 written to logs/run_evaluation/base-django__django-16527-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-16527/eval.sh; copying to container...
+2026-12-01 05:16:11,392 - INFO - Test runtime: 7.54 seconds
+2026-12-01 05:16:11,395 - INFO - Test output for django__django-16527 written to logs/run_evaluation/base-django__django-16527-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-16527/test_output.txt
+2026-12-01 05:16:11,461 - INFO - Git diff after:
+
+2026-12-01 05:16:11,461 - INFO - Grading answer for django__django-16527...
+2026-12-01 05:16:11,470 - INFO - report: {'django__django-16527': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_submit_row_save_as_new_add_permission_required (admin_views.test_templatetags.AdminTemplateTagsTest.test_submit_row_save_as_new_add_permission_required)']}, 'PASS_TO_PASS': {'success': ['test_choice_links (admin_views.test_templatetags.DateHierarchyTests.test_choice_links)', 'test_choice_links_datetime (admin_views.test_templatetags.DateHierarchyTests.test_choice_links_datetime)', 'admin_modify template tags follow the standard search pattern', 'admin_list template tags follow the standard search pattern', 'test_override_show_save_and_add_another (admin_views.test_templatetags.AdminTemplateTagsTest.test_override_show_save_and_add_another)', 'submit_row template tag should pass whole context.'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-16527: resolved: False
+2026-12-01 05:16:11,470 - INFO - Attempting to stop container sweb.eval.django__django-16527.base-django__django-16527-controls-d1346e65-20261201t045725...
+2026-12-01 05:16:26,647 - INFO - Container sweb.eval.django__django-16527.base-django__django-16527-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:16:26,647 - INFO - Attempting to remove container sweb.eval.django__django-16527.base-django__django-16527-controls-d1346e65-20261201t045725...
+2026-12-01 05:16:26,712 - INFO - Container sweb.eval.django__django-16527.base-django__django-16527-controls-d1346e65-20261201t045725 removed successfully.

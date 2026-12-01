@@ -1,0 +1,18 @@
+2026-12-01 05:01:10,876 - INFO - Creating container for astropy__astropy-12907...
+2026-12-01 05:01:18,821 - INFO - Container for astropy__astropy-12907 created: a7e9b83666ff633ff7df0da07c89dde259c80bb7284822e798e2f3ff4918f19c
+2026-12-01 05:01:19,147 - INFO - Container for astropy__astropy-12907 started: a7e9b83666ff633ff7df0da07c89dde259c80bb7284822e798e2f3ff4918f19c
+2026-12-01 05:01:19,147 - INFO - Skipping model patch for astropy__astropy-12907 (--no-patch mode)
+2026-12-01 05:01:19,420 - INFO - Git diff before:
+
+2026-12-01 05:01:19,420 - INFO - Eval script for astropy__astropy-12907 written to logs/run_evaluation/base-astropy__astropy-12907-controls-d1346e65-20261201t045725/base-control-no-patch/astropy__astropy-12907/eval.sh; copying to container...
+2026-12-01 05:02:03,688 - INFO - Test runtime: 44.23 seconds
+2026-12-01 05:02:03,689 - INFO - Test output for astropy__astropy-12907 written to logs/run_evaluation/base-astropy__astropy-12907-controls-d1346e65-20261201t045725/base-control-no-patch/astropy__astropy-12907/test_output.txt
+2026-12-01 05:02:03,723 - INFO - Git diff after:
+
+2026-12-01 05:02:03,723 - INFO - Grading answer for astropy__astropy-12907...
+2026-12-01 05:02:03,727 - INFO - report: {'astropy__astropy-12907': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]']}, 'PASS_TO_PASS': {'success': ['astropy/modeling/tests/test_separable.py::test_coord_matrix', 'astropy/modeling/tests/test_separable.py::test_cdot', 'astropy/modeling/tests/test_separable.py::test_cstack', 'astropy/modeling/tests/test_separable.py::test_arith_oper', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model0-result0]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model1-result1]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model2-result2]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model3-result3]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model4-result4]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model5-result5]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model7-result7]', 'astropy/modeling/tests/test_separable.py::test_separable[compound_model8-result8]', 'astropy/modeling/tests/test_separable.py::test_custom_model_separable'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astropy__astropy-12907: resolved: False
+2026-12-01 05:02:03,727 - INFO - Attempting to stop container sweb.eval.astropy__astropy-12907.base-astropy__astropy-12907-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:18,818 - INFO - Container sweb.eval.astropy__astropy-12907.base-astropy__astropy-12907-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:02:18,818 - INFO - Attempting to remove container sweb.eval.astropy__astropy-12907.base-astropy__astropy-12907-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:18,838 - INFO - Container sweb.eval.astropy__astropy-12907.base-astropy__astropy-12907-controls-d1346e65-20261201t045725 removed successfully.

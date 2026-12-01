@@ -1,0 +1,140 @@
+2026-12-01 13:56:24,700 - INFO - Creating container for scikit-learn__scikit-learn-14092...
+2026-12-01 13:56:24,736 - INFO - Container for scikit-learn__scikit-learn-14092 created: 6183087836fc97b32bb5c969aff6b8364207898f0dc96ae89f656521c848ce97
+2026-12-01 13:56:24,844 - INFO - Container for scikit-learn__scikit-learn-14092 started: 6183087836fc97b32bb5c969aff6b8364207898f0dc96ae89f656521c848ce97
+2026-12-01 13:56:24,844 - INFO - Intermediate patch for scikit-learn__scikit-learn-14092 written to logs/run_evaluation/scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-14092/patch.diff, now applying to container...
+2026-12-01 13:56:24,933 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:16: trailing whitespace.
+            
+/tmp/patch.diff:47: trailing whitespace.
+            
+/tmp/patch.diff:53: trailing whitespace.
+            
+Checking patch sklearn/neighbors/nca.py...
+warning: sklearn/neighbors/nca.py has type 100755, expected 100644
+Applied patch sklearn/neighbors/nca.py cleanly.
+warning: 3 lines add whitespace errors.
+
+2026-12-01 13:56:25,171 - INFO - Git diff before:
+diff --git a/sklearn/neighbors/nca.py b/sklearn/neighbors/nca.py
+index 1d278b6e1..af3d20fca 100755
+--- a/sklearn/neighbors/nca.py
++++ b/sklearn/neighbors/nca.py
+@@ -158,6 +158,14 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+     def __init__(self, n_components=None, init='auto', warm_start=False,
+                  max_iter=50, tol=1e-5, callback=None, verbose=0,
+                  random_state=None):
++        # Convert numpy types to Python types for compatibility with GridSearchCV
++        if n_components is not None:
++            n_components = int(n_components)
++        if max_iter is not None:
++            max_iter = int(max_iter)
++        if tol is not None:
++            tol = float(tol)
++            
+         self.n_components = n_components
+         self.init = init
+         self.warm_start = warm_start
+@@ -299,8 +307,12 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+ 
+         # Check the preferred dimensionality of the projected space
+         if self.n_components is not None:
+-            check_scalar(self.n_components, 'n_components', int, 1)
+-
++            # Use more flexible validation for n_components to handle numpy types
++            if not isinstance(self.n_components, (int, np.integer)):
++                raise TypeError('`n_components` must be an int or numpy integer, not {}.'
++                                .format(type(self.n_components)))
++            if self.n_components < 1:
++                raise ValueError('`n_components` must be >= 1.')
+             if self.n_components > X.shape[1]:
+                 raise ValueError('The preferred dimensionality of the '
+                                  'projected space `n_components` ({}) cannot '
+@@ -318,8 +330,19 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+                                  .format(X.shape[1],
+                                          self.components_.shape[1]))
+ 
+-        check_scalar(self.max_iter, 'max_iter', int, 1)
+-        check_scalar(self.tol, 'tol', float, 0.)
++        # Use more flexible validation for max_iter and tol to handle numpy types
++        if not isinstance(self.max_iter, (int, np.integer)):
++            raise TypeError('`max_iter` must be an int or numpy integer, not {}.'
++                            .format(type(self.max_iter)))
++        if self.max_iter < 1:
++            raise ValueError('`max_iter` must be >= 1.')
++            
++        if not isinstance(self.tol, (float, np.floating)):
++            raise TypeError('`tol` must be a float or numpy floating, not {}.'
++                            .format(type(self.tol)))
++        if self.tol < 0.:
++            raise ValueError('`tol` must be >= 0.')
++            
+         check_scalar(self.verbose, 'verbose', int, 0)
+ 
+         if self.callback is not None:
+2026-12-01 13:56:25,171 - INFO - Eval script for scikit-learn__scikit-learn-14092 written to logs/run_evaluation/scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-14092/eval.sh; copying to container...
+2026-12-01 13:56:29,577 - INFO - Test runtime: 4.36 seconds
+2026-12-01 13:56:29,577 - INFO - Test output for scikit-learn__scikit-learn-14092 written to logs/run_evaluation/scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/scikit-learn__scikit-learn-14092/test_output.txt
+2026-12-01 13:56:29,625 - INFO - Git diff after:
+diff --git a/sklearn/neighbors/nca.py b/sklearn/neighbors/nca.py
+index 1d278b6e1..af3d20fca 100755
+--- a/sklearn/neighbors/nca.py
++++ b/sklearn/neighbors/nca.py
+@@ -158,6 +158,14 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+     def __init__(self, n_components=None, init='auto', warm_start=False,
+                  max_iter=50, tol=1e-5, callback=None, verbose=0,
+                  random_state=None):
++        # Convert numpy types to Python types for compatibility with GridSearchCV
++        if n_components is not None:
++            n_components = int(n_components)
++        if max_iter is not None:
++            max_iter = int(max_iter)
++        if tol is not None:
++            tol = float(tol)
++            
+         self.n_components = n_components
+         self.init = init
+         self.warm_start = warm_start
+@@ -299,8 +307,12 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+ 
+         # Check the preferred dimensionality of the projected space
+         if self.n_components is not None:
+-            check_scalar(self.n_components, 'n_components', int, 1)
+-
++            # Use more flexible validation for n_components to handle numpy types
++            if not isinstance(self.n_components, (int, np.integer)):
++                raise TypeError('`n_components` must be an int or numpy integer, not {}.'
++                                .format(type(self.n_components)))
++            if self.n_components < 1:
++                raise ValueError('`n_components` must be >= 1.')
+             if self.n_components > X.shape[1]:
+                 raise ValueError('The preferred dimensionality of the '
+                                  'projected space `n_components` ({}) cannot '
+@@ -318,8 +330,19 @@ class NeighborhoodComponentsAnalysis(BaseEstimator, TransformerMixin):
+                                  .format(X.shape[1],
+                                          self.components_.shape[1]))
+ 
+-        check_scalar(self.max_iter, 'max_iter', int, 1)
+-        check_scalar(self.tol, 'tol', float, 0.)
++        # Use more flexible validation for max_iter and tol to handle numpy types
++        if not isinstance(self.max_iter, (int, np.integer)):
++            raise TypeError('`max_iter` must be an int or numpy integer, not {}.'
++                            .format(type(self.max_iter)))
++        if self.max_iter < 1:
++            raise ValueError('`max_iter` must be >= 1.')
++            
++        if not isinstance(self.tol, (float, np.floating)):
++            raise TypeError('`tol` must be a float or numpy floating, not {}.'
++                            .format(type(self.tol)))
++        if self.tol < 0.:
++            raise ValueError('`tol` must be >= 0.')
++            
+         check_scalar(self.verbose, 'verbose', int, 0)
+ 
+         if self.callback is not None:
+2026-12-01 13:56:29,625 - INFO - Grading answer for scikit-learn__scikit-learn-14092...
+2026-12-01 13:56:29,629 - INFO - report: {'scikit-learn__scikit-learn-14092': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/neighbors/tests/test_nca.py::test_parameters_valid_types[n_components-value0]', 'sklearn/neighbors/tests/test_nca.py::test_parameters_valid_types[max_iter-value1]', 'sklearn/neighbors/tests/test_nca.py::test_parameters_valid_types[tol-value2]'], 'failure': []}, 'PASS_TO_PASS': {'success': ['sklearn/neighbors/tests/test_nca.py::test_simple_example', 'sklearn/neighbors/tests/test_nca.py::test_toy_example_collapse_points', 'sklearn/neighbors/tests/test_nca.py::test_finite_differences', 'sklearn/neighbors/tests/test_nca.py::test_transformation_dimensions', 'sklearn/neighbors/tests/test_nca.py::test_n_components', 'sklearn/neighbors/tests/test_nca.py::test_init_transformation', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-5-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-7-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[3-11-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-5-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-7-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[5-11-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-5-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-7-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[7-11-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-5-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-7-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-3-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-3-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-3-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-3-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-5-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-5-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-5-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-5-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-7-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-7-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-7-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-7-11]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-11-3]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-11-5]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-11-7]', 'sklearn/neighbors/tests/test_nca.py::test_auto_init[11-11-11-11]', 'sklearn/neighbors/tests/test_nca.py::test_warm_start_validation', 'sklearn/neighbors/tests/test_nca.py::test_warm_start_effectiveness', 'sklearn/neighbors/tests/test_nca.py::test_verbose[pca]', 'sklearn/neighbors/tests/test_nca.py::test_verbose[lda]', 'sklearn/neighbors/tests/test_nca.py::test_verbose[identity]', 'sklearn/neighbors/tests/test_nca.py::test_verbose[random]', 'sklearn/neighbors/tests/test_nca.py::test_verbose[precomputed]', 'sklearn/neighbors/tests/test_nca.py::test_no_verbose', 'sklearn/neighbors/tests/test_nca.py::test_singleton_class', 'sklearn/neighbors/tests/test_nca.py::test_one_class', 'sklearn/neighbors/tests/test_nca.py::test_callback', 'sklearn/neighbors/tests/test_nca.py::test_expected_transformation_shape', 'sklearn/neighbors/tests/test_nca.py::test_convergence_warning'], 'failure': ['sklearn/neighbors/tests/test_nca.py::test_params_validation']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-14092: resolved: False
+2026-12-01 13:56:29,629 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-14092.scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01...
+2026-12-01 13:56:44,749 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14092.scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:56:44,749 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-14092.scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01...
+2026-12-01 13:56:44,786 - INFO - Container sweb.eval.scikit-learn__scikit-learn-14092.scikit-learn__scikit-learn-14092__selective_stale__seed20261119__a01 removed successfully.

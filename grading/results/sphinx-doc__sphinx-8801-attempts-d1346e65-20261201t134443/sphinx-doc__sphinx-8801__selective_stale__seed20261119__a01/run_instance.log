@@ -1,0 +1,128 @@
+2026-12-01 13:55:34,776 - INFO - Creating container for sphinx-doc__sphinx-8801...
+2026-12-01 13:55:34,834 - INFO - Container for sphinx-doc__sphinx-8801 created: ede77ff8af111aeeb44609ea7662fac53f1d880da85720c45155378f5d463ae9
+2026-12-01 13:55:34,960 - INFO - Container for sphinx-doc__sphinx-8801 started: ede77ff8af111aeeb44609ea7662fac53f1d880da85720c45155378f5d463ae9
+2026-12-01 13:55:34,960 - INFO - Intermediate patch for sphinx-doc__sphinx-8801 written to logs/run_evaluation/sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sphinx-doc__sphinx-8801/patch.diff, now applying to container...
+2026-12-01 13:55:35,036 - INFO - >>>>> Applied Patch:
+Checking patch sphinx/ext/autodoc/__init__.py...
+warning: sphinx/ext/autodoc/__init__.py has type 100755, expected 100644
+Applied patch sphinx/ext/autodoc/__init__.py cleanly.
+
+2026-12-01 13:55:35,252 - INFO - Git diff before:
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index dc413b5c2..ea4cd947d 100755
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -780,7 +780,8 @@ class Documenter:
+                     keep = False
+             else:
+                 if (self.options.members is ALL and
+-                        is_filtered_inherited_member(membername, obj)):
++                        is_filtered_inherited_member(membername, obj) and
++                        not self.options.inherited_members):
+                     keep = False
+                 else:
+                     # ignore undocumented members if :undoc-members: is not given
+2026-12-01 13:55:35,252 - INFO - Eval script for sphinx-doc__sphinx-8801 written to logs/run_evaluation/sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sphinx-doc__sphinx-8801/eval.sh; copying to container...
+2026-12-01 13:55:38,535 - INFO - Test runtime: 3.24 seconds
+2026-12-01 13:55:38,536 - INFO - Test output for sphinx-doc__sphinx-8801 written to logs/run_evaluation/sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/sphinx-doc__sphinx-8801/test_output.txt
+2026-12-01 13:55:38,580 - INFO - Git diff after:
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index dc413b5c2..ea4cd947d 100755
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -780,7 +780,8 @@ class Documenter:
+                     keep = False
+             else:
+                 if (self.options.members is ALL and
+-                        is_filtered_inherited_member(membername, obj)):
++                        is_filtered_inherited_member(membername, obj) and
++                        not self.options.inherited_members):
+                     keep = False
+                 else:
+                     # ignore undocumented members if :undoc-members: is not given
+diff --git a/tests/test_ext_autodoc_autoclass.py b/tests/test_ext_autodoc_autoclass.py
+index 488b72263..74ddb02f9 100755
+--- a/tests/test_ext_autodoc_autoclass.py
++++ b/tests/test_ext_autodoc_autoclass.py
+@@ -106,6 +106,73 @@ def test_inherited_instance_variable(app):
+     ]
+ 
+ 
++@pytest.mark.skipif(sys.version_info < (3, 6), reason='py36+ is available since python3.6.')
++@pytest.mark.sphinx('html', testroot='ext-autodoc')
++def test_uninitialized_attributes(app):
++    options = {"members": None,
++               "inherited-members": True}
++    actual = do_autodoc(app, 'class', 'target.uninitialized_attributes.Derived', options)
++    assert list(actual) == [
++        '',
++        '.. py:class:: Derived()',
++        '   :module: target.uninitialized_attributes',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr1',
++        '      :module: target.uninitialized_attributes',
++        '      :type: int',
++        '',
++        '      docstring',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr3',
++        '      :module: target.uninitialized_attributes',
++        '      :type: int',
++        '',
++        '      docstring',
++        '',
++    ]
++
++
++@pytest.mark.skipif(sys.version_info < (3, 6), reason='py36+ is available since python3.6.')
++@pytest.mark.sphinx('html', testroot='ext-autodoc')
++def test_undocumented_uninitialized_attributes(app):
++    options = {"members": None,
++               "inherited-members": True,
++               "undoc-members": True}
++    actual = do_autodoc(app, 'class', 'target.uninitialized_attributes.Derived', options)
++    assert list(actual) == [
++        '',
++        '.. py:class:: Derived()',
++        '   :module: target.uninitialized_attributes',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr1',
++        '      :module: target.uninitialized_attributes',
++        '      :type: int',
++        '',
++        '      docstring',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr2',
++        '      :module: target.uninitialized_attributes',
++        '      :type: str',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr3',
++        '      :module: target.uninitialized_attributes',
++        '      :type: int',
++        '',
++        '      docstring',
++        '',
++        '',
++        '   .. py:attribute:: Derived.attr4',
++        '      :module: target.uninitialized_attributes',
++        '      :type: str',
++        '',
++    ]
++
++
+ def test_decorators(app):
+     actual = do_autodoc(app, 'class', 'target.decorator.Baz')
+     assert list(actual) == [
+2026-12-01 13:55:38,580 - INFO - Git diff changed after running eval script
+2026-12-01 13:55:38,580 - INFO - Grading answer for sphinx-doc__sphinx-8801...
+2026-12-01 13:55:38,582 - INFO - report: {'sphinx-doc__sphinx-8801': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_autodoc_autoclass.py::test_classes', 'tests/test_ext_autodoc_autoclass.py::test_instance_variable', 'tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable', 'tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes', 'tests/test_ext_autodoc_autoclass.py::test_decorators', 'tests/test_ext_autodoc_autoclass.py::test_slots_attribute', 'tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type', 'tests/test_ext_autodoc_autoclass.py::test_class_alias'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-8801: resolved: False
+2026-12-01 13:55:38,582 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-8801.sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01...
+2026-12-01 13:55:53,705 - INFO - Container sweb.eval.sphinx-doc__sphinx-8801.sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:55:53,705 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-8801.sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01...
+2026-12-01 13:55:53,765 - INFO - Container sweb.eval.sphinx-doc__sphinx-8801.sphinx-doc__sphinx-8801__selective_stale__seed20261119__a01 removed successfully.

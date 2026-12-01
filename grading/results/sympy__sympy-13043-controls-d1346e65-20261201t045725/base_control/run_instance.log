@@ -1,0 +1,18 @@
+2026-12-01 05:04:59,535 - INFO - Creating container for sympy__sympy-13043...
+2026-12-01 05:05:06,423 - INFO - Container for sympy__sympy-13043 created: 2941e96f905125867dc80a9843a4223c0109672ad2963714014e6716aeec44e1
+2026-12-01 05:05:06,516 - INFO - Container for sympy__sympy-13043 started: 2941e96f905125867dc80a9843a4223c0109672ad2963714014e6716aeec44e1
+2026-12-01 05:05:06,516 - INFO - Skipping model patch for sympy__sympy-13043 (--no-patch mode)
+2026-12-01 05:05:06,750 - INFO - Git diff before:
+
+2026-12-01 05:05:06,750 - INFO - Eval script for sympy__sympy-13043 written to logs/run_evaluation/base-sympy__sympy-13043-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-13043/eval.sh; copying to container...
+2026-12-01 05:05:09,764 - INFO - Test runtime: 2.98 seconds
+2026-12-01 05:05:09,765 - INFO - Test output for sympy__sympy-13043 written to logs/run_evaluation/base-sympy__sympy-13043-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-13043/test_output.txt
+2026-12-01 05:05:09,805 - INFO - Git diff after:
+
+2026-12-01 05:05:09,805 - INFO - Grading answer for sympy__sympy-13043...
+2026-12-01 05:05:09,810 - INFO - report: {'sympy__sympy-13043': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_decompose']}, 'PASS_TO_PASS': {'success': ['test_best_origin'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13043: resolved: False
+2026-12-01 05:05:09,810 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13043.base-sympy__sympy-13043-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:24,968 - INFO - Container sweb.eval.sympy__sympy-13043.base-sympy__sympy-13043-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:05:24,968 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13043.base-sympy__sympy-13043-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:25,037 - INFO - Container sweb.eval.sympy__sympy-13043.base-sympy__sympy-13043-controls-d1346e65-20261201t045725 removed successfully.

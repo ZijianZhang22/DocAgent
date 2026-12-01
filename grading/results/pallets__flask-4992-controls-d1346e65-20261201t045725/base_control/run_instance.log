@@ -1,0 +1,55 @@
+2026-12-01 05:02:32,579 - INFO - Creating container for pallets__flask-4992...
+2026-12-01 05:02:38,343 - INFO - Container for pallets__flask-4992 created: 9a670f25658c45ce1381adc0be92647f701b85c67856ef0919a1de4d3297e48e
+2026-12-01 05:02:38,416 - INFO - Container for pallets__flask-4992 started: 9a670f25658c45ce1381adc0be92647f701b85c67856ef0919a1de4d3297e48e
+2026-12-01 05:02:38,417 - INFO - Skipping model patch for pallets__flask-4992 (--no-patch mode)
+2026-12-01 05:02:38,465 - INFO - Git diff before:
+
+2026-12-01 05:02:38,466 - INFO - Eval script for pallets__flask-4992 written to logs/run_evaluation/base-pallets__flask-4992-controls-d1346e65-20261201t045725/base-control-no-patch/pallets__flask-4992/eval.sh; copying to container...
+2026-12-01 05:02:40,864 - INFO - Test runtime: 2.37 seconds
+2026-12-01 05:02:40,864 - INFO - Test output for pallets__flask-4992 written to logs/run_evaluation/base-pallets__flask-4992-controls-d1346e65-20261201t045725/base-control-no-patch/pallets__flask-4992/test_output.txt
+2026-12-01 05:02:40,896 - INFO - Git diff after:
+diff --git a/tests/test_config.py b/tests/test_config.py
+index 76c5d272..580ae864 100755
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -6,7 +6,6 @@ import pytest
+ 
+ import flask
+ 
+-
+ # config keys used for the TestConfig
+ TEST_KEY = "foo"
+ SECRET_KEY = "config"
+@@ -30,13 +29,23 @@ def test_config_from_object():
+     common_object_test(app)
+ 
+ 
+-def test_config_from_file():
++def test_config_from_file_json():
+     app = flask.Flask(__name__)
+     current_dir = os.path.dirname(os.path.abspath(__file__))
+     app.config.from_file(os.path.join(current_dir, "static", "config.json"), json.load)
+     common_object_test(app)
+ 
+ 
++def test_config_from_file_toml():
++    tomllib = pytest.importorskip("tomllib", reason="tomllib added in 3.11")
++    app = flask.Flask(__name__)
++    current_dir = os.path.dirname(os.path.abspath(__file__))
++    app.config.from_file(
++        os.path.join(current_dir, "static", "config.toml"), tomllib.load, text=False
++    )
++    common_object_test(app)
++
++
+ def test_from_prefixed_env(monkeypatch):
+     monkeypatch.setenv("FLASK_STRING", "value")
+     monkeypatch.setenv("FLASK_BOOL", "true")
+2026-12-01 05:02:40,896 - INFO - Git diff changed after running eval script
+2026-12-01 05:02:40,896 - INFO - Grading answer for pallets__flask-4992...
+2026-12-01 05:02:40,896 - INFO - report: {'pallets__flask-4992': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_config.py::test_config_from_file_toml']}, 'PASS_TO_PASS': {'success': ['tests/test_config.py::test_config_from_pyfile', 'tests/test_config.py::test_config_from_object', 'tests/test_config.py::test_config_from_file_json', 'tests/test_config.py::test_from_prefixed_env', 'tests/test_config.py::test_from_prefixed_env_custom_prefix', 'tests/test_config.py::test_from_prefixed_env_nested', 'tests/test_config.py::test_config_from_mapping', 'tests/test_config.py::test_config_from_class', 'tests/test_config.py::test_config_from_envvar', 'tests/test_config.py::test_config_from_envvar_missing', 'tests/test_config.py::test_config_missing', 'tests/test_config.py::test_config_missing_file', 'tests/test_config.py::test_custom_config_class', 'tests/test_config.py::test_session_lifetime', 'tests/test_config.py::test_get_namespace', 'tests/test_config.py::test_from_pyfile_weird_encoding[utf-8]', 'tests/test_config.py::test_from_pyfile_weird_encoding[iso-8859-15]', 'tests/test_config.py::test_from_pyfile_weird_encoding[latin-1]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pallets__flask-4992: resolved: False
+2026-12-01 05:02:40,896 - INFO - Attempting to stop container sweb.eval.pallets__flask-4992.base-pallets__flask-4992-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:55,970 - INFO - Container sweb.eval.pallets__flask-4992.base-pallets__flask-4992-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:02:55,971 - INFO - Attempting to remove container sweb.eval.pallets__flask-4992.base-pallets__flask-4992-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:55,987 - INFO - Container sweb.eval.pallets__flask-4992.base-pallets__flask-4992-controls-d1346e65-20261201t045725 removed successfully.

@@ -1,0 +1,50 @@
+{
+  "name": "astropy__astropy-14182__static_stale__seed20261119__a01",
+  "run_id": "astropy__astropy-14182__static_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__static_stale",
+  "arm": "static_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "astropy/io/ascii/tests/test_rst.py::test_rst_with_header_rows"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_names",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_names_include",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_exclude",
+          "astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column",
+          "astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column_header",
+          "astropy/io/ascii/tests/test_rst.py::test_read_right_indented_table",
+          "astropy/io/ascii/tests/test_rst.py::test_trailing_spaces_in_row_definition",
+          "astropy/io/ascii/tests/test_rst.py::test_write_normal"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:46:46,054 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:47:26,556 - INFO - Test runtime: 40.18 seconds"
+  ],
+  "elapsed_s": 56.4
+}

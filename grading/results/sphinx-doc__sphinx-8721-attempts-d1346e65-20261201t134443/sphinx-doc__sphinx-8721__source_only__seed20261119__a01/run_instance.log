@@ -1,0 +1,52 @@
+2026-12-01 13:53:26,275 - INFO - Creating container for sphinx-doc__sphinx-8721...
+2026-12-01 13:53:29,620 - INFO - Container for sphinx-doc__sphinx-8721 created: 35f0fbfc7c8867b39a18027d3dd3b87b9fe79bcc646eb46e41b5da0bc0af0504
+2026-12-01 13:53:29,741 - INFO - Container for sphinx-doc__sphinx-8721 started: 35f0fbfc7c8867b39a18027d3dd3b87b9fe79bcc646eb46e41b5da0bc0af0504
+2026-12-01 13:53:29,742 - INFO - Intermediate patch for sphinx-doc__sphinx-8721 written to logs/run_evaluation/sphinx-doc__sphinx-8721__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-8721/patch.diff, now applying to container...
+2026-12-01 13:53:29,837 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:10: trailing whitespace.
+    if (app.builder.name.startswith("epub") and 
+Checking patch sphinx/ext/viewcode.py...
+warning: sphinx/ext/viewcode.py has type 100755, expected 100644
+Applied patch sphinx/ext/viewcode.py cleanly.
+warning: 1 line adds whitespace errors.
+
+2026-12-01 13:53:30,091 - INFO - Git diff before:
+diff --git a/sphinx/ext/viewcode.py b/sphinx/ext/viewcode.py
+index a7d52a91c..e3dc755b1 100755
+--- a/sphinx/ext/viewcode.py
++++ b/sphinx/ext/viewcode.py
+@@ -182,6 +182,10 @@ def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], Non
+     env = app.builder.env
+     if not hasattr(env, '_viewcode_modules'):
+         return
++    # Do not generate pages for epub builders if viewcode_enable_epub is False
++    if (app.builder.name.startswith("epub") and 
++        not env.config.viewcode_enable_epub):
++        return
+     highlighter = app.builder.highlighter  # type: ignore
+     urito = app.builder.get_relative_uri
+2026-12-01 13:53:30,091 - INFO - Eval script for sphinx-doc__sphinx-8721 written to logs/run_evaluation/sphinx-doc__sphinx-8721__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-8721/eval.sh; copying to container...
+2026-12-01 13:53:35,060 - INFO - Test runtime: 4.92 seconds
+2026-12-01 13:53:35,061 - INFO - Test output for sphinx-doc__sphinx-8721 written to logs/run_evaluation/sphinx-doc__sphinx-8721__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-8721/test_output.txt
+2026-12-01 13:53:35,111 - INFO - Git diff after:
+diff --git a/sphinx/ext/viewcode.py b/sphinx/ext/viewcode.py
+index a7d52a91c..e3dc755b1 100755
+--- a/sphinx/ext/viewcode.py
++++ b/sphinx/ext/viewcode.py
+@@ -182,6 +182,10 @@ def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], Non
+     env = app.builder.env
+     if not hasattr(env, '_viewcode_modules'):
+         return
++    # Do not generate pages for epub builders if viewcode_enable_epub is False
++    if (app.builder.name.startswith("epub") and 
++        not env.config.viewcode_enable_epub):
++        return
+     highlighter = app.builder.highlighter  # type: ignore
+     urito = app.builder.get_relative_uri
+2026-12-01 13:53:35,111 - INFO - Grading answer for sphinx-doc__sphinx-8721...
+2026-12-01 13:53:35,118 - INFO - report: {'sphinx-doc__sphinx-8721': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['tests/test_ext_viewcode.py::test_viewcode_epub_default'], 'failure': []}, 'PASS_TO_PASS': {'success': ['tests/test_ext_viewcode.py::test_viewcode_epub_enabled', 'tests/test_ext_viewcode.py::test_linkcode', 'tests/test_ext_viewcode.py::test_local_source_files'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-8721: resolved: True
+2026-12-01 13:53:35,119 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-8721.sphinx-doc__sphinx-8721__source_only__seed20261119__a01...
+2026-12-01 13:53:50,250 - INFO - Container sweb.eval.sphinx-doc__sphinx-8721.sphinx-doc__sphinx-8721__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:53:50,250 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-8721.sphinx-doc__sphinx-8721__source_only__seed20261119__a01...
+2026-12-01 13:53:50,297 - INFO - Container sweb.eval.sphinx-doc__sphinx-8721.sphinx-doc__sphinx-8721__source_only__seed20261119__a01 removed successfully.

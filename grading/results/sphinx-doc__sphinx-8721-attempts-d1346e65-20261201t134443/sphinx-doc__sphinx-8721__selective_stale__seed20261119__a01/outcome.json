@@ -1,0 +1,44 @@
+{
+  "name": "sphinx-doc__sphinx-8721__selective_stale__seed20261119__a01",
+  "run_id": "sphinx-doc__sphinx-8721__selective_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__selective_stale",
+  "arm": "selective_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+          "tests/test_ext_viewcode.py::test_linkcode",
+          "tests/test_ext_viewcode.py::test_local_source_files"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:54:12,560 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:54:17,757 - INFO - Test runtime: 4.90 seconds"
+  ],
+  "elapsed_s": 21.4
+}

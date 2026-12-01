@@ -1,0 +1,60 @@
+2026-12-01 13:54:07,059 - INFO - Creating container for sphinx-doc__sphinx-7686...
+2026-12-01 13:54:14,317 - INFO - Container for sphinx-doc__sphinx-7686 created: 2e2d1aaef7ba2a61d791aae6246688191c10b987b0fc490974281d86114e89e1
+2026-12-01 13:54:14,403 - INFO - Container for sphinx-doc__sphinx-7686 started: 2e2d1aaef7ba2a61d791aae6246688191c10b987b0fc490974281d86114e89e1
+2026-12-01 13:54:14,403 - INFO - Intermediate patch for sphinx-doc__sphinx-7686 written to logs/run_evaluation/sphinx-doc__sphinx-7686__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-7686/patch.diff, now applying to container...
+2026-12-01 13:54:14,488 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:14: trailing whitespace.
+            ns['members'] = [name for name in dir(obj) 
+Checking patch sphinx/ext/autosummary/generate.py...
+warning: sphinx/ext/autosummary/generate.py has type 100755, expected 100644
+Applied patch sphinx/ext/autosummary/generate.py cleanly.
+warning: 1 line adds whitespace errors.
+
+2026-12-01 13:54:14,695 - INFO - Git diff before:
+diff --git a/sphinx/ext/autosummary/generate.py b/sphinx/ext/autosummary/generate.py
+index a57c73fb7..0da570ade 100755
+--- a/sphinx/ext/autosummary/generate.py
++++ b/sphinx/ext/autosummary/generate.py
+@@ -246,7 +246,12 @@ def generate_autosummary_content(name: str, obj: Any, parent: Any,
+     ns.update(context)
+ 
+     if doc.objtype == 'module':
+-        ns['members'] = dir(obj)
++        # Filter members to exclude imported ones when autosummary_imported_members is False
++        if imported_members:
++            ns['members'] = dir(obj)
++        else:
++            ns['members'] = [name for name in dir(obj) 
++                           if getattr(getattr(obj, name), '__module__', None) == obj.__name__]
+         ns['functions'], ns['all_functions'] = \
+             get_members(obj, {'function'}, imported=imported_members)
+         ns['classes'], ns['all_classes'] = \
+2026-12-01 13:54:14,696 - INFO - Eval script for sphinx-doc__sphinx-7686 written to logs/run_evaluation/sphinx-doc__sphinx-7686__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-7686/eval.sh; copying to container...
+2026-12-01 13:54:18,485 - INFO - Test runtime: 3.75 seconds
+2026-12-01 13:54:18,486 - INFO - Test output for sphinx-doc__sphinx-7686 written to logs/run_evaluation/sphinx-doc__sphinx-7686__source_only__seed20261119__a01/qwen3-coder-30b__source_only/sphinx-doc__sphinx-7686/test_output.txt
+2026-12-01 13:54:18,522 - INFO - Git diff after:
+diff --git a/sphinx/ext/autosummary/generate.py b/sphinx/ext/autosummary/generate.py
+index a57c73fb7..0da570ade 100755
+--- a/sphinx/ext/autosummary/generate.py
++++ b/sphinx/ext/autosummary/generate.py
+@@ -246,7 +246,12 @@ def generate_autosummary_content(name: str, obj: Any, parent: Any,
+     ns.update(context)
+ 
+     if doc.objtype == 'module':
+-        ns['members'] = dir(obj)
++        # Filter members to exclude imported ones when autosummary_imported_members is False
++        if imported_members:
++            ns['members'] = dir(obj)
++        else:
++            ns['members'] = [name for name in dir(obj) 
++                           if getattr(getattr(obj, name), '__module__', None) == obj.__name__]
+         ns['functions'], ns['all_functions'] = \
+             get_members(obj, {'function'}, imported=imported_members)
+         ns['classes'], ns['all_classes'] = \
+2026-12-01 13:54:18,523 - INFO - Grading answer for sphinx-doc__sphinx-7686...
+2026-12-01 13:54:18,529 - INFO - report: {'sphinx-doc__sphinx-7686': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module', 'tests/test_ext_autosummary.py::test_autosummary_generate_content_for_module_skipped']}, 'PASS_TO_PASS': {'success': ['tests/test_ext_autosummary.py::test_mangle_signature', 'tests/test_ext_autosummary.py::test_escaping', 'tests/test_ext_autosummary.py::test_autosummary_generate', 'tests/test_ext_autosummary.py::test_autosummary_generate_overwrite1', 'tests/test_ext_autosummary.py::test_autosummary_generate_overwrite2', 'tests/test_ext_autosummary.py::test_autosummary_recursive', 'tests/test_ext_autosummary.py::test_autosummary_latex_table_colspec', 'tests/test_ext_autosummary.py::test_import_by_name', 'tests/test_ext_autosummary.py::test_autosummary_imported_members', 'tests/test_ext_autosummary.py::test_generate_autosummary_docs_property', 'tests/test_ext_autosummary.py::test_autosummary_skip_member', 'tests/test_ext_autosummary.py::test_autosummary_template', 'tests/test_ext_autosummary.py::test_empty_autosummary_generate', 'tests/test_ext_autosummary.py::test_invalid_autosummary_generate', 'tests/test_ext_autosummary.py::test_autogen'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-7686: resolved: False
+2026-12-01 13:54:18,529 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-7686.sphinx-doc__sphinx-7686__source_only__seed20261119__a01...
+2026-12-01 13:54:33,672 - INFO - Container sweb.eval.sphinx-doc__sphinx-7686.sphinx-doc__sphinx-7686__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:54:33,672 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-7686.sphinx-doc__sphinx-7686__source_only__seed20261119__a01...
+2026-12-01 13:54:33,760 - INFO - Container sweb.eval.sphinx-doc__sphinx-7686.sphinx-doc__sphinx-7686__source_only__seed20261119__a01 removed successfully.

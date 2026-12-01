@@ -1,0 +1,18 @@
+2026-12-01 05:10:15,865 - INFO - Creating container for scikit-learn__scikit-learn-15512...
+2026-12-01 05:10:22,524 - INFO - Container for scikit-learn__scikit-learn-15512 created: 36317ea2b642d75f35d366e4f664beda64e674d651e029689d8e9a1799889201
+2026-12-01 05:10:22,625 - INFO - Container for scikit-learn__scikit-learn-15512 started: 36317ea2b642d75f35d366e4f664beda64e674d651e029689d8e9a1799889201
+2026-12-01 05:10:22,625 - INFO - Skipping model patch for scikit-learn__scikit-learn-15512 (--no-patch mode)
+2026-12-01 05:10:22,841 - INFO - Git diff before:
+
+2026-12-01 05:10:22,842 - INFO - Eval script for scikit-learn__scikit-learn-15512 written to logs/run_evaluation/base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725/base-control-no-patch/scikit-learn__scikit-learn-15512/eval.sh; copying to container...
+2026-12-01 05:10:26,153 - INFO - Test runtime: 3.27 seconds
+2026-12-01 05:10:26,154 - INFO - Test output for scikit-learn__scikit-learn-15512 written to logs/run_evaluation/base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725/base-control-no-patch/scikit-learn__scikit-learn-15512/test_output.txt
+2026-12-01 05:10:26,199 - INFO - Git diff after:
+
+2026-12-01 05:10:26,199 - INFO - Grading answer for scikit-learn__scikit-learn-15512...
+2026-12-01 05:10:26,201 - INFO - report: {'scikit-learn__scikit-learn-15512': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_non_convergence_regressiontest']}, 'PASS_TO_PASS': {'success': ['sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_error', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_fit_non_convergence', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_equal_mutual_similarities', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_non_convergence', 'sklearn/cluster/tests/test_affinity_propagation.py::test_equal_similarities_and_preferences', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers0]', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers1]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-15512: resolved: False
+2026-12-01 05:10:26,201 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-15512.base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725...
+2026-12-01 05:10:41,329 - INFO - Container sweb.eval.scikit-learn__scikit-learn-15512.base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:10:41,329 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-15512.base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725...
+2026-12-01 05:10:41,398 - INFO - Container sweb.eval.scikit-learn__scikit-learn-15512.base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725 removed successfully.

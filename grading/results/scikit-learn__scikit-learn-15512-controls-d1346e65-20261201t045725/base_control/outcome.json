@@ -1,0 +1,50 @@
+{
+  "name": "base_control",
+  "run_id": "base-scikit-learn__scikit-learn-15512-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_non_convergence_regressiontest"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_error",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_fit_non_convergence",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_equal_mutual_similarities",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_non_convergence",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_equal_similarities_and_preferences",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers0]",
+          "sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers1]"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:10:22,625 - INFO - Skipping model patch for scikit-learn__scikit-learn-15512 (--no-patch mode)",
+    "2026-12-01 05:10:26,153 - INFO - Test runtime: 3.27 seconds"
+  ],
+  "elapsed_s": 25.6
+}

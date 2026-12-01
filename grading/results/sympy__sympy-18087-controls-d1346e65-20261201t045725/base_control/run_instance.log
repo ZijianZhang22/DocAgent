@@ -1,0 +1,18 @@
+2026-12-01 05:14:20,438 - INFO - Creating container for sympy__sympy-18087...
+2026-12-01 05:14:21,039 - INFO - Container for sympy__sympy-18087 created: dd83eba475684156d194c88890081dad5c1f9876831ef99bd041f8a2b13350c1
+2026-12-01 05:14:21,139 - INFO - Container for sympy__sympy-18087 started: dd83eba475684156d194c88890081dad5c1f9876831ef99bd041f8a2b13350c1
+2026-12-01 05:14:21,139 - INFO - Skipping model patch for sympy__sympy-18087 (--no-patch mode)
+2026-12-01 05:14:21,460 - INFO - Git diff before:
+
+2026-12-01 05:14:21,460 - INFO - Eval script for sympy__sympy-18087 written to logs/run_evaluation/base-sympy__sympy-18087-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-18087/eval.sh; copying to container...
+2026-12-01 05:14:36,822 - INFO - Test runtime: 15.32 seconds
+2026-12-01 05:14:36,822 - INFO - Test output for sympy__sympy-18087 written to logs/run_evaluation/base-sympy__sympy-18087-controls-d1346e65-20261201t045725/base-control-no-patch/sympy__sympy-18087/test_output.txt
+2026-12-01 05:14:36,864 - INFO - Git diff after:
+
+2026-12-01 05:14:36,864 - INFO - Grading answer for sympy__sympy-18087...
+2026-12-01 05:14:36,866 - INFO - report: {'sympy__sympy-18087': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Factors', 'test_fu']}, 'PASS_TO_PASS': {'success': ['test_decompose_power', 'test_Term', 'test_gcd_terms', 'test_factor_terms', 'test_xreplace', 'test_factor_nc', 'test_issue_6360', 'test_issue_7903', 'test_issue_8263', 'test_monotonic_sign', 'test_TR1', 'test_TR2', 'test_TR2i', 'test_TR3', 'test__TR56', 'test_TR5', 'test_TR6', 'test_TR7', 'test_TR8', 'test_TR9', 'test_TR10', 'test_TR10i', 'test_TR11', 'test_TR12', 'test_TR13', 'test_L', 'test_objective', 'test_process_common_addends', 'test_trig_split', 'test_TRmorrie', 'test_TRpower', 'test_hyper_as_trig', 'test_TR12i', 'test_TR14', 'test_TR15_16_17'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-18087: resolved: False
+2026-12-01 05:14:36,866 - INFO - Attempting to stop container sweb.eval.sympy__sympy-18087.base-sympy__sympy-18087-controls-d1346e65-20261201t045725...
+2026-12-01 05:14:52,023 - INFO - Container sweb.eval.sympy__sympy-18087.base-sympy__sympy-18087-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:14:52,023 - INFO - Attempting to remove container sweb.eval.sympy__sympy-18087.base-sympy__sympy-18087-controls-d1346e65-20261201t045725...
+2026-12-01 05:14:52,098 - INFO - Container sweb.eval.sympy__sympy-18087.base-sympy__sympy-18087-controls-d1346e65-20261201t045725 removed successfully.

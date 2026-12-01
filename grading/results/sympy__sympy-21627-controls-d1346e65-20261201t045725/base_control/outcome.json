@@ -1,0 +1,67 @@
+{
+  "name": "base_control",
+  "run_id": "base-sympy__sympy-21627-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_Abs"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_re",
+          "test_im",
+          "test_sign",
+          "test_as_real_imag",
+          "test_Abs_rewrite",
+          "test_Abs_real",
+          "test_Abs_properties",
+          "test_abs",
+          "test_arg",
+          "test_arg_rewrite",
+          "test_adjoint",
+          "test_conjugate",
+          "test_conjugate_transpose",
+          "test_transpose",
+          "test_polarify",
+          "test_unpolarify",
+          "test_issue_4035",
+          "test_issue_3206",
+          "test_issue_4754_derivative_conjugate",
+          "test_derivatives_issue_4757",
+          "test_issue_11413",
+          "test_periodic_argument",
+          "test_principal_branch",
+          "test_issue_14216",
+          "test_issue_14238",
+          "test_zero_assumptions"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:15:29,941 - INFO - Skipping model patch for sympy__sympy-21627 (--no-patch mode)",
+    "2026-12-01 05:15:39,447 - INFO - Test runtime: 9.11 seconds"
+  ],
+  "elapsed_s": 25.7
+}

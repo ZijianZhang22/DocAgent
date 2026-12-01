@@ -1,0 +1,18 @@
+2026-12-01 05:07:26,239 - INFO - Creating container for sphinx-doc__sphinx-8595...
+2026-12-01 05:07:34,505 - INFO - Container for sphinx-doc__sphinx-8595 created: baf23533477c5bddd82edd7feaa6ce95ba4d96192909ee21a1df728071e84672
+2026-12-01 05:07:34,613 - INFO - Container for sphinx-doc__sphinx-8595 started: baf23533477c5bddd82edd7feaa6ce95ba4d96192909ee21a1df728071e84672
+2026-12-01 05:07:34,613 - INFO - Skipping model patch for sphinx-doc__sphinx-8595 (--no-patch mode)
+2026-12-01 05:07:34,828 - INFO - Git diff before:
+
+2026-12-01 05:07:34,828 - INFO - Eval script for sphinx-doc__sphinx-8595 written to logs/run_evaluation/base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-8595/eval.sh; copying to container...
+2026-12-01 05:07:38,165 - INFO - Test runtime: 3.29 seconds
+2026-12-01 05:07:38,165 - INFO - Test output for sphinx-doc__sphinx-8595 written to logs/run_evaluation/base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-8595/test_output.txt
+2026-12-01 05:07:38,210 - INFO - Git diff after:
+
+2026-12-01 05:07:38,210 - INFO - Grading answer for sphinx-doc__sphinx-8595...
+2026-12-01 05:07:38,212 - INFO - report: {'sphinx-doc__sphinx-8595': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_ext_autodoc_automodule.py::test_empty_all']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-8595: resolved: False
+2026-12-01 05:07:38,212 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-8595.base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:53,346 - INFO - Container sweb.eval.sphinx-doc__sphinx-8595.base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:07:53,346 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-8595.base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725...
+2026-12-01 05:07:53,414 - INFO - Container sweb.eval.sphinx-doc__sphinx-8595.base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725 removed successfully.

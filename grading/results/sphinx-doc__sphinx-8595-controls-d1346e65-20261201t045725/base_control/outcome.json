@@ -1,0 +1,40 @@
+{
+  "name": "base_control",
+  "run_id": "base-sphinx-doc__sphinx-8595-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "tests/test_ext_autodoc_automodule.py::test_empty_all"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:07:34,613 - INFO - Skipping model patch for sphinx-doc__sphinx-8595 (--no-patch mode)",
+    "2026-12-01 05:07:38,165 - INFO - Test runtime: 3.29 seconds"
+  ],
+  "elapsed_s": 27.2
+}

@@ -1,0 +1,43 @@
+{
+  "controls": [],
+  "created_at": "2026-12-01T13:44:43Z",
+  "dataset_name": "SWE-bench/SWE-bench_Lite",
+  "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "instance_id": "sphinx-doc__sphinx-7686",
+  "manifest_hash": "d1346e6518090a1d6c9c1e69c7bdb927657b10caa6e65de992740ce985e32519",
+  "max_workers": 1,
+  "predictions": [
+    {
+      "arm": "source_only",
+      "attempt_id": "sphinx-doc__sphinx-7686__source_only__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/01-source_only.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__source_only",
+      "patch_sha256": "a48a6de481d88acab28455f524d287fdc193deed20cb95315833fb0867275b17",
+      "run_id": "sphinx-doc__sphinx-7686__source_only__seed20261119__a01"
+    },
+    {
+      "arm": "static_stale",
+      "attempt_id": "sphinx-doc__sphinx-7686__static_stale__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/02-static_stale.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__static_stale",
+      "patch_sha256": "884e6fb71bfa6d65613d004a47841274e6b362f4800c0a4ea033b3000ef972b6",
+      "run_id": "sphinx-doc__sphinx-7686__static_stale__seed20261119__a01"
+    },
+    {
+      "arm": "selective_stale",
+      "attempt_id": "sphinx-doc__sphinx-7686__selective_stale__seed20261119__a01",
+      "empty": false,
+      "file": "predictions/03-selective_stale.jsonl",
+      "model_name_or_path": "qwen3-coder-30b__selective_stale",
+      "patch_sha256": "6b49aec42686ebde726f1981ef385e005ec8af5a330237ec52dc2f247a625348",
+      "run_id": "sphinx-doc__sphinx-7686__selective_stale__seed20261119__a01"
+    }
+  ],
+  "request_id": "sphinx-doc__sphinx-7686-attempts-d1346e65-20261201t134443",
+  "schema_version": 1,
+  "split": "test",
+  "swebench_revision": "87ab1f6ced28f75ba73ca899dc759b019310944a",
+  "timeout_s": 1800
+}

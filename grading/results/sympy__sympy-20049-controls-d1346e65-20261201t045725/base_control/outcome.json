@@ -1,0 +1,53 @@
+{
+  "name": "base_control",
+  "run_id": "base-sympy__sympy-20049-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_auto_point_vel",
+          "test_auto_point_vel_multiple_point_path",
+          "test_auto_vel_dont_overwrite",
+          "test_auto_point_vel_shortest_path"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_point_v1pt_theorys",
+          "test_point_a1pt_theorys",
+          "test_point_v2pt_theorys",
+          "test_point_a2pt_theorys",
+          "test_point_funcs",
+          "test_point_pos",
+          "test_point_partial_velocity",
+          "test_point_vel",
+          "test_auto_point_vel_if_tree_has_vel_but_inappropriate_pos_vector"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:17:22,359 - INFO - Skipping model patch for sympy__sympy-20049 (--no-patch mode)",
+    "2026-12-01 05:17:25,630 - INFO - Test runtime: 2.91 seconds"
+  ],
+  "elapsed_s": 19.3
+}

@@ -1,0 +1,40 @@
+{
+  "name": "django__django-12113__source_only__seed20261119__a01",
+  "run_id": "django__django-12113__source_only__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__source_only",
+  "arm": "source_only",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "test_custom_test_name (backends.sqlite.test_creation.TestDbSignatureTests)"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:51:57,381 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:52:02,909 - INFO - Test runtime: 4.84 seconds"
+  ],
+  "elapsed_s": 32.4
+}

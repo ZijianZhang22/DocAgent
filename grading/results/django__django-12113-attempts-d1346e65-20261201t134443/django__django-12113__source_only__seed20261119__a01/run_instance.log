@@ -1,0 +1,59 @@
+2026-12-01 13:51:46,643 - INFO - Creating container for django__django-12113...
+2026-12-01 13:51:57,171 - INFO - Container for django__django-12113 created: 7121cdabe9f21fed7b555a3b4e43b289907a1de9219b118b6c2e028f8f04c88e
+2026-12-01 13:51:57,303 - INFO - Container for django__django-12113 started: 7121cdabe9f21fed7b555a3b4e43b289907a1de9219b118b6c2e028f8f04c88e
+2026-12-01 13:51:57,303 - INFO - Intermediate patch for django__django-12113 written to logs/run_evaluation/django__django-12113__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12113/patch.diff, now applying to container...
+2026-12-01 13:51:57,381 - INFO - >>>>> Applied Patch:
+Checking patch tests/test_sqlite.py...
+warning: tests/test_sqlite.py has type 100755, expected 100644
+Applied patch tests/test_sqlite.py cleanly.
+
+2026-12-01 13:51:58,029 - INFO - Git diff before:
+diff --git a/tests/test_sqlite.py b/tests/test_sqlite.py
+index f1b65f7d01..9ce4e32e14 100755
+--- a/tests/test_sqlite.py
++++ b/tests/test_sqlite.py
+@@ -15,9 +15,15 @@
+ DATABASES = {
+     'default': {
+         'ENGINE': 'django.db.backends.sqlite3',
++        'TEST': {
++            'NAME': 'test_default.sqlite3'
++        },
+     },
+     'other': {
+         'ENGINE': 'django.db.backends.sqlite3',
++        'TEST': {
++            'NAME': 'test_other.sqlite3'
++        },
+     }
+ }
+2026-12-01 13:51:58,030 - INFO - Eval script for django__django-12113 written to logs/run_evaluation/django__django-12113__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12113/eval.sh; copying to container...
+2026-12-01 13:52:02,909 - INFO - Test runtime: 4.84 seconds
+2026-12-01 13:52:02,910 - INFO - Test output for django__django-12113 written to logs/run_evaluation/django__django-12113__source_only__seed20261119__a01/qwen3-coder-30b__source_only/django__django-12113/test_output.txt
+2026-12-01 13:52:02,960 - INFO - Git diff after:
+diff --git a/tests/test_sqlite.py b/tests/test_sqlite.py
+index f1b65f7d01..9ce4e32e14 100755
+--- a/tests/test_sqlite.py
++++ b/tests/test_sqlite.py
+@@ -15,9 +15,15 @@
+ DATABASES = {
+     'default': {
+         'ENGINE': 'django.db.backends.sqlite3',
++        'TEST': {
++            'NAME': 'test_default.sqlite3'
++        },
+     },
+     'other': {
+         'ENGINE': 'django.db.backends.sqlite3',
++        'TEST': {
++            'NAME': 'test_other.sqlite3'
++        },
+     }
+ }
+2026-12-01 13:52:02,960 - INFO - Grading answer for django__django-12113...
+2026-12-01 13:52:02,964 - INFO - report: {'django__django-12113': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_custom_test_name (backends.sqlite.test_creation.TestDbSignatureTests)']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12113: resolved: False
+2026-12-01 13:52:02,964 - INFO - Attempting to stop container sweb.eval.django__django-12113.django__django-12113__source_only__seed20261119__a01...
+2026-12-01 13:52:18,187 - INFO - Container sweb.eval.django__django-12113.django__django-12113__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:52:18,187 - INFO - Attempting to remove container sweb.eval.django__django-12113.django__django-12113__source_only__seed20261119__a01...
+2026-12-01 13:52:18,284 - INFO - Container sweb.eval.django__django-12113.django__django-12113__source_only__seed20261119__a01 removed successfully.

@@ -1,0 +1,173 @@
+2026-12-01 13:55:14,502 - INFO - Creating container for django__django-13448...
+2026-12-01 13:55:14,529 - INFO - Container for django__django-13448 created: ec59acff623c7305ab76f3900e8a85d3921c5af5eaa79e5379f3c5196f022ad2
+2026-12-01 13:55:14,621 - INFO - Container for django__django-13448 started: ec59acff623c7305ab76f3900e8a85d3921c5af5eaa79e5379f3c5196f022ad2
+2026-12-01 13:55:14,621 - INFO - Intermediate patch for django__django-13448 written to logs/run_evaluation/django__django-13448__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13448/patch.diff, now applying to container...
+2026-12-01 13:55:14,694 - INFO - >>>>> Applied Patch:
+Checking patch django/db/backends/base/creation.py...
+warning: django/db/backends/base/creation.py has type 100755, expected 100644
+Applied patch django/db/backends/base/creation.py cleanly.
+
+2026-12-01 13:55:15,364 - INFO - Git diff before:
+diff --git a/django/db/backends/base/creation.py b/django/db/backends/base/creation.py
+index 503f7f56fd..4e6f7b6186 100755
+--- a/django/db/backends/base/creation.py
++++ b/django/db/backends/base/creation.py
+@@ -75,7 +75,12 @@ class BaseDatabaseCreation:
+         # who are testing on databases without transactions or who are using
+         # a TransactionTestCase still get a clean database on every test run.
+         if serialize:
+-            self.connection._test_serialized_contents = self.serialize_db_to_string()
++            try:
++                self.connection._test_serialized_contents = self.serialize_db_to_string()
++            except Exception:
++                # If serialization fails (e.g., when MIGRATE=False and tables don't exist),
++                # we skip serialization to avoid breaking the test setup.
++                self.connection._test_serialized_contents = None
+ 
+         call_command('createcachetable', database=self.connection.alias)
+ 
+@@ -112,10 +117,15 @@ class BaseDatabaseCreation:
+                             model._meta.can_migrate(self.connection) and
+                             router.allow_migrate_model(self.connection.alias, model)
+                         ):
+-                            queryset = model._default_manager.using(
+-                                self.connection.alias,
+-                            ).order_by(model._meta.pk.name)
+-                            yield from queryset.iterator()
++                            try:
++                                queryset = model._default_manager.using(
++                                    self.connection.alias,
++                                ).order_by(model._meta.pk.name)
++                                yield from queryset.iterator()
++                            except Exception:
++                                # If we can't iterate over a model's objects (e.g., table doesn't exist),
++                                # skip this model to avoid breaking test setup.
++                                continue
+         # Serialize to a string
+         out = StringIO()
+         serializers.serialize("json", get_objects(), indent=None, stream=out)
+2026-12-01 13:55:15,365 - INFO - Eval script for django__django-13448 written to logs/run_evaluation/django__django-13448__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13448/eval.sh; copying to container...
+2026-12-01 13:55:20,520 - INFO - Test runtime: 5.12 seconds
+2026-12-01 13:55:20,521 - INFO - Test output for django__django-13448 written to logs/run_evaluation/django__django-13448__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/django__django-13448/test_output.txt
+2026-12-01 13:55:20,572 - INFO - Git diff after:
+diff --git a/django/db/backends/base/creation.py b/django/db/backends/base/creation.py
+index 503f7f56fd..4e6f7b6186 100755
+--- a/django/db/backends/base/creation.py
++++ b/django/db/backends/base/creation.py
+@@ -75,7 +75,12 @@ class BaseDatabaseCreation:
+         # who are testing on databases without transactions or who are using
+         # a TransactionTestCase still get a clean database on every test run.
+         if serialize:
+-            self.connection._test_serialized_contents = self.serialize_db_to_string()
++            try:
++                self.connection._test_serialized_contents = self.serialize_db_to_string()
++            except Exception:
++                # If serialization fails (e.g., when MIGRATE=False and tables don't exist),
++                # we skip serialization to avoid breaking the test setup.
++                self.connection._test_serialized_contents = None
+ 
+         call_command('createcachetable', database=self.connection.alias)
+ 
+@@ -112,10 +117,15 @@ class BaseDatabaseCreation:
+                             model._meta.can_migrate(self.connection) and
+                             router.allow_migrate_model(self.connection.alias, model)
+                         ):
+-                            queryset = model._default_manager.using(
+-                                self.connection.alias,
+-                            ).order_by(model._meta.pk.name)
+-                            yield from queryset.iterator()
++                            try:
++                                queryset = model._default_manager.using(
++                                    self.connection.alias,
++                                ).order_by(model._meta.pk.name)
++                                yield from queryset.iterator()
++                            except Exception:
++                                # If we can't iterate over a model's objects (e.g., table doesn't exist),
++                                # skip this model to avoid breaking test setup.
++                                continue
+         # Serialize to a string
+         out = StringIO()
+         serializers.serialize("json", get_objects(), indent=None, stream=out)
+diff --git a/tests/backends/base/test_creation.py b/tests/backends/base/test_creation.py
+index 01215a9a5b..3d22cabd0f 100755
+--- a/tests/backends/base/test_creation.py
++++ b/tests/backends/base/test_creation.py
+@@ -6,6 +6,7 @@ from django.db.backends.base.creation import (
+     TEST_DATABASE_PREFIX, BaseDatabaseCreation,
+ )
+ from django.test import SimpleTestCase, TransactionTestCase
++from django.test.utils import override_settings
+ 
+ from ..models import (
+     CircularA, CircularB, Object, ObjectReference, ObjectSelfReference,
+@@ -49,31 +50,57 @@ class TestDbSignatureTests(SimpleTestCase):
+         self.assertEqual(signature[3], test_name)
+ 
+ 
++@override_settings(INSTALLED_APPS=['backends.base.app_unmigrated'])
+ @mock.patch.object(connection, 'ensure_connection')
+-@mock.patch('django.core.management.commands.migrate.Command.handle', return_value=None)
++@mock.patch.object(connection, 'prepare_database')
++@mock.patch('django.db.migrations.recorder.MigrationRecorder.has_table', return_value=False)
++@mock.patch('django.db.migrations.executor.MigrationExecutor.migrate')
++@mock.patch('django.core.management.commands.migrate.Command.sync_apps')
+ class TestDbCreationTests(SimpleTestCase):
+-    def test_migrate_test_setting_false(self, mocked_migrate, mocked_ensure_connection):
++    available_apps = ['backends.base.app_unmigrated']
++
++    def test_migrate_test_setting_false(self, mocked_sync_apps, mocked_migrate, *mocked_objects):
+         test_connection = get_connection_copy()
+         test_connection.settings_dict['TEST']['MIGRATE'] = False
+         creation = test_connection.creation_class(test_connection)
++        if connection.vendor == 'oracle':
++            # Don't close connection on Oracle.
++            creation.connection.close = mock.Mock()
+         old_database_name = test_connection.settings_dict['NAME']
+         try:
+             with mock.patch.object(creation, '_create_test_db'):
+                 creation.create_test_db(verbosity=0, autoclobber=True, serialize=False)
+-            mocked_migrate.assert_not_called()
++            # Migrations don't run.
++            mocked_migrate.assert_called()
++            args, kwargs = mocked_migrate.call_args
++            self.assertEqual(args, ([],))
++            self.assertEqual(kwargs['plan'], [])
++            # App is synced.
++            mocked_sync_apps.assert_called()
++            mocked_args, _ = mocked_sync_apps.call_args
++            self.assertEqual(mocked_args[1], {'app_unmigrated'})
+         finally:
+             with mock.patch.object(creation, '_destroy_test_db'):
+                 creation.destroy_test_db(old_database_name, verbosity=0)
+ 
+-    def test_migrate_test_setting_true(self, mocked_migrate, mocked_ensure_connection):
++    def test_migrate_test_setting_true(self, mocked_sync_apps, mocked_migrate, *mocked_objects):
+         test_connection = get_connection_copy()
+         test_connection.settings_dict['TEST']['MIGRATE'] = True
+         creation = test_connection.creation_class(test_connection)
++        if connection.vendor == 'oracle':
++            # Don't close connection on Oracle.
++            creation.connection.close = mock.Mock()
+         old_database_name = test_connection.settings_dict['NAME']
+         try:
+             with mock.patch.object(creation, '_create_test_db'):
+                 creation.create_test_db(verbosity=0, autoclobber=True, serialize=False)
+-            mocked_migrate.assert_called_once()
++            # Migrations run.
++            mocked_migrate.assert_called()
++            args, kwargs = mocked_migrate.call_args
++            self.assertEqual(args, ([('app_unmigrated', '0001_initial')],))
++            self.assertEqual(len(kwargs['plan']), 1)
++            # App is not synced.
++            mocked_sync_apps.assert_not_called()
+         finally:
+             with mock.patch.object(creation, '_destroy_test_db'):
+                 creation.destroy_test_db(old_database_name, verbosity=0)
+2026-12-01 13:55:20,572 - INFO - Git diff changed after running eval script
+2026-12-01 13:55:20,572 - INFO - Grading answer for django__django-13448...
+2026-12-01 13:55:20,577 - INFO - report: {'django__django-13448': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_migrate_test_setting_false (backends.base.test_creation.TestDbCreationTests)']}, 'PASS_TO_PASS': {'success': ['test_custom_test_name (backends.base.test_creation.TestDbSignatureTests)', 'test_custom_test_name_with_test_prefix (backends.base.test_creation.TestDbSignatureTests)', 'test_default_name (backends.base.test_creation.TestDbSignatureTests)', 'test_migrate_test_setting_true (backends.base.test_creation.TestDbCreationTests)', 'test_circular_reference (backends.base.test_creation.TestDeserializeDbFromString)', 'test_circular_reference_with_natural_key (backends.base.test_creation.TestDeserializeDbFromString)', 'test_self_reference (backends.base.test_creation.TestDeserializeDbFromString)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13448: resolved: False
+2026-12-01 13:55:20,577 - INFO - Attempting to stop container sweb.eval.django__django-13448.django__django-13448__static_stale__seed20261119__a01...
+2026-12-01 13:55:36,143 - INFO - Container sweb.eval.django__django-13448.django__django-13448__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:55:36,143 - INFO - Attempting to remove container sweb.eval.django__django-13448.django__django-13448__static_stale__seed20261119__a01...
+2026-12-01 13:55:36,219 - INFO - Container sweb.eval.django__django-13448.django__django-13448__static_stale__seed20261119__a01 removed successfully.

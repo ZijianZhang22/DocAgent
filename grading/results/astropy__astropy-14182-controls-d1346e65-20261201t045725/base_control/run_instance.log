@@ -1,0 +1,18 @@
+2026-12-01 05:01:17,763 - INFO - Creating container for astropy__astropy-14182...
+2026-12-01 05:01:27,588 - INFO - Container for astropy__astropy-14182 created: 2f09d5b32d11d30aa4b4e42c9df3b5507f287c9384741b927befc4a7ccd38ca0
+2026-12-01 05:01:27,792 - INFO - Container for astropy__astropy-14182 started: 2f09d5b32d11d30aa4b4e42c9df3b5507f287c9384741b927befc4a7ccd38ca0
+2026-12-01 05:01:27,792 - INFO - Skipping model patch for astropy__astropy-14182 (--no-patch mode)
+2026-12-01 05:01:28,137 - INFO - Git diff before:
+
+2026-12-01 05:01:28,137 - INFO - Eval script for astropy__astropy-14182 written to logs/run_evaluation/base-astropy__astropy-14182-controls-d1346e65-20261201t045725/base-control-no-patch/astropy__astropy-14182/eval.sh; copying to container...
+2026-12-01 05:02:19,198 - INFO - Test runtime: 51.02 seconds
+2026-12-01 05:02:19,199 - INFO - Test output for astropy__astropy-14182 written to logs/run_evaluation/base-astropy__astropy-14182-controls-d1346e65-20261201t045725/base-control-no-patch/astropy__astropy-14182/test_output.txt
+2026-12-01 05:02:19,242 - INFO - Git diff after:
+
+2026-12-01 05:02:19,242 - INFO - Grading answer for astropy__astropy-14182...
+2026-12-01 05:02:19,246 - INFO - report: {'astropy__astropy-14182': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['astropy/io/ascii/tests/test_rst.py::test_rst_with_header_rows']}, 'PASS_TO_PASS': {'success': ['astropy/io/ascii/tests/test_rst.py::test_read_normal', 'astropy/io/ascii/tests/test_rst.py::test_read_normal_names', 'astropy/io/ascii/tests/test_rst.py::test_read_normal_names_include', 'astropy/io/ascii/tests/test_rst.py::test_read_normal_exclude', 'astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column', 'astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column_header', 'astropy/io/ascii/tests/test_rst.py::test_read_right_indented_table', 'astropy/io/ascii/tests/test_rst.py::test_trailing_spaces_in_row_definition', 'astropy/io/ascii/tests/test_rst.py::test_write_normal'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astropy__astropy-14182: resolved: False
+2026-12-01 05:02:19,247 - INFO - Attempting to stop container sweb.eval.astropy__astropy-14182.base-astropy__astropy-14182-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:34,729 - INFO - Container sweb.eval.astropy__astropy-14182.base-astropy__astropy-14182-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:02:34,729 - INFO - Attempting to remove container sweb.eval.astropy__astropy-14182.base-astropy__astropy-14182-controls-d1346e65-20261201t045725...
+2026-12-01 05:02:35,207 - INFO - Container sweb.eval.astropy__astropy-14182.base-astropy__astropy-14182-controls-d1346e65-20261201t045725 removed successfully.

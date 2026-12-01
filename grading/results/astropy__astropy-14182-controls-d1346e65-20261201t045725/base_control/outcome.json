@@ -1,0 +1,50 @@
+{
+  "name": "base_control",
+  "run_id": "base-astropy__astropy-14182-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "astropy/io/ascii/tests/test_rst.py::test_rst_with_header_rows"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_names",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_names_include",
+          "astropy/io/ascii/tests/test_rst.py::test_read_normal_exclude",
+          "astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column",
+          "astropy/io/ascii/tests/test_rst.py::test_read_unbounded_right_column_header",
+          "astropy/io/ascii/tests/test_rst.py::test_read_right_indented_table",
+          "astropy/io/ascii/tests/test_rst.py::test_trailing_spaces_in_row_definition",
+          "astropy/io/ascii/tests/test_rst.py::test_write_normal"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:01:27,792 - INFO - Skipping model patch for astropy__astropy-14182 (--no-patch mode)",
+    "2026-12-01 05:02:19,198 - INFO - Test runtime: 51.02 seconds"
+  ],
+  "elapsed_s": 77.5
+}

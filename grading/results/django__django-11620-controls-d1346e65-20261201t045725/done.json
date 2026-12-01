@@ -1,0 +1,50 @@
+{
+  "request_id": "django__django-11620-controls-d1346e65-20261201t045725",
+  "instance_id": "django__django-11620",
+  "host": "runnervm3lb7s",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "cpu_logical": 4,
+  "memory_mb_start": {
+    "MemTotal": 15983,
+    "MemAvailable": 15126
+  },
+  "disk_free_gb_start": 86.1,
+  "docker": "29.4.2",
+  "runner": "GitHub Actions 1000000048",
+  "github_run": "46579842662",
+  "dataset_name": "SWE-bench/SWE-bench_Lite",
+  "split": "test",
+  "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "swebench_revision_requested": "87ab1f6ced28f75ba73ca899dc759b019310944a",
+  "swebench_version": "5.0.1",
+  "swebench_install": [
+    "swebench @ git+https://github.com/SWE-bench/SWE-bench@87ab1f6ced28f75ba73ca899dc759b019310944a"
+  ],
+  "dataset_file": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/resolve/b0dde1093fe417d83b7184254edf8199c1f0dff5/data/test-00000-of-00001.parquet",
+  "image": "swebench/sweb.eval.x86_64.django_1776_django-11620:latest",
+  "image_pull": "docker.io/swebench/sweb.eval.x86_64.django_1776_django-11620:latest",
+  "image_pull_s": 20.1,
+  "image_digest": "[\"swebench/sweb.eval.x86_64.django_1776_django-11620@sha256:6c99f08e757436b33640c2a68bfa4572aad8dcdfe78adf77905dc7e25945aa47\"] sha256:6c99f08e757436b33640c2a68bfa4572aad8dcdfe78adf77905dc7e25945aa47",
+  "items": {
+    "base_control": {
+      "run_id": "base-django__django-11620-controls-d1346e65-20261201t045725",
+      "elapsed_s": 31.0,
+      "error": null,
+      "resolved": false
+    },
+    "gold_control": {
+      "run_id": "gold-django__django-11620-controls-d1346e65-20261201t045725",
+      "elapsed_s": 23.8,
+      "error": null,
+      "resolved": true
+    }
+  },
+  "elapsed_s": 76.8,
+  "memory_mb_end": {
+    "MemTotal": 15983,
+    "MemAvailable": 14792
+  },
+  "disk_free_gb_end": 82.2,
+  "finished_at": "2026-12-01T05:11:12Z"
+}

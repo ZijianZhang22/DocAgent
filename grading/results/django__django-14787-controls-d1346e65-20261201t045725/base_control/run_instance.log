@@ -1,0 +1,18 @@
+2026-12-01 05:14:42,395 - INFO - Creating container for django__django-14787...
+2026-12-01 05:14:45,644 - INFO - Container for django__django-14787 created: 17de34869eaead2eec3885b5b634419eca87be97b0457a5b1fa1bf83e5be90f7
+2026-12-01 05:14:45,768 - INFO - Container for django__django-14787 started: 17de34869eaead2eec3885b5b634419eca87be97b0457a5b1fa1bf83e5be90f7
+2026-12-01 05:14:45,768 - INFO - Skipping model patch for django__django-14787 (--no-patch mode)
+2026-12-01 05:14:46,626 - INFO - Git diff before:
+
+2026-12-01 05:14:46,626 - INFO - Eval script for django__django-14787 written to logs/run_evaluation/base-django__django-14787-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14787/eval.sh; copying to container...
+2026-12-01 05:14:53,667 - INFO - Test runtime: 6.99 seconds
+2026-12-01 05:14:53,669 - INFO - Test output for django__django-14787 written to logs/run_evaluation/base-django__django-14787-controls-d1346e65-20261201t045725/base-control-no-patch/django__django-14787/test_output.txt
+2026-12-01 05:14:53,733 - INFO - Git diff after:
+
+2026-12-01 05:14:53,733 - INFO - Grading answer for django__django-14787...
+2026-12-01 05:14:53,739 - INFO - report: {'django__django-14787': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['@method_decorator preserves wrapper assignments.']}, 'PASS_TO_PASS': {'success': ['test_cache_control_decorator_http_request (decorators.tests.CacheControlDecoratorTest)', 'Ensures @xframe_options_deny properly sets the X-Frame-Options header.', 'Ensures @xframe_options_exempt properly instructs the', 'Ensures @xframe_options_sameorigin properly sets the X-Frame-Options', 'Built-in decorators set certain attributes of the wrapped function.', 'test_cache_page (decorators.tests.DecoratorsTest)', 'Test for the require_safe decorator.', 'The user_passes_test decorator can be applied multiple times (#9474).', 'test_never_cache_decorator (decorators.tests.NeverCacheDecoratorTest)', 'test_never_cache_decorator_http_request (decorators.tests.NeverCacheDecoratorTest)', 'test_argumented (decorators.tests.MethodDecoratorTests)', 'test_bad_iterable (decorators.tests.MethodDecoratorTests)', '@method_decorator can be used to decorate a class and its methods.', 'test_descriptors (decorators.tests.MethodDecoratorTests)', '@method_decorator on a nonexistent method raises an error.', '@method_decorator on a non-callable attribute raises an error.', 'A decorator that sets a new attribute on the method.', 'test_preserve_attributes (decorators.tests.MethodDecoratorTests)', 'test_preserve_signature (decorators.tests.MethodDecoratorTests)', '@method_decorator can accept a tuple of decorators.'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14787: resolved: False
+2026-12-01 05:14:53,740 - INFO - Attempting to stop container sweb.eval.django__django-14787.base-django__django-14787-controls-d1346e65-20261201t045725...
+2026-12-01 05:15:08,895 - INFO - Container sweb.eval.django__django-14787.base-django__django-14787-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:15:08,895 - INFO - Attempting to remove container sweb.eval.django__django-14787.base-django__django-14787-controls-d1346e65-20261201t045725...
+2026-12-01 05:15:08,955 - INFO - Container sweb.eval.django__django-14787.base-django__django-14787-controls-d1346e65-20261201t045725 removed successfully.

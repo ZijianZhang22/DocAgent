@@ -1,0 +1,55 @@
+{
+  "request_id": "scikit-learn__scikit-learn-13241-attempts-d1346e65-20261201t134443",
+  "instance_id": "scikit-learn__scikit-learn-13241",
+  "host": "runnervm3lb7s",
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "cpu_logical": 4,
+  "memory_mb_start": {
+    "MemTotal": 15983,
+    "MemAvailable": 14924
+  },
+  "disk_free_gb_start": 72.6,
+  "docker": "29.4.2",
+  "runner": "GitHub Actions 1000000063",
+  "github_run": "46659640351",
+  "dataset_name": "SWE-bench/SWE-bench_Lite",
+  "split": "test",
+  "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "swebench_revision_requested": "87ab1f6ced28f75ba73ca899dc759b019310944a",
+  "swebench_version": "5.0.1",
+  "swebench_install": [
+    "swebench @ git+https://github.com/SWE-bench/SWE-bench@87ab1f6ced28f75ba73ca899dc759b019310944a"
+  ],
+  "dataset_file": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/resolve/b0dde1093fe417d83b7184254edf8199c1f0dff5/data/test-00000-of-00001.parquet",
+  "image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13241:latest",
+  "image_pull": "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13241:latest",
+  "image_pull_s": 18.6,
+  "image_digest": "[\"swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13241@sha256:c0642266b18a43d23c5264936b3bd775e43d12a781709b2f2e834d96b3ac544c\"] sha256:c0642266b18a43d23c5264936b3bd775e43d12a781709b2f2e834d96b3ac544c",
+  "items": {
+    "scikit-learn__scikit-learn-13241__source_only__seed20261119__a01": {
+      "run_id": "scikit-learn__scikit-learn-13241__source_only__seed20261119__a01",
+      "elapsed_s": 27.8,
+      "error": null,
+      "resolved": true
+    },
+    "scikit-learn__scikit-learn-13241__static_stale__seed20261119__a01": {
+      "run_id": "scikit-learn__scikit-learn-13241__static_stale__seed20261119__a01",
+      "skipped_empty": true,
+      "resolved": false
+    },
+    "scikit-learn__scikit-learn-13241__selective_stale__seed20261119__a01": {
+      "run_id": "scikit-learn__scikit-learn-13241__selective_stale__seed20261119__a01",
+      "elapsed_s": 19.9,
+      "error": null,
+      "resolved": true
+    }
+  },
+  "elapsed_s": 67.5,
+  "memory_mb_end": {
+    "MemTotal": 15983,
+    "MemAvailable": 14760
+  },
+  "disk_free_gb_end": 69.6,
+  "finished_at": "2026-12-01T13:54:56Z"
+}

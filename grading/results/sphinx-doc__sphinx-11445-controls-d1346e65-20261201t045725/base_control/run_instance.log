@@ -1,0 +1,18 @@
+2026-12-01 05:05:17,366 - INFO - Creating container for sphinx-doc__sphinx-11445...
+2026-12-01 05:05:22,593 - INFO - Container for sphinx-doc__sphinx-11445 created: 4c94c2ac6c0e6613fd93d951399092e40403c982d29d9b4abbca2ad7674f2872
+2026-12-01 05:05:22,665 - INFO - Container for sphinx-doc__sphinx-11445 started: 4c94c2ac6c0e6613fd93d951399092e40403c982d29d9b4abbca2ad7674f2872
+2026-12-01 05:05:22,665 - INFO - Skipping model patch for sphinx-doc__sphinx-11445 (--no-patch mode)
+2026-12-01 05:05:22,839 - INFO - Git diff before:
+
+2026-12-01 05:05:22,840 - INFO - Eval script for sphinx-doc__sphinx-11445 written to logs/run_evaluation/base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-11445/eval.sh; copying to container...
+2026-12-01 05:05:25,672 - INFO - Test runtime: 2.80 seconds
+2026-12-01 05:05:25,673 - INFO - Test output for sphinx-doc__sphinx-11445 written to logs/run_evaluation/base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725/base-control-no-patch/sphinx-doc__sphinx-11445/test_output.txt
+2026-12-01 05:05:25,706 - INFO - Git diff after:
+
+2026-12-01 05:05:25,706 - INFO - Grading answer for sphinx-doc__sphinx-11445...
+2026-12-01 05:05:25,709 - INFO - report: {'sphinx-doc__sphinx-11445': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_with_newline', 'tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_without_newline']}, 'PASS_TO_PASS': {'success': ['tests/test_util_rst.py::test_escape', 'tests/test_util_rst.py::test_append_epilog', 'tests/test_util_rst.py::test_prepend_prolog', 'tests/test_util_rst.py::test_prepend_prolog_with_CR', 'tests/test_util_rst.py::test_prepend_prolog_without_CR', 'tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections', 'tests/test_util_rst.py::test_textwidth', 'tests/test_util_rst.py::test_heading'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sphinx-doc__sphinx-11445: resolved: False
+2026-12-01 05:05:25,709 - INFO - Attempting to stop container sweb.eval.sphinx-doc__sphinx-11445.base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:40,801 - INFO - Container sweb.eval.sphinx-doc__sphinx-11445.base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725 stopped successfully.
+2026-12-01 05:05:40,801 - INFO - Attempting to remove container sweb.eval.sphinx-doc__sphinx-11445.base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725...
+2026-12-01 05:05:40,818 - INFO - Container sweb.eval.sphinx-doc__sphinx-11445.base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725 removed successfully.

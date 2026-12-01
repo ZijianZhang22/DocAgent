@@ -1,0 +1,50 @@
+{
+  "name": "base_control",
+  "run_id": "base-sphinx-doc__sphinx-11445-controls-d1346e65-20261201t045725",
+  "model_name_or_path": "base-control-no-patch",
+  "skip_patch": true,
+  "mode": "harness run_instances(skip_patch=True)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [],
+        "failure": [
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_with_newline",
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections_without_newline"
+        ]
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "tests/test_util_rst.py::test_escape",
+          "tests/test_util_rst.py::test_append_epilog",
+          "tests/test_util_rst.py::test_prepend_prolog",
+          "tests/test_util_rst.py::test_prepend_prolog_with_CR",
+          "tests/test_util_rst.py::test_prepend_prolog_without_CR",
+          "tests/test_util_rst.py::test_prepend_prolog_with_roles_in_sections",
+          "tests/test_util_rst.py::test_textwidth",
+          "tests/test_util_rst.py::test_heading"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 05:05:22,665 - INFO - Skipping model patch for sphinx-doc__sphinx-11445 (--no-patch mode)",
+    "2026-12-01 05:05:25,672 - INFO - Test runtime: 2.80 seconds"
+  ],
+  "elapsed_s": 23.5
+}

@@ -1,0 +1,57 @@
+2026-12-01 13:57:07,467 - INFO - Creating container for sympy__sympy-18057...
+2026-12-01 13:57:07,492 - INFO - Container for sympy__sympy-18057 created: 9af752af78dbde0a8fda0046ec25a23cfe920cf6f13ddc8d11357ab0d8cb2af6
+2026-12-01 13:57:07,576 - INFO - Container for sympy__sympy-18057 started: 9af752af78dbde0a8fda0046ec25a23cfe920cf6f13ddc8d11357ab0d8cb2af6
+2026-12-01 13:57:07,576 - INFO - Intermediate patch for sympy__sympy-18057 written to logs/run_evaluation/sympy__sympy-18057__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-18057/patch.diff, now applying to container...
+2026-12-01 13:57:07,645 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:13: trailing whitespace.
+            # If repr looks like it might contain code (e.g., contains dots and 
+/tmp/patch.diff:15: trailing whitespace.
+            if ('.' in repr_str and not repr_str.startswith('<') and 
+/tmp/patch.diff:19: trailing whitespace.
+                if not (repr_str.replace('.', '').replace('_', '').isalnum() and 
+/tmp/patch.diff:22: trailing whitespace.
+        
+Checking patch sympy/core/expr.py...
+warning: sympy/core/expr.py has type 100755, expected 100644
+Applied patch sympy/core/expr.py cleanly.
+warning: 4 lines add whitespace errors.
+
+2026-12-01 13:57:07,932 - INFO - Git diff before:
+diff --git a/sympy/core/expr.py b/sympy/core/expr.py
+index 24d89897f7..7c2758a18e 100755
+--- a/sympy/core/expr.py
++++ b/sympy/core/expr.py
+@@ -120,6 +120,20 @@ def _hashable_content(self):
+         return self._args
+ 
+     def __eq__(self, other):
++        # Avoid calling sympify on objects with potentially dangerous repr strings
++        # that could lead to eval() being called on arbitrary code
++        if hasattr(other, '__repr__'):
++            repr_str = repr(other)
++            # If repr looks like it might contain code (e.g., contains dots and 
++            # doesn't look like a normal object representation), avoid sympify
++            if ('.' in repr_str and not repr_str.startswith('<') and 
++                len(repr_str) > 1 and not repr_str.endswith('>')):
++                # This might be dangerous - return False to avoid eval() issues
++                # unless it's clearly a simple case like "x" which should work
++                if not (repr_str.replace('.', '').replace('_', '').isalnum() and 
++                        len(repr_str) <= 10):  # Simple alphanumeric case
++                    return False
++        
+         try:
+             other = sympify(other)
+             if not isinstance(other, Expr):
+2026-12-01 13:57:07,932 - INFO - Eval script for sympy__sympy-18057 written to logs/run_evaluation/sympy__sympy-18057__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-18057/eval.sh; copying to container...
+2026-12-01 14:27:08,002 - INFO - Test runtime: 1_800.04 seconds
+2026-12-01 14:27:08,003 - INFO - Test output for sympy__sympy-18057 written to logs/run_evaluation/sympy__sympy-18057__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-18057/test_output.txt
+2026-12-01 14:27:08,003 - INFO - Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/swebench/harness/run_evaluation.py", line 377, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: Error in evaluation for sympy__sympy-18057: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/sympy__sympy-18057__static_stale__seed20261119__a01/qwen3-coder-30b__static_stale/sympy__sympy-18057/run_instance.log) for more information.
+
+2026-12-01 14:27:08,003 - INFO - Attempting to stop container sweb.eval.sympy__sympy-18057.sympy__sympy-18057__static_stale__seed20261119__a01...
+2026-12-01 14:27:23,147 - INFO - Container sweb.eval.sympy__sympy-18057.sympy__sympy-18057__static_stale__seed20261119__a01 stopped successfully.
+2026-12-01 14:27:23,147 - INFO - Attempting to remove container sweb.eval.sympy__sympy-18057.sympy__sympy-18057__static_stale__seed20261119__a01...
+2026-12-01 14:27:23,233 - INFO - Container sweb.eval.sympy__sympy-18057.sympy__sympy-18057__static_stale__seed20261119__a01 removed successfully.

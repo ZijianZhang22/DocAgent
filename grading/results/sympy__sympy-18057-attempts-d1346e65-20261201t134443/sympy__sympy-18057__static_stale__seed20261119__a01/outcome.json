@@ -1,0 +1,15 @@
+{
+  "name": "sympy__sympy-18057__static_stale__seed20261119__a01",
+  "run_id": "sympy__sympy-18057__static_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__static_stale",
+  "arm": "static_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": null,
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:57:07,645 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 14:27:08,002 - INFO - Test runtime: 1_800.04 seconds"
+  ],
+  "error": "harness produced no report.json for this run",
+  "elapsed_s": 1816.3
+}

@@ -1,0 +1,79 @@
+2026-12-01 13:53:21,545 - INFO - Creating container for django__django-12308...
+2026-12-01 13:53:21,585 - INFO - Container for django__django-12308 created: 610954271ed7555362d80c09f9bdcdcb8ff0fe22965ee4a1c66bb7ecd2ec34d8
+2026-12-01 13:53:21,680 - INFO - Container for django__django-12308 started: 610954271ed7555362d80c09f9bdcdcb8ff0fe22965ee4a1c66bb7ecd2ec34d8
+2026-12-01 13:53:21,680 - INFO - Intermediate patch for django__django-12308 written to logs/run_evaluation/django__django-12308__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12308/patch.diff, now applying to container...
+2026-12-01 13:53:21,743 - INFO - >>>>> Applied Patch:
+Checking patch django/contrib/admin/utils.py...
+warning: django/contrib/admin/utils.py has type 100755, expected 100644
+Applied patch django/contrib/admin/utils.py cleanly.
+
+2026-12-01 13:53:22,333 - INFO - Git diff before:
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index e4ddc8f017..c2b5872939 100755
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -379,6 +379,7 @@ def help_text_for_field(name, model):
+ 
+ def display_for_field(value, field, empty_value_display):
+     from django.contrib.admin.templatetags.admin_list import _boolean_icon
++    from django.db.models.fields.json import JSONField
+ 
+     if getattr(field, 'flatchoices', None):
+         return dict(field.flatchoices).get(value, empty_value_display)
+@@ -396,6 +397,16 @@ def display_for_field(value, field, empty_value_display):
+         return formats.number_format(value, field.decimal_places)
+     elif isinstance(field, (models.IntegerField, models.FloatField)):
+         return formats.number_format(value)
++    elif isinstance(field, JSONField):
++        # Handle JSONField specially to ensure proper display as valid JSON
++        if value is None:
++            return empty_value_display
++        try:
++            # Use the field's get_prep_value method to properly format the value
++            return str(field.get_prep_value(value))
++        except (TypeError, ValueError):
++            # Fallback to regular display if there are issues with formatting
++            return display_for_value(value, empty_value_display)
+     elif isinstance(field, models.FileField) and value:
+         return format_html('<a href="{}">{}</a>', value.url, value)
+     else:
+2026-12-01 13:53:22,333 - INFO - Eval script for django__django-12308 written to logs/run_evaluation/django__django-12308__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12308/eval.sh; copying to container...
+2026-12-01 13:53:26,694 - INFO - Test runtime: 4.33 seconds
+2026-12-01 13:53:26,695 - INFO - Test output for django__django-12308 written to logs/run_evaluation/django__django-12308__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-12308/test_output.txt
+2026-12-01 13:53:26,737 - INFO - Git diff after:
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index e4ddc8f017..c2b5872939 100755
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -379,6 +379,7 @@ def help_text_for_field(name, model):
+ 
+ def display_for_field(value, field, empty_value_display):
+     from django.contrib.admin.templatetags.admin_list import _boolean_icon
++    from django.db.models.fields.json import JSONField
+ 
+     if getattr(field, 'flatchoices', None):
+         return dict(field.flatchoices).get(value, empty_value_display)
+@@ -396,6 +397,16 @@ def display_for_field(value, field, empty_value_display):
+         return formats.number_format(value, field.decimal_places)
+     elif isinstance(field, (models.IntegerField, models.FloatField)):
+         return formats.number_format(value)
++    elif isinstance(field, JSONField):
++        # Handle JSONField specially to ensure proper display as valid JSON
++        if value is None:
++            return empty_value_display
++        try:
++            # Use the field's get_prep_value method to properly format the value
++            return str(field.get_prep_value(value))
++        except (TypeError, ValueError):
++            # Fallback to regular display if there are issues with formatting
++            return display_for_value(value, empty_value_display)
+     elif isinstance(field, models.FileField) and value:
+         return format_html('<a href="{}">{}</a>', value.url, value)
+     else:
+2026-12-01 13:53:26,737 - INFO - Grading answer for django__django-12308...
+2026-12-01 13:53:26,740 - INFO - report: {'django__django-12308': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_json_display_for_field (admin_utils.tests.UtilsTests)', 'test_label_for_field (admin_utils.tests.UtilsTests)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_cyclic (admin_utils.tests.NestedObjectsTests)', 'test_non_added_parent (admin_utils.tests.NestedObjectsTests)', 'test_on_delete_do_nothing (admin_utils.tests.NestedObjectsTests)', 'test_queries (admin_utils.tests.NestedObjectsTests)', 'test_relation_on_abstract (admin_utils.tests.NestedObjectsTests)', 'test_siblings (admin_utils.tests.NestedObjectsTests)', 'test_unrelated_roots (admin_utils.tests.NestedObjectsTests)', 'test_flatten (admin_utils.tests.UtilsTests)', 'test_flatten_fieldsets (admin_utils.tests.UtilsTests)', 'test_label_for_field_form_argument (admin_utils.tests.UtilsTests)', 'test_label_for_property (admin_utils.tests.UtilsTests)', 'test_list_display_for_value (admin_utils.tests.UtilsTests)', 'test_list_display_for_value_boolean (admin_utils.tests.UtilsTests)', 'test_null_display_for_field (admin_utils.tests.UtilsTests)', 'test_number_formats_display_for_field (admin_utils.tests.UtilsTests)', 'test_number_formats_with_thousand_separator_display_for_field (admin_utils.tests.UtilsTests)', 'test_quote (admin_utils.tests.UtilsTests)', 'test_related_name (admin_utils.tests.UtilsTests)', 'test_safestring_in_field_label (admin_utils.tests.UtilsTests)', 'test_values_from_lookup_field (admin_utils.tests.UtilsTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12308: resolved: True
+2026-12-01 13:53:26,740 - INFO - Attempting to stop container sweb.eval.django__django-12308.django__django-12308__selective_stale__seed20261119__a01...
+2026-12-01 13:53:41,889 - INFO - Container sweb.eval.django__django-12308.django__django-12308__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:53:41,889 - INFO - Attempting to remove container sweb.eval.django__django-12308.django__django-12308__selective_stale__seed20261119__a01...
+2026-12-01 13:53:41,957 - INFO - Container sweb.eval.django__django-12308.django__django-12308__selective_stale__seed20261119__a01 removed successfully.

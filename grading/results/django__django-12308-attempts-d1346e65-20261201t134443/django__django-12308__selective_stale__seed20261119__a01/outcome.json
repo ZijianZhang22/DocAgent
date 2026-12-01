@@ -1,0 +1,62 @@
+{
+  "name": "django__django-12308__selective_stale__seed20261119__a01",
+  "run_id": "django__django-12308__selective_stale__seed20261119__a01",
+  "model_name_or_path": "qwen3-coder-30b__selective_stale",
+  "arm": "selective_stale",
+  "mode": "harness main(predictions_path=<attempt>.jsonl)",
+  "report": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": true,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": [
+          "test_json_display_for_field (admin_utils.tests.UtilsTests)",
+          "test_label_for_field (admin_utils.tests.UtilsTests)"
+        ],
+        "failure": []
+      },
+      "PASS_TO_PASS": {
+        "success": [
+          "test_cyclic (admin_utils.tests.NestedObjectsTests)",
+          "test_non_added_parent (admin_utils.tests.NestedObjectsTests)",
+          "test_on_delete_do_nothing (admin_utils.tests.NestedObjectsTests)",
+          "test_queries (admin_utils.tests.NestedObjectsTests)",
+          "test_relation_on_abstract (admin_utils.tests.NestedObjectsTests)",
+          "test_siblings (admin_utils.tests.NestedObjectsTests)",
+          "test_unrelated_roots (admin_utils.tests.NestedObjectsTests)",
+          "test_flatten (admin_utils.tests.UtilsTests)",
+          "test_flatten_fieldsets (admin_utils.tests.UtilsTests)",
+          "test_label_for_field_form_argument (admin_utils.tests.UtilsTests)",
+          "test_label_for_property (admin_utils.tests.UtilsTests)",
+          "test_list_display_for_value (admin_utils.tests.UtilsTests)",
+          "test_list_display_for_value_boolean (admin_utils.tests.UtilsTests)",
+          "test_null_display_for_field (admin_utils.tests.UtilsTests)",
+          "test_number_formats_display_for_field (admin_utils.tests.UtilsTests)",
+          "test_number_formats_with_thousand_separator_display_for_field (admin_utils.tests.UtilsTests)",
+          "test_quote (admin_utils.tests.UtilsTests)",
+          "test_related_name (admin_utils.tests.UtilsTests)",
+          "test_safestring_in_field_label (admin_utils.tests.UtilsTests)",
+          "test_values_from_lookup_field (admin_utils.tests.UtilsTests)"
+        ],
+        "failure": []
+      },
+      "FAIL_TO_FAIL": {
+        "success": [],
+        "failure": []
+      },
+      "PASS_TO_FAIL": {
+        "success": [],
+        "failure": []
+      }
+    }
+  },
+  "has_test_output": true,
+  "apply_lines": [
+    "2026-12-01 13:53:21,743 - INFO - >>>>> Applied Patch:",
+    "2026-12-01 13:53:26,694 - INFO - Test runtime: 4.33 seconds"
+  ],
+  "elapsed_s": 20.9
+}

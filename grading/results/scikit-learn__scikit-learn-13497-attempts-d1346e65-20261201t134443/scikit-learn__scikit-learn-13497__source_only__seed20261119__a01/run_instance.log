@@ -1,0 +1,47 @@
+2026-12-01 13:56:45,474 - INFO - Creating container for scikit-learn__scikit-learn-13497...
+2026-12-01 13:56:47,776 - INFO - Container for scikit-learn__scikit-learn-13497 created: 1b268db2013b3ba7d3edf3be8a1fabb9367a43168ebdf86492d28525f95dceed
+2026-12-01 13:56:47,894 - INFO - Container for scikit-learn__scikit-learn-13497 started: 1b268db2013b3ba7d3edf3be8a1fabb9367a43168ebdf86492d28525f95dceed
+2026-12-01 13:56:47,894 - INFO - Intermediate patch for scikit-learn__scikit-learn-13497 written to logs/run_evaluation/scikit-learn__scikit-learn-13497__source_only__seed20261119__a01/qwen3-coder-30b__source_only/scikit-learn__scikit-learn-13497/patch.diff, now applying to container...
+2026-12-01 13:56:47,991 - INFO - >>>>> Applied Patch:
+Checking patch sklearn/feature_selection/mutual_info_.py...
+warning: sklearn/feature_selection/mutual_info_.py has type 100755, expected 100644
+Applied patch sklearn/feature_selection/mutual_info_.py cleanly.
+
+2026-12-01 13:56:48,225 - INFO - Git diff before:
+diff --git a/sklearn/feature_selection/mutual_info_.py b/sklearn/feature_selection/mutual_info_.py
+index d5d1b7fb5..75353ba6e 100755
+--- a/sklearn/feature_selection/mutual_info_.py
++++ b/sklearn/feature_selection/mutual_info_.py
+@@ -247,7 +247,7 @@ def _estimate_mi(X, y, discrete_features='auto', discrete_target=False,
+     X, y = check_X_y(X, y, accept_sparse='csc', y_numeric=not discrete_target)
+     n_samples, n_features = X.shape
+ 
+-    if discrete_features == 'auto':
++    if discrete_features is 'auto':
+         discrete_features = issparse(X)
+ 
+     if isinstance(discrete_features, bool):
+2026-12-01 13:56:48,225 - INFO - Eval script for scikit-learn__scikit-learn-13497 written to logs/run_evaluation/scikit-learn__scikit-learn-13497__source_only__seed20261119__a01/qwen3-coder-30b__source_only/scikit-learn__scikit-learn-13497/eval.sh; copying to container...
+2026-12-01 13:56:52,082 - INFO - Test runtime: 3.81 seconds
+2026-12-01 13:56:52,082 - INFO - Test output for scikit-learn__scikit-learn-13497 written to logs/run_evaluation/scikit-learn__scikit-learn-13497__source_only__seed20261119__a01/qwen3-coder-30b__source_only/scikit-learn__scikit-learn-13497/test_output.txt
+2026-12-01 13:56:52,134 - INFO - Git diff after:
+diff --git a/sklearn/feature_selection/mutual_info_.py b/sklearn/feature_selection/mutual_info_.py
+index d5d1b7fb5..75353ba6e 100755
+--- a/sklearn/feature_selection/mutual_info_.py
++++ b/sklearn/feature_selection/mutual_info_.py
+@@ -247,7 +247,7 @@ def _estimate_mi(X, y, discrete_features='auto', discrete_target=False,
+     X, y = check_X_y(X, y, accept_sparse='csc', y_numeric=not discrete_target)
+     n_samples, n_features = X.shape
+ 
+-    if discrete_features == 'auto':
++    if discrete_features is 'auto':
+         discrete_features = issparse(X)
+ 
+     if isinstance(discrete_features, bool):
+2026-12-01 13:56:52,134 - INFO - Grading answer for scikit-learn__scikit-learn-13497...
+2026-12-01 13:56:52,136 - INFO - report: {'scikit-learn__scikit-learn-13497': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_options']}, 'PASS_TO_PASS': {'success': ['sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_dd', 'sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cc', 'sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cd', 'sklearn/feature_selection/tests/test_mutual_info.py::test_compute_mi_cd_unique_label', 'sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_classif_discrete', 'sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_regression', 'sklearn/feature_selection/tests/test_mutual_info.py::test_mutual_info_classif_mixed'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-13497: resolved: False
+2026-12-01 13:56:52,137 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-13497.scikit-learn__scikit-learn-13497__source_only__seed20261119__a01...
+2026-12-01 13:57:07,263 - INFO - Container sweb.eval.scikit-learn__scikit-learn-13497.scikit-learn__scikit-learn-13497__source_only__seed20261119__a01 stopped successfully.
+2026-12-01 13:57:07,263 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-13497.scikit-learn__scikit-learn-13497__source_only__seed20261119__a01...
+2026-12-01 13:57:07,298 - INFO - Container sweb.eval.scikit-learn__scikit-learn-13497.scikit-learn__scikit-learn-13497__source_only__seed20261119__a01 removed successfully.

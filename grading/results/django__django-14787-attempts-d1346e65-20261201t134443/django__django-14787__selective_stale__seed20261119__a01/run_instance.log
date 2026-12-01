@@ -1,0 +1,57 @@
+2026-12-01 13:58:46,413 - INFO - Creating container for django__django-14787...
+2026-12-01 13:58:46,442 - INFO - Container for django__django-14787 created: 90caf85b5e80c81980bd45d73aad1aa5dd5915b959087b7d6ef0f2b50ff33978
+2026-12-01 13:58:46,533 - INFO - Container for django__django-14787 started: 90caf85b5e80c81980bd45d73aad1aa5dd5915b959087b7d6ef0f2b50ff33978
+2026-12-01 13:58:46,533 - INFO - Intermediate patch for django__django-14787 written to logs/run_evaluation/django__django-14787__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14787/patch.diff, now applying to container...
+2026-12-01 13:58:46,615 - INFO - >>>>> Applied Patch:
+Checking patch django/utils/decorators.py...
+warning: django/utils/decorators.py has type 100755, expected 100644
+Applied patch django/utils/decorators.py cleanly.
+
+2026-12-01 13:58:47,303 - INFO - Git diff before:
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..31c10b3f09 100755
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -38,6 +38,13 @@ def _multi_decorate(decorators, method):
+         # 'func'. Also, wrap method.__get__() in a function because new
+         # attributes can't be set on bound method objects, only on functions.
+         bound_method = partial(method.__get__(self, type(self)))
++        # Preserve wrapper assignments like __name__, __module__, etc.
++        bound_method.__name__ = getattr(method, '__name__', None)
++        bound_method.__module__ = getattr(method, '__module__', None)
++        bound_method.__qualname__ = getattr(method, '__qualname__', None)
++        bound_method.__annotations__ = getattr(method, '__annotations__', {})
++        bound_method.__doc__ = getattr(method, '__doc__', None)
++        bound_method.__dict__ = getattr(method, '__dict__', {})
+         for dec in decorators:
+             bound_method = dec(bound_method)
+         return bound_method(*args, **kwargs)
+2026-12-01 13:58:47,303 - INFO - Eval script for django__django-14787 written to logs/run_evaluation/django__django-14787__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14787/eval.sh; copying to container...
+2026-12-01 13:58:52,484 - INFO - Test runtime: 5.14 seconds
+2026-12-01 13:58:52,485 - INFO - Test output for django__django-14787 written to logs/run_evaluation/django__django-14787__selective_stale__seed20261119__a01/qwen3-coder-30b__selective_stale/django__django-14787/test_output.txt
+2026-12-01 13:58:52,536 - INFO - Git diff after:
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..31c10b3f09 100755
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -38,6 +38,13 @@ def _multi_decorate(decorators, method):
+         # 'func'. Also, wrap method.__get__() in a function because new
+         # attributes can't be set on bound method objects, only on functions.
+         bound_method = partial(method.__get__(self, type(self)))
++        # Preserve wrapper assignments like __name__, __module__, etc.
++        bound_method.__name__ = getattr(method, '__name__', None)
++        bound_method.__module__ = getattr(method, '__module__', None)
++        bound_method.__qualname__ = getattr(method, '__qualname__', None)
++        bound_method.__annotations__ = getattr(method, '__annotations__', {})
++        bound_method.__doc__ = getattr(method, '__doc__', None)
++        bound_method.__dict__ = getattr(method, '__dict__', {})
+         for dec in decorators:
+             bound_method = dec(bound_method)
+         return bound_method(*args, **kwargs)
+2026-12-01 13:58:52,536 - INFO - Grading answer for django__django-14787...
+2026-12-01 13:58:52,541 - INFO - report: {'django__django-14787': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['@method_decorator preserves wrapper assignments.']}, 'PASS_TO_PASS': {'success': ['test_cache_control_decorator_http_request (decorators.tests.CacheControlDecoratorTest)', 'Ensures @xframe_options_deny properly sets the X-Frame-Options header.', 'Ensures @xframe_options_exempt properly instructs the', 'Ensures @xframe_options_sameorigin properly sets the X-Frame-Options', 'Built-in decorators set certain attributes of the wrapped function.', 'test_cache_page (decorators.tests.DecoratorsTest)', 'Test for the require_safe decorator.', 'The user_passes_test decorator can be applied multiple times (#9474).', 'test_never_cache_decorator (decorators.tests.NeverCacheDecoratorTest)', 'test_never_cache_decorator_http_request (decorators.tests.NeverCacheDecoratorTest)', 'test_argumented (decorators.tests.MethodDecoratorTests)', 'test_bad_iterable (decorators.tests.MethodDecoratorTests)', '@method_decorator can be used to decorate a class and its methods.', 'test_descriptors (decorators.tests.MethodDecoratorTests)', '@method_decorator on a nonexistent method raises an error.', '@method_decorator on a non-callable attribute raises an error.', 'A decorator that sets a new attribute on the method.', 'test_preserve_attributes (decorators.tests.MethodDecoratorTests)', 'test_preserve_signature (decorators.tests.MethodDecoratorTests)', '@method_decorator can accept a tuple of decorators.'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14787: resolved: False
+2026-12-01 13:58:52,541 - INFO - Attempting to stop container sweb.eval.django__django-14787.django__django-14787__selective_stale__seed20261119__a01...
+2026-12-01 13:59:07,691 - INFO - Container sweb.eval.django__django-14787.django__django-14787__selective_stale__seed20261119__a01 stopped successfully.
+2026-12-01 13:59:07,691 - INFO - Attempting to remove container sweb.eval.django__django-14787.django__django-14787__selective_stale__seed20261119__a01...
+2026-12-01 13:59:07,761 - INFO - Container sweb.eval.django__django-14787.django__django-14787__selective_stale__seed20261119__a01 removed successfully.
